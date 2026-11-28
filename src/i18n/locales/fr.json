@@ -106,8 +106,7 @@
     "projects": {
         "title": "Projets",
         "monet": {
-            "description": "Un moteur 3D déclaratif et un studio collaboratif pour l’habillage graphique de diffusions et d’événements en direct.",
-            "imageAlt": "Le site de Monet présentant son studio de graphisme pour la diffusion"
+            "description": "Un moteur 3D déclaratif et un studio collaboratif pour l’habillage graphique de diffusions et d’événements en direct."
         },
         "bevyVello": {
             "description": "L’intégration du rendu vectoriel accéléré par GPU de Vello dans le moteur de jeu Bevy.",
@@ -117,8 +116,7 @@
             "description": "Un outil de compilation Rust WebAssembly, du développement local avec rechargement à chaud à la préparation pour la production."
         },
         "halo": {
-            "description": "Une bibliothèque Rust pour les API de Halo Infinite et l’analyse hors ligne des fichiers de films du mode Cinéma.",
-            "imageAlt": "Un inspecteur de paquets du mode Cinéma de Halo Infinite affichant les données décodées d’une partie"
+            "description": "Une bibliothèque Rust pour les API de Halo Infinite et l’analyse hors ligne des fichiers de films du mode Cinéma."
         },
         "nbody": {
             "description": "Une simulation à N corps développée avec Rust, WebAssembly et WebGPU."
@@ -128,6 +126,11 @@
         },
         "nvtx": {
             "description": "Des liaisons Rust sûres pour le SDK NVIDIA Tools Extension (NVTX)."
+        },
+        "blueOrigin": {
+            "name": "Diffusion en direct de Blue Origin",
+            "description": "Télémétrie de diffusion et graphismes accélérés par GPU pour les missions New Shepard et New Glenn.",
+            "imageAlt": "Visuel officiel de la diffusion NG-1 montrant les moteurs de New Glenn et l’écusson de la mission"
         }
     },
     "aboutPage": {
@@ -185,8 +188,8 @@
         "description": "Produits, graphisme et outils. Quelques projets que je développe ou contribue à maintenir.",
         "more": "Tous les projets",
         "featured": "Projet à la une",
-        "other": "Autres projets",
         "visit": "Voir le projet",
-        "back": "Tous les projets"
+        "back": "Tous les projets",
+        "all": "Tous les projets"
     }
 }

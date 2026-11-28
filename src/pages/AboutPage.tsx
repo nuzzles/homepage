@@ -62,7 +62,7 @@ export const AboutPage = () => {
                                     {profile.projects?.map((project) => (
                                         <li key={project.id}>
                                             <a href={project.href} target="_blank" rel="noopener noreferrer">
-                                                {project.name}
+                                                {project.nameKey ? t(project.nameKey) : project.name}
                                             </a>
                                             <p>{t(project.descriptionKey)}</p>
                                         </li>

@@ -28,10 +28,10 @@ export const ProjectsPage = () => {
     if (!page || !navigation.projects || (projectSlug && !feature)) return <NotFoundPage />
     const path = `${page.path}${feature ? `/${feature.slug}` : ""}`
     const canonicalUrl = `${profile.canonicalUrl}${routePrefix}${path}`
-    const title = `${project?.name ?? t(page.titleKey)} | ${profile.fullName}`
+    const projectName = project?.nameKey ? t(project.nameKey) : project?.name
+    const title = `${projectName ?? t(page.titleKey)} | ${profile.fullName}`
     const description = t(project?.descriptionKey ?? page.descriptionKey)
     const { htmlLang, dir } = languageConfig[language]
-    const otherProjects = profile.projects?.filter((item) => !item.feature)
     return (
         <>
             <Helmet>
@@ -70,7 +70,7 @@ export const ProjectsPage = () => {
                             <header className="portfolio-intro">
                                 <FeaturedProjectLabel />
                                 <h1 id="project-title">
-                                    <bdi>{project.name}</bdi>
+                                    <bdi>{projectName}</bdi>
                                 </h1>
                                 <p className="portfolio-deck">{description}</p>
                             </header>
@@ -117,7 +117,7 @@ export const ProjectsPage = () => {
                                                 <div className="featured-project-heading">
                                                     <FeaturedProjectLabel />
                                                     <h2 id={`project-${item.id}`}>
-                                                        <bdi>{item.name}</bdi>
+                                                        <bdi>{item.nameKey ? t(item.nameKey) : item.name}</bdi>
                                                         <span className="sr-only"> — {t("projectsPage.featured")}</span>
                                                     </h2>
                                                 </div>
@@ -127,10 +127,10 @@ export const ProjectsPage = () => {
                                         )
                                 )}
                             </div>
-                            {!!otherProjects?.length && (
-                                <section className="other-projects" aria-labelledby="other-projects-title">
-                                    <h2 id="other-projects-title">{t("projectsPage.other")}</h2>
-                                    <ProjectGrid projects={otherProjects} />
+                            {!!profile.projects?.length && (
+                                <section className="all-projects" aria-labelledby="all-projects-title">
+                                    <h2 id="all-projects-title">{t("projectsPage.all")}</h2>
+                                    <ProjectGrid projects={profile.projects} />
                                 </section>
                             )}
                         </div>

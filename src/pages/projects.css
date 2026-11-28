@@ -113,16 +113,16 @@
     object-fit: contain;
     background: var(--muted);
 }
-.other-projects {
+.all-projects {
     margin-top: var(--space-8);
     padding-top: var(--space-8);
     border-top: 1px solid var(--foreground);
 }
-.other-projects > h2 {
+.all-projects > h2 {
     font: 400 var(--type-section) / var(--leading-heading) var(--font-display);
     margin-bottom: var(--space-8);
 }
-.other-projects .project-grid {
+.all-projects .project-grid {
     grid-template-columns: minmax(0, 1fr);
 }
 .project-story-header .featured-project-image {
@@ -166,7 +166,7 @@
         grid-column: 2;
         grid-row: 2;
     }
-    .other-projects .project-grid {
+    .all-projects .project-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }

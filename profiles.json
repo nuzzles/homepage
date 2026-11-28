@@ -55,16 +55,23 @@
         },
         "projects": [
             {
+                "id": "blueOrigin",
+                "name": "Blue Origin",
+                "nameKey": "projects.blueOrigin.name",
+                "href": "https://www.blueorigin.com/missions/ng-1",
+                "descriptionKey": "projects.blueOrigin.description",
+                "feature": {
+                    "slug": "blue-origin-broadcast",
+                    "image": "/projects/blue-origin-broadcast.webp",
+                    "imageAltKey": "projects.blueOrigin.imageAlt",
+                    "lastModified": "2026-11-28"
+                }
+            },
+            {
                 "id": "monet",
                 "name": "Monet",
                 "href": "https://monet3d.com",
-                "descriptionKey": "projects.monet.description",
-                "feature": {
-                    "slug": "monet",
-                    "image": "/projects/monet.webp",
-                    "imageAltKey": "projects.monet.imageAlt",
-                    "lastModified": "2026-11-28"
-                }
+                "descriptionKey": "projects.monet.description"
             },
             {
                 "id": "bevyVello",
@@ -88,13 +95,7 @@
                 "id": "halo",
                 "name": "halo_api",
                 "href": "https://github.com/nuzzles/halo_api",
-                "descriptionKey": "projects.halo.description",
-                "feature": {
-                    "slug": "halo-api",
-                    "image": "/projects/halo-api.webp",
-                    "imageAltKey": "projects.halo.imageAlt",
-                    "lastModified": "2026-11-28"
-                }
+                "descriptionKey": "projects.halo.description"
             },
             {
                 "id": "nbody",

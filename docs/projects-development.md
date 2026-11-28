@@ -1,8 +1,10 @@
 # Featured projects
 
 Spencer’s Projects page uses `profiles.json` as its project list. Projects with a
-`feature` appear as linked editorial spreads; the rest use the homepage cards.
-The homepage keeps its existing external project links.
+`feature` appear as linked editorial spreads. Every project also appears in the
+“All projects” card grid, including the featured projects.
+The homepage and gallery cards share the project list and external project links.
+Use `nameKey` when a project title needs translation; proper names can use `name` directly.
 
 A feature provides a stable URL slug, cover image, translated image description
 key, and a modification date. Its page lives at `/projects/<slug>`,
@@ -16,8 +18,9 @@ The initial pages have short factual descriptions for expansion.
 
 Cover sources:
 
-- Monet: screenshot of <https://monet3d.com>.
+- Blue Origin: official NG-1 broadcast artwork from <https://i.ytimg.com/vi/KXysNxbGdCg/maxresdefault.jpg>,
+  linked from <https://www.blueorigin.com/missions/ng-1>.
+  The short project description is based on Spencer’s existing résumé.
 - bevy_vello: tiger example from <https://github.com/linebender/bevy_vello>.
-- halo_api: Theater packet inspector from the existing Halo reverse-engineering post.
 
 The WebP covers in `public/projects/` are optimized copies of those images.

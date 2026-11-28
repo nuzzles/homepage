@@ -35,6 +35,7 @@ export interface ProfilePageConfig {
 export interface ProjectConfig {
     id: string
     name: string
+    nameKey?: string
     href: string
     descriptionKey: string
     feature?: {

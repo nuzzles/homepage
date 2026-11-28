@@ -106,8 +106,7 @@
     "projects": {
         "title": "Projects",
         "monet": {
-            "description": "A declarative 3D engine and collaborative studio for broadcast and live-event graphics.",
-            "imageAlt": "Monet’s website showing its broadcast graphics studio"
+            "description": "A declarative 3D engine and collaborative studio for broadcast and live-event graphics."
         },
         "bevyVello": {
             "description": "Bringing Vello’s GPU-accelerated vector graphics to the Bevy game engine.",
@@ -117,8 +116,7 @@
             "description": "A Rust WebAssembly build tool, from local development and hot reload to production packaging."
         },
         "halo": {
-            "description": "A Rust library for Halo Infinite APIs and offline parsing of Theater film files.",
-            "imageAlt": "A Halo Infinite Theater packet inspector showing decoded match data"
+            "description": "A Rust library for Halo Infinite APIs and offline parsing of Theater film files."
         },
         "nbody": {
             "description": "An N-body simulation built with Rust, WebAssembly, and WebGPU."
@@ -128,6 +126,11 @@
         },
         "nvtx": {
             "description": "Safe Rust bindings for the NVIDIA Tools Extension SDK (NVTX)."
+        },
+        "blueOrigin": {
+            "name": "Blue Origin live broadcast",
+            "description": "Broadcast telemetry and GPU-accelerated graphics for New Shepard and New Glenn missions.",
+            "imageAlt": "Official NG-1 broadcast artwork showing New Glenn’s engines and mission patch"
         }
     },
     "aboutPage": {
@@ -185,8 +188,8 @@
         "description": "Products, graphics, and tools. A collection of things I build and help maintain.",
         "more": "All projects",
         "featured": "Featured project",
-        "other": "Other projects",
         "visit": "Visit project",
-        "back": "All projects"
+        "back": "All projects",
+        "all": "All projects"
     }
 }

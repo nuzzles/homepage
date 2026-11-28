@@ -18,7 +18,7 @@ export const ProjectGrid = ({ projects }: { projects?: readonly ProjectConfig[] 
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    <h3>{project.name}</h3>
+                    <h3>{project.nameKey ? t(project.nameKey) : project.name}</h3>
                     <p className="project-description">{t(project.descriptionKey)}</p>
                     <span className="external-link-marker">
                         <ExternalLink aria-hidden="true" />
