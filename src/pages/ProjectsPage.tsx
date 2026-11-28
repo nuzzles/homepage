@@ -1,6 +1,5 @@
 import { Helmet } from "react-helmet-async"
 import { Link, useParams } from "react-router-dom"
-import { Trans } from "react-i18next"
 import { ArrowLeft, ExternalLink } from "lucide-react"
 import { ProfileHeader } from "@/components/ProfileHeader"
 import { ProfileFooter } from "@/components/ProfileFooter"
@@ -69,7 +68,7 @@ export const ProjectsPage = () => {
                                 </Link>
                             </Button>
                             <header className="portfolio-intro">
-                                <FeaturedProjectLabel feature={feature} />
+                                <FeaturedProjectLabel />
                                 <h1 id="project-title">
                                     <bdi>{project.name}</bdi>
                                 </h1>
@@ -100,47 +99,42 @@ export const ProjectsPage = () => {
                         </div>
                     </>
                 ) : (
-                    <div className="projects-gallery">
-                        <header className="portfolio-intro">
-                            <p className="portfolio-eyebrow">
-                                <span>{profile.fullName}</span>
-                                <span>{t(page.titleKey)}</span>
-                            </p>
-                            <h1>
-                                <Trans t={t} i18nKey="projectsPage.heading" components={{ em: <em /> }} />
-                            </h1>
-                            <p className="portfolio-deck">{description}</p>
+                    <>
+                        <header className="about-banner">
+                            <h1>{t(page.titleKey)}</h1>
                         </header>
-                        <div className="editorial-spreads">
-                            {profile.projects?.map(
-                                (item) =>
-                                    item.feature && (
-                                        <Link
-                                            className="editorial-spread"
-                                            key={item.id}
-                                            to={`${navigation.projects}/${item.feature.slug}`}
-                                            aria-labelledby={`project-${item.id}`}
-                                        >
-                                            <div className="work-heading">
-                                                <FeaturedProjectLabel feature={item.feature} />
-                                                <h2 id={`project-${item.id}`}>
-                                                    <bdi>{item.name}</bdi>
-                                                    <span className="sr-only"> — {t("projectsPage.featured")}</span>
-                                                </h2>
+                        <div className="projects-gallery">
+                            <div className="editorial-spreads">
+                                {profile.projects?.map(
+                                    (item) =>
+                                        item.feature && (
+                                            <Link
+                                                className="editorial-spread"
+                                                key={item.id}
+                                                to={`${navigation.projects}/${item.feature.slug}`}
+                                                aria-labelledby={`project-${item.id}`}
+                                            >
+                                                <div className="featured-project-heading">
+                                                    <FeaturedProjectLabel />
+                                                    <h2 id={`project-${item.id}`}>
+                                                        <bdi>{item.name}</bdi>
+                                                        <span className="sr-only"> — {t("projectsPage.featured")}</span>
+                                                    </h2>
+                                                </div>
                                                 <p className="portfolio-deck">{t(item.descriptionKey)}</p>
-                                            </div>
-                                            <FeaturedProjectImage feature={item.feature} />
-                                        </Link>
-                                    )
+                                                <FeaturedProjectImage feature={item.feature} />
+                                            </Link>
+                                        )
+                                )}
+                            </div>
+                            {!!otherProjects?.length && (
+                                <section className="other-projects" aria-labelledby="other-projects-title">
+                                    <h2 id="other-projects-title">{t("projectsPage.other")}</h2>
+                                    <ProjectGrid projects={otherProjects} />
+                                </section>
                             )}
                         </div>
-                        {!!otherProjects?.length && (
-                            <section className="other-projects" aria-labelledby="other-projects-title">
-                                <h2 id="other-projects-title">{t("projectsPage.other")}</h2>
-                                <ProjectGrid projects={otherProjects} />
-                            </section>
-                        )}
-                    </div>
+                    </>
                 )}
                 <ProfileFooter />
             </div>

@@ -63,7 +63,6 @@
                     "slug": "monet",
                     "image": "/projects/monet.webp",
                     "imageAltKey": "projects.monet.imageAlt",
-                    "categoryKey": "projects.monet.category",
                     "lastModified": "2026-11-28"
                 }
             },
@@ -76,7 +75,6 @@
                     "slug": "bevy-vello",
                     "image": "/projects/bevy-vello.webp",
                     "imageAltKey": "projects.bevyVello.imageAlt",
-                    "categoryKey": "projects.bevyVello.category",
                     "lastModified": "2026-11-28"
                 }
             },
@@ -95,7 +93,6 @@
                     "slug": "halo-api",
                     "image": "/projects/halo-api.webp",
                     "imageAltKey": "projects.halo.imageAlt",
-                    "categoryKey": "projects.halo.category",
                     "lastModified": "2026-11-28"
                 }
             },

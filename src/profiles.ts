@@ -41,7 +41,6 @@ export interface ProjectConfig {
         slug: string
         image: string
         imageAltKey: string
-        categoryKey: string
         lastModified: string
     }
 }

@@ -107,12 +107,10 @@
         "title": "Projects",
         "monet": {
             "description": "A declarative 3D engine and collaborative studio for broadcast and live-event graphics.",
-            "category": "Graphics & collaboration",
             "imageAlt": "Monet’s website showing its broadcast graphics studio"
         },
         "bevyVello": {
             "description": "Bringing Vello’s GPU-accelerated vector graphics to the Bevy game engine.",
-            "category": "Vector graphics",
             "imageAlt": "A tiger drawn with vector graphics in bevy_vello"
         },
         "trunk": {
@@ -120,7 +118,6 @@
         },
         "halo": {
             "description": "A Rust library for Halo Infinite APIs and offline parsing of Theater film files.",
-            "category": "Reverse engineering",
             "imageAlt": "A Halo Infinite Theater packet inspector showing decoded match data"
         },
         "nbody": {
@@ -187,7 +184,6 @@
     "projectsPage": {
         "description": "Products, graphics, and tools. A collection of things I build and help maintain.",
         "more": "All projects",
-        "heading": "Selected <em>works.</em>",
         "featured": "Featured project",
         "other": "Other projects",
         "visit": "Visit project",

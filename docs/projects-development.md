@@ -5,7 +5,7 @@ Spencer’s Projects page uses `profiles.json` as its project list. Projects wit
 The homepage keeps its existing external project links.
 
 A feature provides a stable URL slug, cover image, translated image description
-and category keys, and a modification date. Its page lives at `/projects/<slug>`,
+key, and a modification date. Its page lives at `/projects/<slug>`,
 with the usual `/en`, `/fr`, and `/fa` language variants. Add prose under
 `src/content/projects/<slug>/{en,fr,fa}.md`. Use stable section anchors like
 `## The project {#overview}`; the shared Markdown reading layout supplies Contents
