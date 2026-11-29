@@ -60,7 +60,7 @@ export const LanguageSwitcher = ({ englishOnly = false }: { englishOnly?: boolea
             </DropdownMenuTrigger>
             <DropdownMenuContent
                 align="end"
-                className="language-menu rounded-none"
+                className="language-menu"
                 sideOffset={8}
                 collisionPadding={20}
                 aria-label={t("languageSwitcher.label")}
@@ -82,7 +82,7 @@ export const LanguageSwitcher = ({ englishOnly = false }: { englishOnly?: boolea
                 <DropdownMenuLabel className="language-menu-title">{t("languageSwitcher.title")}</DropdownMenuLabel>
                 <div className="language-options">
                     {languages.map(({ code, label }) => (
-                        <DropdownMenuItem key={code} className="language-option rounded-none" asChild>
+                        <DropdownMenuItem key={code} className="language-option" asChild>
                             <a
                                 href={languageHref(code)}
                                 hrefLang={code}

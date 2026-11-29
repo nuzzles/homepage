@@ -176,10 +176,6 @@ html[data-navigating]::before {
     grid-template-columns: repeat(var(--action-count), minmax(0, 1fr));
     gap: var(--space-3);
 }
-.language-menu,
-.language-option {
-    border-radius: 0;
-}
 .language-trigger {
     border: 1px solid var(--color-border);
     gap: var(--space-2);
@@ -196,16 +192,21 @@ html[data-navigating]::before {
 }
 .language-menu {
     width: min(280px, calc(100vw - 40px));
+    border-radius: var(--panel-radius);
     padding: var(--space-3);
     background: var(--background);
     box-shadow: var(--shadow-soft);
 }
 .language-menu-title {
     min-height: 0;
-    padding: var(--space-2) var(--space-3) var(--space-3);
+    padding: var(--space-2) 0 var(--space-3);
     color: var(--muted-foreground);
     font-size: var(--type-sm);
     font-weight: 400;
+}
+/* Radix temporarily focuses the popup before an individual tile. */
+.language-menu:focus-visible {
+    --focus-radius: var(--panel-radius);
 }
 .language-options {
     display: grid;
@@ -214,6 +215,7 @@ html[data-navigating]::before {
 }
 .language-option {
     cursor: pointer;
+    border-radius: var(--control-radius);
     flex-direction: column;
     justify-content: center;
     min-height: 112px;
