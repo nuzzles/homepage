@@ -81,6 +81,7 @@ export const ProjectsPage = () => {
                             {...projectContent(feature.slug, language)}
                             labelledBy="project-title"
                             components={{
+                                img: ({ src, alt }) => <img className="editorial-image" src={src} alt={alt} />,
                                 p: ({ children }) => {
                                     if (typeof children === "string" && children.startsWith("::carousel:")) {
                                         const carousel = feature.carousels?.[children.slice(11)]

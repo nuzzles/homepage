@@ -2,6 +2,7 @@
 @import "./fonts.css";
 @import "./design-tokens.css";
 @import "./typography.css";
+@import "./media.css";
 @import "./focus.css";
 
 @theme inline {
@@ -176,11 +177,6 @@ html[data-navigating]::before {
     grid-template-columns: repeat(var(--action-count), minmax(0, 1fr));
     gap: var(--space-3);
 }
-.language-trigger,
-.language-menu,
-.language-option {
-    border-radius: 0;
-}
 .language-trigger {
     border: 1px solid var(--color-border);
     gap: var(--space-2);
@@ -196,34 +192,62 @@ html[data-navigating]::before {
     transform: rotate(180deg);
 }
 .language-menu {
-    width: 224px;
+    width: min(280px, calc(100vw - 40px));
+    border-radius: var(--panel-radius);
     padding: var(--space-3);
     background: var(--background);
     box-shadow: var(--shadow-soft);
 }
 .language-menu-title {
     min-height: 0;
-    padding: var(--space-2) var(--space-3) var(--space-3);
+    padding: var(--space-2) 0 var(--space-3);
     color: var(--muted-foreground);
     font-size: var(--type-sm);
     font-weight: 400;
 }
-.language-option {
-    justify-content: space-between;
-    gap: var(--space-6);
-    padding: var(--space-3);
-    font-size: var(--type-sm);
-    line-height: var(--leading-body);
+/* Radix temporarily focuses the popup before an individual tile. */
+.language-menu:focus-visible {
+    --focus-radius: var(--panel-radius);
 }
-.language-option[aria-current="true"] {
-    font-weight: 600;
+.language-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+}
+.language-option {
+    cursor: pointer;
+    border-radius: var(--control-radius);
+    flex-direction: column;
+    justify-content: center;
+    min-height: 112px;
+    padding: var(--space-4) var(--space-1);
+    gap: var(--space-3);
+    border: 1px solid var(--border-color);
+    font-size: var(--type-xs);
+    line-height: var(--leading-body);
 }
 .language-option[data-highlighted] {
     background: var(--color-accent);
     color: var(--foreground);
 }
+.language-option[aria-current="true"] {
+    background: var(--foreground);
+    color: var(--background);
+    border-color: var(--foreground);
+    font-weight: 600;
+}
+.language-glyph {
+    font-family: var(--font-serif);
+    font-size: var(--type-section);
+    line-height: 1;
+    font-weight: 400;
+}
 .language-check {
-    margin-inline-start: auto;
+    position: absolute;
+    inset-block-start: var(--space-1);
+    inset-inline-end: var(--space-1);
+    width: 12px;
+    height: 12px;
 }
 .document-page {
     width: 100%;
@@ -706,56 +730,8 @@ html[data-navigating]::before {
 }
 .portrait-photo {
     position: relative;
-    padding: var(--space-2);
-    background: var(--background);
-    clip-path: polygon(
-        0% 1%,
-        7% 0%,
-        15% 1.2%,
-        23% 0.2%,
-        31% 1%,
-        40% 0%,
-        48% 0.6%,
-        56% 0%,
-        64% 1%,
-        73% 0.2%,
-        81% 1%,
-        90% 0%,
-        99% 1%,
-        100% 8%,
-        99% 16%,
-        100% 25%,
-        98.8% 34%,
-        100% 43%,
-        99.3% 52%,
-        100% 61%,
-        99% 69%,
-        100% 79%,
-        98.9% 88%,
-        100% 99%,
-        91% 100%,
-        83% 99%,
-        74% 100%,
-        66% 99.2%,
-        57% 100%,
-        48% 98.9%,
-        39% 100%,
-        31% 99%,
-        22% 100%,
-        14% 99.2%,
-        6% 100%,
-        0% 99%,
-        1% 91%,
-        0.2% 83%,
-        1% 73%,
-        0% 64%,
-        0.8% 55%,
-        0% 46%,
-        1% 37%,
-        0% 28%,
-        1% 19%,
-        0% 10%
-    );
+    overflow: hidden;
+    border-radius: var(--panel-radius);
 }
 .portrait-photo img {
     display: block;
@@ -1081,7 +1057,7 @@ html[data-navigating]::before {
     .portrait-photo::after {
         content: "";
         position: absolute;
-        inset: var(--space-2);
+        inset: 0;
         pointer-events: none;
         background: linear-gradient(
             110deg,
@@ -1556,13 +1532,16 @@ html[data-navigating]::before {
     max-height: min(360px, var(--radix-popover-content-available-height));
     overflow-y: auto;
     overflow-wrap: anywhere;
-    border: 1px solid var(--foreground);
-    border-radius: var(--tooltip-radius);
+    border: 1px solid var(--border-color);
+    border-radius: var(--panel-radius);
     background: var(--background);
     padding: var(--space-3) var(--space-4);
     color: var(--foreground);
     font-size: var(--type-body);
-    box-shadow: var(--shadow-tooltip);
+    box-shadow: var(--shadow-soft);
+}
+.stats-popover:focus-visible {
+    --focus-radius: var(--panel-radius);
 }
 .stats-popover-heading {
     margin: 0;

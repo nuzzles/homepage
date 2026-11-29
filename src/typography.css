@@ -122,3 +122,11 @@
         display: none;
     }
 }
+
+.evidence-figure figcaption,
+.project-video figcaption {
+    margin-top: var(--space-3);
+    font-size: var(--type-sm);
+    line-height: 1.5;
+    color: var(--muted-foreground);
+}

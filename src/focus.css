@@ -5,6 +5,12 @@
     border-radius: var(--focus-radius);
 }
 
+/* Radix focuses tiles on hover; pointer movement must not show keyboard focus. */
+:root .language-menu[data-input-method="pointer"] .language-option:focus-visible {
+    outline: none;
+    border-radius: var(--control-radius);
+}
+
 /* Keep outlines inside adjoining cells and clipped menu viewports. */
 .action-strip .social-bar-action,
 .profile-choice,
@@ -22,4 +28,10 @@
     stroke-width: var(--focus-width);
     vector-effect: non-scaling-stroke;
     rx: 0;
+}
+
+/* Native blog dialogs and Radix project dialogs share their visual tokens. */
+.image-viewer,
+.project-image-viewer {
+    --focus-ring: var(--primary-foreground);
 }
