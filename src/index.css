@@ -176,7 +176,6 @@ html[data-navigating]::before {
     grid-template-columns: repeat(var(--action-count), minmax(0, 1fr));
     gap: var(--space-3);
 }
-.language-trigger,
 .language-menu,
 .language-option {
     border-radius: 0;

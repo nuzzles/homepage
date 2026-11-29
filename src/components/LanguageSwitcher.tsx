@@ -28,7 +28,7 @@ export const LanguageSwitcher = ({ englishOnly = false }: { englishOnly?: boolea
                     <TooltipTrigger asChild>
                         <Button
                             variant="ghost"
-                            className="language-trigger ms-auto shrink-0 rounded-none px-3"
+                            className="language-trigger ms-auto shrink-0 px-3"
                             aria-label="English Only"
                             onClick={(event) => {
                                 event.preventDefault()
@@ -50,7 +50,7 @@ export const LanguageSwitcher = ({ englishOnly = false }: { englishOnly?: boolea
             <DropdownMenuTrigger asChild>
                 <Button
                     variant="ghost"
-                    className="language-trigger ms-auto shrink-0 rounded-none px-3"
+                    className="language-trigger ms-auto shrink-0 px-3"
                     aria-label={t("languageSwitcher.label")}
                 >
                     <Globe2 aria-hidden="true" />
