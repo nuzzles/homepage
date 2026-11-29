@@ -1,4 +1,4 @@
-import { Fragment } from "react"
+import { Fragment, lazy, Suspense } from "react"
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
 import { HelmetProvider } from "react-helmet-async"
 import { ProjectsPage } from "@/pages/ProjectsPage"
@@ -18,6 +18,8 @@ import type { ProfileId } from "@/profiles"
 
 import { ResumePage } from "@/pages/ResumePage"
 import { NotFoundPage } from "@/pages/NotFoundPage"
+
+const LanguageSwitcherLab = import.meta.env.DEV ? lazy(() => import("@/pages/LanguageSwitcherLab")) : null
 
 const ProfileHomeRoute = ({ profileId }: { profileId: ProfileId }) => (
     <ProfileProvider profileId={profileId}>
@@ -61,6 +63,20 @@ function App() {
     const isLocal = isLocalProfileHostname(window.location.hostname)
     const profileSite = isProfileId(site) ? site : null
     const homeElement = profileSite ? <ProfileHomeRoute profileId={profileSite} /> : <ProfileSelectorPage />
+
+    const languageLabRoute = (prefix = "") =>
+        LanguageSwitcherLab && (
+            <Route
+                path={`${prefix}/language-switchers`}
+                element={
+                    <ProfileProvider profileId="spencer">
+                        <Suspense fallback={null}>
+                            <LanguageSwitcherLab />
+                        </Suspense>
+                    </ProfileProvider>
+                }
+            />
+        )
 
     const projectsRoutes = (prefix = "") => {
         const page = getProfile("spencer").projectsPage
@@ -154,6 +170,7 @@ function App() {
                 <main className="app-shell">
                     <Routes>
                         <Route element={<PreferredLanguageLayout />}>
+                            {languageLabRoute()}
                             {howIWorkRoutes()}
                             {readingListRoutes()}
                             {aboutRoutes()}
@@ -165,6 +182,7 @@ function App() {
                         </Route>
 
                         <Route element={<LocalizedLayout lang="en" />}>
+                            {languageLabRoute("/en")}
                             {howIWorkRoutes("/en")}
                             {readingListRoutes("/en")}
                             {aboutRoutes("/en")}
@@ -178,6 +196,7 @@ function App() {
                         </Route>
 
                         <Route element={<LocalizedLayout lang="fr" />}>
+                            {languageLabRoute("/fr")}
                             {howIWorkRoutes("/fr")}
                             {readingListRoutes("/fr")}
                             {aboutRoutes("/fr")}
@@ -191,6 +210,7 @@ function App() {
                         </Route>
 
                         <Route element={<LocalizedLayout lang="fa" />}>
+                            {languageLabRoute("/fa")}
                             {howIWorkRoutes("/fa")}
                             {readingListRoutes("/fa")}
                             {aboutRoutes("/fa")}

@@ -75,7 +75,12 @@
     },
     "languageSwitcher": {
         "label": "Langue du site :",
-        "title": "Langue"
+        "title": "Langue",
+        "names": {
+            "en": "Anglais",
+            "fr": "Français",
+            "fa": "Persan"
+        }
     },
     "profileSwitcher": {
         "label": "Choisir un profil"
@@ -225,5 +230,53 @@
         "learnMore": "En savoir plus",
         "viewImage": "Agrandir l’image {{number}}",
         "closeImage": "Fermer la visionneuse"
+    },
+    "languageLab": {
+        "title": "Options du sélecteur de langue",
+        "eyebrow": "Étude d’interface",
+        "description": "Sept styles de boutons, tous avec le menu en tuiles. Essayez-les dans l’en-tête à toutes les tailles d’écran, ou retrouvez les menus d’origine ci-dessous.",
+        "tryHeader": "Essayer dans l’en-tête",
+        "list": {
+            "title": "Liste classique",
+            "description": "Sobre et familière. Les noms natifs des langues, une coche et une présentation discrète."
+        },
+        "cards": {
+            "title": "Cartes de langues",
+            "description": "Des lignes plus spacieuses avec le nom traduit. Une bordure distingue clairement le choix actuel."
+        },
+        "tiles": {
+            "title": "Tuiles typographiques",
+            "description": "Une rangée compacte de lettres. Des repères visuels plus grands et une sélection bien marquée."
+        },
+        "buttonsTitle": "Boutons avec tuiles typographiques",
+        "menusTitle": "Styles de menus",
+        "outline": {
+            "title": "Bordure fine",
+            "description": "Le globe familier et une bordure fine. Compact sur mobile, avec le nom de la langue sur grand écran."
+        },
+        "pill": {
+            "title": "Fond discret",
+            "description": "Un bouton carré au fond discret. Le globe et la langue restent visibles à toutes les tailles."
+        },
+        "minimal": {
+            "title": "Texte seul",
+            "description": "La langue actuelle et un petit chevron. Un léger soulignement indique qu’il s’agit d’un bouton."
+        },
+        "globe": {
+            "title": "Globe seul",
+            "description": "Un globe dans un cadre carré. L’option la plus légère laisse davantage de place à la navigation."
+        },
+        "code": {
+            "title": "Code de langue",
+            "description": "Un code de langue compact sur un fond discret. Court, direct et toujours visible."
+        },
+        "accent": {
+            "title": "Touche chaleureuse",
+            "description": "Une touche du jaune du site rend le choix de langue facile à repérer."
+        },
+        "split": {
+            "title": "Bouton divisé",
+            "description": "Le globe et le nom de la langue dans deux zones. Un style structuré qui rappelle la barre d’actions."
+        }
     }
 }
