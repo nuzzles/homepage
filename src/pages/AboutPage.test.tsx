@@ -24,6 +24,7 @@ afterEach(async () => {
     await act(async () => root.unmount())
     container.remove()
     vi.restoreAllMocks()
+    vi.unstubAllGlobals()
     delete document.documentElement.dataset.site
     localStorage.clear()
     document.cookie = "preferredLanguage=; Path=/; Max-Age=0"
@@ -37,6 +38,186 @@ const render = async (site: string, path: string) => {
 const languages = ["en", "fr", "fa"] as const
 
 describe("About and portfolio routes", () => {
+    it.each(languages)("opens carousel images in a translated viewer and restores focus in %s", async (lang) => {
+        vi.stubGlobal(
+            "matchMedia",
+            vi.fn().mockReturnValue({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() })
+        )
+        await render("local", `/${lang}/spencer/projects/bevy-vello`)
+        const right = container.querySelector<HTMLButtonElement>('#future [data-position="right"] button')!
+        expect(right.hasAttribute("aria-haspopup")).toBe(false)
+        await act(async () => right.click())
+        expect(document.querySelector('[role="dialog"]')).toBeNull()
+        expect(container.querySelector('#future [data-position="center"] img')?.getAttribute("src")).toBe(
+            "/projects/bevy-vello-animation-2.webp"
+        )
+        await act(async () =>
+            container.querySelector<HTMLButtonElement>('#future [data-position="left"] button')!.click()
+        )
+        expect(document.querySelector('[role="dialog"]')).toBeNull()
+        const trigger = container.querySelector<HTMLButtonElement>('#future [data-position="center"] button')!
+        expect(trigger.getAttribute("aria-haspopup")).toBe("dialog")
+        trigger.focus()
+        await act(async () => trigger.click())
+        const dialog = document.querySelector<HTMLElement>('[role="dialog"]')!
+        expect(dialog).not.toBeNull()
+        expect(dialog.getAttribute("dir")).toBe(lang === "fa" ? "rtl" : "ltr")
+        expect(dialog.querySelector("img")?.getAttribute("src")).toBe("/projects/bevy-vello-animation-1.webp")
+        await act(async () => dialog.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })))
+        expect(dialog.querySelector("img")?.getAttribute("src")).toBe("/projects/bevy-vello-animation-2.webp")
+        const close = dialog.querySelector<HTMLButtonElement>(
+            `button[aria-label="${translations[lang].projectsPage.closeImage}"]`
+        )!
+        await act(async () => close.click())
+        expect(document.querySelector('[role="dialog"]')).toBeNull()
+        await vi.waitFor(() => expect(document.activeElement).toBe(trigger))
+    })
+
+    it("ignores swipe momentum, accepts new swipes, and preserves vertical scrolling and pinch zoom", async () => {
+        vi.stubGlobal(
+            "matchMedia",
+            vi.fn().mockReturnValue({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() })
+        )
+        await render("local", "/en/spencer/projects/blue-origin-broadcast")
+        const carousel = container.querySelector("#graphics .image-carousel")!
+        const activeImage = () =>
+            carousel.querySelector<HTMLImageElement>('[data-position="center"] img')!.getAttribute("src")
+        const wheel = async (options: WheelEventInit) => {
+            const event = new WheelEvent("wheel", { bubbles: true, cancelable: true, ...options })
+            await act(async () => {
+                carousel.dispatchEvent(event)
+            })
+            return event
+        }
+        vi.useFakeTimers()
+        try {
+            expect((await wheel({ deltaY: 100 })).defaultPrevented).toBe(false)
+            expect((await wheel({ deltaX: 100, ctrlKey: true })).defaultPrevented).toBe(false)
+            expect(activeImage()).toBe("/projects/blue-origin-telemetry-1.webp")
+            expect((await wheel({ deltaX: 20, deltaY: 2 })).defaultPrevented).toBe(true)
+            expect(activeImage()).toBe("/projects/blue-origin-telemetry-1.webp")
+            await wheel({ deltaX: 20 })
+            expect(activeImage()).toBe("/projects/blue-origin-telemetry-2.webp")
+            await wheel({ deltaX: 200 })
+            expect(activeImage()).toBe("/projects/blue-origin-telemetry-2.webp")
+            for (const deltaX of [160, 120, 90, 60, 40, 25, 16, 11, 8, 5, 3, 1]) {
+                await act(async () => {
+                    vi.advanceTimersByTime(50)
+                })
+                await wheel({ deltaX })
+                expect(activeImage()).toBe("/projects/blue-origin-telemetry-2.webp")
+            }
+            // A fresh swipe interrupts the momentum without requiring an idle gap.
+            await wheel({ deltaX: 18 })
+            await wheel({ deltaX: 22 })
+            expect(activeImage()).toBe("/projects/blue-origin-telemetry-3.webp")
+            for (const deltaX of [20, 12, 8, 4, 2]) {
+                await act(async () => vi.advanceTimersByTime(50))
+                await wheel({ deltaX })
+            }
+            // Reversing direction also starts a new swipe before the tail ends.
+            await wheel({ deltaX: -50 })
+            expect(activeImage()).toBe("/projects/blue-origin-telemetry-2.webp")
+            await act(async () => {
+                vi.advanceTimersByTime(300)
+            })
+            await wheel({ deltaX: -3, deltaMode: 1 })
+            expect(activeImage()).toBe("/projects/blue-origin-telemetry-1.webp")
+            await act(async () => vi.advanceTimersByTime(300))
+            await wheel({ deltaY: 50, shiftKey: true })
+            expect(activeImage()).toBe("/projects/blue-origin-telemetry-2.webp")
+            await act(async () => {
+                vi.advanceTimersByTime(200)
+            })
+        } finally {
+            vi.useRealTimers()
+        }
+    })
+
+    it.each(languages)("shows the Blue Origin carousel and preserves the video timestamp in %s", async (lang) => {
+        const media = { matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }
+        const matchMedia = vi.fn().mockReturnValue(media)
+        vi.stubGlobal("matchMedia", matchMedia)
+        await render("local", `/${lang}/spencer/projects/blue-origin-broadcast`)
+        const article = container.querySelector(".about-prose")!
+        const carousel = article.querySelector(".image-carousel")!
+        expect(carousel.querySelectorAll("img")).toHaveLength(3)
+        const activeImage = () => carousel.querySelector<HTMLImageElement>('[data-position="center"] img')!
+        expect(activeImage().getAttribute("src")).toBe("/projects/blue-origin-telemetry-1.webp")
+        expect(article.textContent).toContain("WebSocket")
+        expect(article.textContent).not.toContain("::carousel")
+        expect(article.textContent).not.toContain("::video")
+        const arrows = carousel.querySelectorAll<HTMLButtonElement>(".image-carousel-arrow")
+        await act(async () => arrows[0].click())
+        expect(activeImage().getAttribute("src")).toBe("/projects/blue-origin-telemetry-3.webp")
+        await act(async () => arrows[1].click())
+        expect(activeImage().getAttribute("src")).toBe("/projects/blue-origin-telemetry-1.webp")
+        const dots = carousel.querySelectorAll<HTMLButtonElement>(".image-carousel-page")
+        await act(async () => dots[1].click())
+        expect(activeImage().getAttribute("src")).toBe("/projects/blue-origin-telemetry-2.webp")
+        expect(dots[1].getAttribute("aria-current")).toBe("true")
+        expect(carousel.querySelector('[data-position="center"] button')?.getAttribute("aria-label")).toContain(
+            translations[lang].projects.blueOrigin.telemetry2Alt
+        )
+        media.matches = true
+        await act(async () => arrows[1].click())
+        expect(activeImage().getAttribute("src")).toBe("/projects/blue-origin-telemetry-3.webp")
+        const ns35 = article.querySelector("#broadcast iframe")!
+        expect(ns35.getAttribute("src")).toBe("https://www.youtube.com/embed/uTsgDDolXOA?start=1291")
+        expect(ns35.getAttribute("title")).toBe(translations[lang].projects.blueOrigin.ns35VideoTitle)
+        expect(article.querySelector('a[href="https://www.youtube.com/watch?v=uTsgDDolXOA&t=1291s"]')).not.toBeNull()
+        const video = article.querySelector("#graphics iframe")!
+        expect(video.getAttribute("src")).toBe("https://www.youtube.com/embed/KXysNxbGdCg?start=7228")
+        expect(video.getAttribute("title")).toBe(translations[lang].projects.blueOrigin.videoTitle)
+        expect(article.querySelector('a[href="https://www.youtube.com/watch?v=KXysNxbGdCg&t=7228s"]')).not.toBeNull()
+        const teamCarousel = article.querySelector("#credits .image-carousel")!
+        expect(teamCarousel.getAttribute("aria-label")).toBe(translations[lang].projects.blueOrigin.teamGalleryLabel)
+        expect(teamCarousel.querySelectorAll("img")).toHaveLength(2)
+        const teamImage = () => teamCarousel.querySelector<HTMLImageElement>('[data-position="center"] img')!
+        const teamNext = teamCarousel.querySelectorAll<HTMLButtonElement>(".image-carousel-arrow")[1]
+        expect(teamCarousel.querySelector('[data-position="right"] img')?.getAttribute("src")).toBe(
+            "/projects/blue-origin-team-blue-moon.webp"
+        )
+        await act(async () => teamNext.click())
+        expect(teamImage().getAttribute("src")).toBe("/projects/blue-origin-team-blue-moon.webp")
+        expect(teamCarousel.querySelector('[data-position="left"] img')?.getAttribute("src")).toBe(
+            "/projects/blue-origin-team.webp"
+        )
+        await act(async () => teamNext.click())
+        expect(teamImage().getAttribute("src")).toBe("/projects/blue-origin-team.webp")
+        expect(activeImage().getAttribute("src")).toBe("/projects/blue-origin-telemetry-3.webp")
+    })
+
+    it.each(languages)("credits the bevy_vello collaborators and embeds the meetup talk in %s", async (lang) => {
+        await render("local", `/${lang}/spencer/projects/bevy-vello`)
+        const article = container.querySelector(".about-prose")!
+        expect(article.querySelector('a[href="https://github.com/sebasjham"]')?.textContent).toContain(
+            "Sebastian Hamel"
+        )
+        expect(article.textContent).toContain("Adobe Flash")
+        expect(article.textContent).not.toContain("::video")
+        const video = article.querySelector("#community iframe")!
+        expect(video.getAttribute("src")).toBe("https://www.youtube.com/embed/VQGQhotekvY")
+        expect(video.getAttribute("title")).toBe(translations[lang].projects.bevyVello.talkTitle)
+        expect(article.querySelector('a[href="https://www.youtube.com/watch?v=VQGQhotekvY"]')).not.toBeNull()
+    })
+
+    it.each(languages)(
+        "shows a translated press-release link beneath the dedicated project title in %s",
+        async (lang) => {
+            await render("local", `/${lang}/spencer/projects/blue-origin-broadcast`)
+            const header = container.querySelector(".project-story-header")!
+            const link = header.querySelector<HTMLAnchorElement>(".project-link")!
+            expect(container.querySelector(".featured-project-label")).toBeNull()
+            expect(header.querySelector("h1")?.nextElementSibling?.className).toBe("post-description")
+            expect(header.querySelector(".post-description")?.nextElementSibling?.className).toBe("project-links")
+            expect(link.textContent).toContain(translations[lang].projectsPage.links.pressRelease)
+            expect(link.getAttribute("href")).toBe("https://www.blueorigin.com/missions/ng-1")
+            expect(link.getAttribute("target")).toBe("_blank")
+            expect(link.getAttribute("rel")).toContain("noopener")
+        }
+    )
+
     it("collapses and expands the contents with an accessible toggle", async () => {
         await render("local", "/en/spencer/about")
         const toggle = container.querySelector<HTMLButtonElement>('button[aria-controls="about-contents-links"]')!
@@ -107,6 +288,12 @@ describe("About and portfolio routes", () => {
         await render(site, path)
         const copy = translations[lang]
         expect(container.querySelector("h1")?.textContent).toBe(copy.aboutPage.title)
+        const projectsSection = container.querySelector("#projects")!
+        const projectsLink = projectsSection.querySelector("p a")!
+        expect(projectsLink.getAttribute("href")).toBe(`/${lang}/spencer/projects`)
+        expect(projectsLink.hasAttribute("target")).toBe(false)
+        expect(projectsSection.querySelectorAll("p")).toHaveLength(1)
+        expect(projectsSection.querySelector("ul")).toBeNull()
         expect(container.querySelector("#status")?.textContent).toContain(
             aboutSections(lang)[0].body.split("\n").filter(Boolean).at(-1)
         )

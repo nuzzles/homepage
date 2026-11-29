@@ -88,11 +88,31 @@ describe("profile controls", () => {
         const cards = [...container.querySelectorAll(".project-card")]
         expect(cards).toHaveLength(getProfile("spencer").projects!.length)
         for (const card of cards) {
-            expect(card.getAttribute("target")).toBe("_blank")
-            expect(card.getAttribute("rel")).toContain("noopener")
+            const link = card.querySelector(".project-card-link")!
+            expect(link.getAttribute("target")).toBe("_blank")
+            expect(link.getAttribute("rel")).toContain("noopener")
             expect(card.querySelector(".external-link-marker")).not.toBeNull()
             expect(card.querySelector(".project-category, .project-technologies")).toBeNull()
         }
+    })
+    it.each(["en", "fr", "fa"])("links featured project cards to their %s pages", async (language) => {
+        window.history.replaceState({}, "", `/${language}/spencer`)
+        await act(async () => {
+            await i18n.changeLanguage(language)
+            root.render(<App key={language} />)
+        })
+        const destinations = [...container.querySelectorAll(".project-card a")].map((link) => link.getAttribute("href"))
+        expect(destinations).toContain(`/${language}/spencer/projects/blue-origin-broadcast`)
+        expect(destinations).toContain(`/${language}/spencer/projects/bevy-vello`)
+        expect(destinations).toContain("https://monet3d.com")
+        expect(destinations).toContain("https://www.blueorigin.com/missions/ng-1")
+        expect(container.querySelectorAll(".project-writeup-link")).toHaveLength(2)
+        for (const link of container.querySelectorAll(".project-writeup-link")) {
+            expect(link.getAttribute("aria-label")).not.toContain("projectsPage.")
+            expect(link.getAttribute("target")).toBe("_blank")
+            expect(link.getAttribute("rel")).toContain("noopener")
+        }
+        expect(container.querySelector("a a")).toBeNull()
     })
     it("keeps the blog link usable when the latest feed fails", async () => {
         vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")))

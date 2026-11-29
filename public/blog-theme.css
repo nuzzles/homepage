@@ -46,9 +46,6 @@ body {
     padding-block: var(--blog-top-padding);
 }
 
-.post-title {
-    max-width: 950px;
-}
 
 .draft-marker {
     display: inline-block;
@@ -372,7 +369,6 @@ table td {
 .archive-posts p { margin: 0; color: var(--muted-foreground); }
 .archive-posts time { font-size: .9rem; }
 .reading-post { padding: 0; border: 0; border-radius: 0; background: transparent; }
-.post-breadcrumb { margin-bottom: 24px; }
 .reading-layout { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 3fr); gap: var(--layout-gap); }
 .reading-layout .post-content { min-width: 0; width: 100%; max-width: var(--reading-width); grid-column: 2; }
 .reading-layout .post-content > :first-child { margin-top: 0; }
@@ -435,7 +431,6 @@ table td {
 .post-content pre { overflow-x: auto; }
 .post-content table { border-collapse: collapse; width: 100%; }
 .post-content th, .post-content td { padding: 12px; border: 1px solid var(--border-color); }
-.post-description { max-width: var(--reading-width); font-size: var(--type-lead); color: var(--muted-foreground); }
 .archive-posts, .post-timeline ol, .post-tags ul { padding: 0; }
 .contents-links ul { list-style: none; padding: 0; margin: 0; }
 .contents-links ul ul a { padding-inline-start: 24px; }

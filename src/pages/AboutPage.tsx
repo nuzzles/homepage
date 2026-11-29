@@ -10,22 +10,19 @@ import { ExternalLink } from "lucide-react"
 import { ProfileBiography } from "@/components/ProfileBiography"
 import { useLanguage } from "@/hooks/useLanguage"
 import { useProfile } from "@/hooks/useProfile"
+import { useProfileNavigation } from "@/hooks/useProfileNavigation"
 import { usePageAnchor } from "@/hooks/usePageAnchor"
-import { getConfiguredSite } from "@/site"
 import { languageConfig } from "@/i18n/i18n"
-import { getProfileHomePath, getSpencerBlogPath, isProfileId } from "@/profiles"
 
 export const AboutPage = () => {
     usePageAnchor()
-    const { t, language, routePrefix, localizedPath } = useLanguage()
+    const { t, language, routePrefix } = useLanguage()
     const profile = useProfile()
+    const navigation = useProfileNavigation()
     const page = profile.about
     if (!page) return null
     const title = `${t(page.titleKey)} | ${profile.fullName}`
     const canonical = `${profile.canonicalUrl}${routePrefix}${page.path}`
-    const home = localizedPath(getProfileHomePath(window.location.hostname, profile.id))
-    const site = getConfiguredSite()
-    const blog = getSpencerBlogPath(window.location.hostname, isProfileId(site) ? site : null)
     const sections = aboutSections(language)
     return (
         <div className="profile-page portfolio-page about-page">
@@ -56,19 +53,6 @@ export const AboutPage = () => {
                 components={{
                     p: ({ children }) => {
                         if (children === "::biography") return <ProfileBiography />
-                        if (children === "::projects")
-                            return (
-                                <ul className="about-project-list">
-                                    {profile.projects?.map((project) => (
-                                        <li key={project.id}>
-                                            <a href={project.href} target="_blank" rel="noopener noreferrer">
-                                                {project.name}
-                                            </a>
-                                            <p>{t(project.descriptionKey)}</p>
-                                        </li>
-                                    ))}
-                                </ul>
-                            )
                         if (children === "::identity")
                             return (
                                 <table className="identity-table">
@@ -146,8 +130,9 @@ export const AboutPage = () => {
                         return <p>{children}</p>
                     },
                     a: ({ href, children }) => {
-                        if (href === "projects") return <Link to={`${home}#projects`}>{children}</Link>
-                        if (href === "blog") return <a href={blog ?? "/blog/"}>{children}</a>
+                        if (href === "projects" && navigation.projects)
+                            return <Link to={navigation.projects}>{children}</Link>
+                        if (href === "blog") return <a href={navigation.blog ?? "/blog/"}>{children}</a>
                         return (
                             <a href={href} target="_blank" rel="noopener noreferrer">
                                 {children}

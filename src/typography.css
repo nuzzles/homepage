@@ -12,6 +12,21 @@
     text-transform: none;
 }
 
+/* Shared header typography for blog posts and dedicated project pages. */
+.post-title {
+    max-width: 950px;
+    overflow-wrap: anywhere;
+}
+.post-breadcrumb {
+    margin-bottom: var(--space-6);
+}
+.post-description {
+    max-width: var(--reading-width);
+    margin-bottom: var(--space-6);
+    font-size: var(--type-lead);
+    color: var(--muted-foreground);
+}
+
 .about-prose,
 .post-content {
     font-size: var(--type-lead);

@@ -42,7 +42,7 @@
         "andA": "و یک",
         "biographies": {
             "spencer": {
-                "introduction": "من عضو کادر فنی <blue>Blue Origin</blue>، <rust>عضو تیم تریاژ Rust</rust>، <bevy>مشارکت‌کننده در Bevy</bevy>، <trunk>نگه‌دارندهٔ اصلی Trunk</trunk> و <linebender>نگه‌دارنده در Linebender</linebender> هستم.",
+                "introduction": "من عضو کادر فنی <blue>Blue Origin</blue> و <nominal>Nominal</nominal> هستم. من <rust>عضو تیم تریاژ Rust</rust>، <bevy>مشارکت‌کننده در Bevy</bevy>، <trunk>نگه‌دارندهٔ اصلی Trunk</trunk> و <linebender>نگه‌دارنده در Linebender</linebender> هستم.",
                 "details": ""
             },
             "sara": {
@@ -109,7 +109,16 @@
             "description": "یک موتور سه‌بعدی اعلانی و استودیوی مشارکتی برای گرافیک پخش و رویدادهای زنده."
         },
         "bevyVello": {
-            "description": "ادغام گرافیک برداری شتاب‌یافته با GPU در Vello با موتور بازی Bevy."
+            "description": "ادغام گرافیک برداری شتاب‌یافته با GPU در Vello با موتور بازی Bevy.",
+            "imageAlt": "تصویر بندانگشتی Bevy Meetup برای سخنرانی اسپنسر ایمبلو دربارهٔ گرافیک برداری محاسبه‌محور با bevy_vello",
+            "talkTitle": "پنجمین Bevy Meetup: گرافیک برداری محاسبه‌محور با bevy_vello",
+            "experimentsLabel": "آزمایش‌های تبدیل پویانمایی سه‌بعدی به برداری دوبعدی",
+            "experiment1Alt": "مدل یک شخصیت آبی تیره که در Blender انتخاب شده و ابزارهای مدل‌سازی کنار آن دیده می‌شوند.",
+            "experiment2Alt": "نمای روبه‌روی مدل شخصیت با دست‌های باز در Blender.",
+            "experiment3Alt": "نمای جانبی مدل شخصیت و دم آن روی شبکهٔ Blender.",
+            "experiment4Alt": "شخصیت آبی روشن از روبه‌رو روی پس‌زمینهٔ شطرنجی رندر شده است.",
+            "experiment5Alt": "نمای سه‌رخ شخصیت آبی روشن روی پس‌زمینهٔ شطرنجی.",
+            "experiment6Alt": "شخصیت به لایه‌های جدا تقسیم شده و چشم‌ها، دهان، تنه، دست‌ها و پاهایش از هم فاصله گرفته‌اند."
         },
         "trunk": {
             "description": "ابزار ساخت برنامه‌های Rust WebAssembly؛ از توسعهٔ محلی و بازخوانی آنی تا آماده‌سازی برای انتشار."
@@ -125,6 +134,20 @@
         },
         "nvtx": {
             "description": "رابط‌های ایمن Rust برای کیت توسعهٔ NVIDIA Tools Extension ‏(NVTX)."
+        },
+        "blueOrigin": {
+            "name": "پخش زندهٔ Blue Origin",
+            "description": "تله‌متری پخش زنده و گرافیک شتاب‌یافته با GPU برای مأموریت‌های نیو شپرد و نیو گلن.",
+            "imageAlt": "تصویر رسمی پخش NG-1 با موتورهای نیو گلن و نشان مأموریت",
+            "videoTitle": "پخش NG-1: گرافیک همزاد دیجیتال زمین در زمان ۲:۰۰:۲۸",
+            "galleryLabel": "تصاویر گرافیک پخش Blue Origin",
+            "telemetry1Alt": "افق زمین با مسیرهای پرواز از مجتمع پرتاب ۳۶ و نشانگرهای نورانی موقعیت.",
+            "telemetry2Alt": "نمایی باز از زمین که آمریکای شمالی، اقیانوس اطلس و مسیر پرواز را نشان می‌دهد.",
+            "telemetry3Alt": "نمای نزدیک فلوریدا با مجتمع پرتاب ۳۶، مسیرهای پرواز جداشونده و نشانگرهای موقعیت.",
+            "ns35VideoTitle": "پخش NS-35: توزیع تله‌متری در عمل در زمان ۲۱:۳۱",
+            "teamGalleryLabel": "عکس‌های تیم Blue Origin",
+            "teamAlt": "تیم ما در کنار هم در Blue Origin.",
+            "teamBlueMoonAlt": "عکس تیمی در مقابل نمایشگاه ماه‌نشین Blue Moon."
         }
     },
     "aboutPage": {
@@ -155,7 +178,7 @@
     "latest": {
         "title": "تازه‌ها",
         "draft": "پیش‌نویس",
-        "more": "دیدن نوشته‌های بیشتر"
+        "more": "همهٔ نوشته‌های وبلاگ"
     },
     "heading": {
         "permalink": "پیوند به {{heading}}"
@@ -177,5 +200,30 @@
         "title": "صفحه پیدا نشد",
         "description": "این صفحه پیدا نشد. ممکن است جابه‌جا شده باشد یا پیوند نادرست باشد.",
         "goHome": "بازگشت به صفحهٔ اصلی"
+    },
+    "projectsPage": {
+        "breadcrumb": "مسیر راهبری",
+        "description": "محصولات، گرافیک و ابزارها؛ مجموعه‌ای از پروژه‌هایی که می‌سازم یا در نگهداری آن‌ها مشارکت دارم.",
+        "more": "همهٔ پروژه‌ها",
+        "featured": "پروژهٔ برگزیده",
+        "links": {
+            "source": "مشاهدهٔ کد منبع",
+            "crates": "Crates.io",
+            "pressRelease": "مشاهدهٔ بیانیهٔ مطبوعاتی"
+        },
+        "back": "همهٔ پروژه‌ها",
+        "all": "همهٔ پروژه‌ها",
+        "watchVideo": "تماشا در YouTube",
+        "carousel": "چرخ‌نمای تصاویر",
+        "previousImage": "تصویر قبلی",
+        "nextImage": "تصویر بعدی",
+        "showImage": "نمایش تصویر {{number}}",
+        "imagePosition": "تصویر {{number}} از {{total}}",
+        "chooseImage": "انتخاب تصویر",
+        "learnMoreAbout": "دربارهٔ {{name}} بیشتر بدانید",
+        "visitProject": "بازدید از {{name}}",
+        "learnMore": "بیشتر بدانید",
+        "viewImage": "نمایش تصویر {{number}}",
+        "closeImage": "بستن نمایشگر تصویر"
     }
 }

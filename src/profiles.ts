@@ -35,8 +35,40 @@ export interface ProfilePageConfig {
 export interface ProjectConfig {
     id: string
     name: string
+    nameKey?: string
     href: string
     descriptionKey: string
+    feature?: {
+        slug: string
+        image: string
+        imageAltKey: string
+        lastModified: string
+        links?: readonly ProjectLinkConfig[]
+        videos?: readonly ProjectVideoConfig[]
+        carousels?: Readonly<Record<string, ProjectCarouselConfig>>
+    }
+}
+
+export interface ProjectCarouselConfig {
+    labelKey: string
+    imageFit?: "cover" | "contain"
+    images: readonly { src: string; altKey: string }[]
+}
+
+export function sortProjectsByName(projects: readonly ProjectConfig[] = []): ProjectConfig[] {
+    return [...projects].sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }))
+}
+
+export interface ProjectVideoConfig {
+    id: string
+    youtubeId: string
+    titleKey: string
+    startSeconds?: number
+}
+
+export interface ProjectLinkConfig {
+    kind: "source" | "crates" | "pressRelease"
+    href: string
 }
 
 export interface ProfileConfig {
@@ -56,6 +88,7 @@ export interface ProfileConfig {
     staticMeta: StaticProfileMeta
     lastModified: string
     howIWork?: ProfilePageConfig
+    projectsPage?: ProfilePageConfig
     readingList?: ProfilePageConfig
     about?: ProfilePageConfig
     projects?: readonly ProjectConfig[]

@@ -22,7 +22,7 @@
             "keywords": "Spencer Imbleau, software engineer, research engineer, resume, CV, portfolio, projects",
             "noscriptRole": "Software Engineer"
         },
-        "lastModified": "2026-09-05",
+        "lastModified": "2026-11-28",
         "resume": {
             "pdfUrl": "https://nuzzles.github.io/resume/resume.pdf",
             "embedUrl": "https://nuzzles.github.io/resume/embed.html",
@@ -49,11 +49,76 @@
         },
         "about": {
             "path": "/about",
-            "lastModified": "2026-11-24",
+            "lastModified": "2026-11-28",
             "titleKey": "aboutPage.title",
             "descriptionKey": "aboutPage.description"
         },
         "projects": [
+            {
+                "id": "blueOrigin",
+                "name": "Blue Origin",
+                "nameKey": "projects.blueOrigin.name",
+                "href": "https://www.blueorigin.com/missions/ng-1",
+                "descriptionKey": "projects.blueOrigin.description",
+                "feature": {
+                    "slug": "blue-origin-broadcast",
+                    "image": "/projects/blue-origin-broadcast.webp",
+                    "imageAltKey": "projects.blueOrigin.imageAlt",
+                    "lastModified": "2026-11-28",
+                    "links": [
+                        {
+                            "kind": "pressRelease",
+                            "href": "https://www.blueorigin.com/missions/ng-1"
+                        }
+                    ],
+                    "videos": [
+                        {
+                            "id": "ng1",
+                            "youtubeId": "KXysNxbGdCg",
+                            "titleKey": "projects.blueOrigin.videoTitle",
+                            "startSeconds": 7228
+                        },
+                        {
+                            "id": "ns35",
+                            "youtubeId": "uTsgDDolXOA",
+                            "titleKey": "projects.blueOrigin.ns35VideoTitle",
+                            "startSeconds": 1291
+                        }
+                    ],
+                    "carousels": {
+                        "graphics": {
+                            "labelKey": "projects.blueOrigin.galleryLabel",
+                            "images": [
+                                {
+                                    "src": "/projects/blue-origin-telemetry-1.webp",
+                                    "altKey": "projects.blueOrigin.telemetry1Alt"
+                                },
+                                {
+                                    "src": "/projects/blue-origin-telemetry-2.webp",
+                                    "altKey": "projects.blueOrigin.telemetry2Alt"
+                                },
+                                {
+                                    "src": "/projects/blue-origin-telemetry-3.webp",
+                                    "altKey": "projects.blueOrigin.telemetry3Alt"
+                                }
+                            ]
+                        },
+                        "team": {
+                            "labelKey": "projects.blueOrigin.teamGalleryLabel",
+                            "images": [
+                                {
+                                    "src": "/projects/blue-origin-team.webp",
+                                    "altKey": "projects.blueOrigin.teamAlt"
+                                },
+                                {
+                                    "src": "/projects/blue-origin-team-blue-moon.webp",
+                                    "altKey": "projects.blueOrigin.teamBlueMoonAlt"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
             {
                 "id": "monet",
                 "name": "Monet",
@@ -64,7 +129,58 @@
                 "id": "bevyVello",
                 "name": "bevy_vello",
                 "href": "https://github.com/linebender/bevy_vello",
-                "descriptionKey": "projects.bevyVello.description"
+                "descriptionKey": "projects.bevyVello.description",
+                "feature": {
+                    "slug": "bevy-vello",
+                    "image": "/projects/bevy-vello-meetup.webp",
+                    "imageAltKey": "projects.bevyVello.imageAlt",
+                    "lastModified": "2026-11-28",
+                    "links": [
+                        {
+                            "kind": "source",
+                            "href": "https://github.com/linebender/bevy_vello"
+                        }
+                    ],
+                    "videos": [
+                        {
+                            "id": "meetup",
+                            "youtubeId": "VQGQhotekvY",
+                            "titleKey": "projects.bevyVello.talkTitle"
+                        }
+                    ],
+                    "carousels": {
+                        "experiments": {
+                            "labelKey": "projects.bevyVello.experimentsLabel",
+                            "imageFit": "contain",
+                            "images": [
+                                {
+                                    "src": "/projects/bevy-vello-animation-1.webp",
+                                    "altKey": "projects.bevyVello.experiment1Alt"
+                                },
+                                {
+                                    "src": "/projects/bevy-vello-animation-2.webp",
+                                    "altKey": "projects.bevyVello.experiment2Alt"
+                                },
+                                {
+                                    "src": "/projects/bevy-vello-animation-3.webp",
+                                    "altKey": "projects.bevyVello.experiment3Alt"
+                                },
+                                {
+                                    "src": "/projects/bevy-vello-animation-4.webp",
+                                    "altKey": "projects.bevyVello.experiment4Alt"
+                                },
+                                {
+                                    "src": "/projects/bevy-vello-animation-5.webp",
+                                    "altKey": "projects.bevyVello.experiment5Alt"
+                                },
+                                {
+                                    "src": "/projects/bevy-vello-animation-6.webp",
+                                    "altKey": "projects.bevyVello.experiment6Alt"
+                                }
+                            ]
+                        }
+                    }
+                }
             },
             {
                 "id": "trunk",
@@ -103,7 +219,13 @@
             "titleKey": "readingListPage.title",
             "descriptionKey": "readingListPage.description"
         },
-        "footerBackToTop": true
+        "footerBackToTop": true,
+        "projectsPage": {
+            "path": "/projects",
+            "lastModified": "2026-11-28",
+            "titleKey": "projects.title",
+            "descriptionKey": "projectsPage.description"
+        }
     },
     "sara": {
         "firstName": "Sara",
