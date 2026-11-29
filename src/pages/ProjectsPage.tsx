@@ -1,14 +1,16 @@
 import { Helmet } from "react-helmet-async"
 import { Link, useParams } from "react-router-dom"
-import { ArrowLeft, ExternalLink } from "lucide-react"
 import { ProfileHeader } from "@/components/ProfileHeader"
 import { ProfileFooter } from "@/components/ProfileFooter"
 import { ProjectGrid } from "@/components/ProjectGrid"
-import { FeaturedProjectImage, FeaturedProjectLabel } from "@/components/FeaturedProject"
+import { ProjectLinks } from "@/components/ProjectLinks"
+import { ProjectVideo } from "@/components/ProjectVideo"
+import { ProjectCarousel } from "@/components/ProjectCarousel"
+import { FeaturedProjectCard, FeaturedProjectImage } from "@/components/FeaturedProject"
 import { MarkdownReadingLayout } from "@/components/MarkdownReadingLayout"
-import { Button } from "@/components/ui/button"
 import { NotFoundPage } from "@/pages/NotFoundPage"
 import { projectContent } from "@/content/projects"
+import { sortProjectsByName } from "@/profiles"
 import { useLanguage } from "@/hooks/useLanguage"
 import { useProfile } from "@/hooks/useProfile"
 import { useProfileNavigation } from "@/hooks/useProfileNavigation"
@@ -60,26 +62,36 @@ export const ProjectsPage = () => {
                 <ProfileHeader />
                 {project && feature ? (
                     <>
-                        <div className="project-story-header">
-                            <Button asChild variant="link" className="project-back-link">
-                                <Link to={navigation.projects}>
-                                    <ArrowLeft aria-hidden="true" className="rtl:rotate-180" />
-                                    {t("projectsPage.back")}
-                                </Link>
-                            </Button>
-                            <header className="portfolio-intro">
-                                <FeaturedProjectLabel />
-                                <h1 id="project-title">
+                        <header className="project-story-header">
+                            <div className="project-story-copy">
+                                <nav className="post-breadcrumb" aria-label={t("projectsPage.breadcrumb")}>
+                                    <Link to={navigation.projects}>{t(page.titleKey)}</Link>
+                                </nav>
+                                <h1 className="post-title" id="project-title">
                                     <bdi>{projectName}</bdi>
                                 </h1>
-                                <p className="portfolio-deck">{description}</p>
-                            </header>
-                            <FeaturedProjectImage feature={feature} eager />
-                        </div>
+                                <p className="post-description">{description}</p>
+                                <ProjectLinks links={feature.links} />
+                            </div>
+                            <div className="project-story-image">
+                                <FeaturedProjectImage feature={feature} eager />
+                            </div>
+                        </header>
                         <MarkdownReadingLayout
                             {...projectContent(feature.slug, language)}
                             labelledBy="project-title"
                             components={{
+                                p: ({ children }) => {
+                                    if (typeof children === "string" && children.startsWith("::carousel:")) {
+                                        const carousel = feature.carousels?.[children.slice(11)]
+                                        if (carousel) return <ProjectCarousel {...carousel} />
+                                    }
+                                    if (typeof children === "string" && children.startsWith("::video:")) {
+                                        const video = feature.videos?.find(({ id }) => id === children.slice(8))
+                                        if (video) return <ProjectVideo {...video} />
+                                    }
+                                    return <p>{children}</p>
+                                },
                                 a: ({ href, children }) => (
                                     <a href={href} target="_blank" rel="noopener noreferrer">
                                         {children}
@@ -88,15 +100,6 @@ export const ProjectsPage = () => {
                                 ),
                             }}
                         />
-                        <div className="project-story-links">
-                            <Button asChild variant="outline">
-                                <a href={project.href} target="_blank" rel="noopener noreferrer">
-                                    {t("projectsPage.visit")}
-                                    <ExternalLink aria-hidden="true" />
-                                    <span className="sr-only">{t("navigation.newTab")}</span>
-                                </a>
-                            </Button>
-                        </div>
                     </>
                 ) : (
                     <>
@@ -105,25 +108,14 @@ export const ProjectsPage = () => {
                         </header>
                         <div className="projects-gallery">
                             <div className="editorial-spreads">
-                                {profile.projects?.map(
+                                {sortProjectsByName(profile.projects).map(
                                     (item) =>
                                         item.feature && (
-                                            <Link
-                                                className="editorial-spread"
+                                            <FeaturedProjectCard
                                                 key={item.id}
+                                                project={item}
                                                 to={`${navigation.projects}/${item.feature.slug}`}
-                                                aria-labelledby={`project-${item.id}`}
-                                            >
-                                                <div className="featured-project-heading">
-                                                    <FeaturedProjectLabel />
-                                                    <h2 id={`project-${item.id}`}>
-                                                        <bdi>{item.nameKey ? t(item.nameKey) : item.name}</bdi>
-                                                        <span className="sr-only"> — {t("projectsPage.featured")}</span>
-                                                    </h2>
-                                                </div>
-                                                <p className="portfolio-deck">{t(item.descriptionKey)}</p>
-                                                <FeaturedProjectImage feature={item.feature} />
-                                            </Link>
+                                            />
                                         )
                                 )}
                             </div>

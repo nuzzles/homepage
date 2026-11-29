@@ -1,31 +1,50 @@
-import { ExternalLink } from "lucide-react"
-import type { ProjectConfig } from "@/profiles"
+import { ExternalLink, FileText } from "lucide-react"
+import { sortProjectsByName, type ProjectConfig } from "@/profiles"
 import { useProfile } from "@/hooks/useProfile"
 import { useLanguage } from "@/hooks/useLanguage"
+import { useProfileNavigation } from "@/hooks/useProfileNavigation"
+import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
 
 export const ProjectGrid = ({ projects }: { projects?: readonly ProjectConfig[] }) => {
     const profile = useProfile()
     const { t } = useLanguage()
-    const items = projects ?? profile.projects
-    if (!items?.length) return null
+    const navigation = useProfileNavigation()
+    const items = sortProjectsByName(projects ?? profile.projects)
+    if (!items.length) return null
     return (
         <div className="project-grid">
-            {items.map((project) => (
-                <a
-                    className="project-card"
-                    href={project.href}
-                    key={project.id}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    <h3>{project.nameKey ? t(project.nameKey) : project.name}</h3>
-                    <p className="project-description">{t(project.descriptionKey)}</p>
-                    <span className="external-link-marker">
-                        <ExternalLink aria-hidden="true" />
-                        <span className="sr-only">{t("navigation.newTab")}</span>
-                    </span>
-                </a>
-            ))}
+            {items.map((project) => {
+                const name = project.nameKey ? t(project.nameKey) : project.name
+                return (
+                    <Card className="project-card rounded-none border-0" key={project.id}>
+                        {project.feature && navigation.projects && (
+                            <Button asChild variant="ghost" size="icon" className="project-writeup-link">
+                                <a
+                                    href={`${navigation.projects}/${project.feature.slug}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`${t("projectsPage.learnMoreAbout", { name })} (${t("navigation.newTab")})`}
+                                    title={t("projectsPage.learnMoreAbout", { name })}
+                                >
+                                    <span className="project-writeup-marker">
+                                        <FileText aria-hidden="true" />
+                                        <span>{t("projectsPage.learnMore")}</span>
+                                    </span>
+                                </a>
+                            </Button>
+                        )}
+                        <a className="project-card-link" href={project.href} target="_blank" rel="noopener noreferrer">
+                            <h3>{name}</h3>
+                            <p className="project-description">{t(project.descriptionKey)}</p>
+                            <span className="external-link-marker" title={t("projectsPage.visitProject", { name })}>
+                                <ExternalLink aria-hidden="true" />
+                                <span className="sr-only">{t("navigation.newTab")}</span>
+                            </span>
+                        </a>
+                    </Card>
+                )
+            })}
         </div>
     )
 }

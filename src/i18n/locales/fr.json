@@ -42,7 +42,7 @@
         "andA": "et un",
         "biographies": {
             "spencer": {
-                "introduction": "Je suis membre du personnel technique chez <blue>Blue Origin</blue>, <rust>membre de l’équipe de triage de Rust</rust>, <bevy>contributeur à Bevy</bevy>, <trunk>mainteneur principal de Trunk</trunk> et <linebender>mainteneur chez Linebender</linebender>.",
+                "introduction": "Je suis membre du personnel technique chez <blue>Blue Origin</blue> et <nominal>Nominal</nominal>. Je suis <rust>membre de l’équipe de triage de Rust</rust>, <bevy>contributeur à Bevy</bevy>, <trunk>mainteneur principal de Trunk</trunk> et <linebender>mainteneur chez Linebender</linebender>.",
                 "details": ""
             },
             "sara": {
@@ -110,7 +110,15 @@
         },
         "bevyVello": {
             "description": "L’intégration du rendu vectoriel accéléré par GPU de Vello dans le moteur de jeu Bevy.",
-            "imageAlt": "Un tigre dessiné en graphisme vectoriel avec bevy_vello"
+            "imageAlt": "Miniature du Bevy Meetup pour la présentation de Spencer Imbleau sur le graphisme vectoriel fondé sur le calcul GPU avec bevy_vello",
+            "talkTitle": "Bevy Meetup nº 5 : rendu vectoriel fondé sur le calcul GPU avec bevy_vello",
+            "experimentsLabel": "Expériences d’animation vectorielle de la 3D à la 2D",
+            "experiment1Alt": "Un modèle de personnage bleu foncé sélectionné dans Blender, avec les commandes de modélisation visibles.",
+            "experiment2Alt": "Vue de face du personnage, les bras tendus, dans Blender.",
+            "experiment3Alt": "Vue de profil du personnage et de sa queue sur la grille de Blender.",
+            "experiment4Alt": "Un personnage bleu vif rendu de face sur un fond en damier.",
+            "experiment5Alt": "Vue de trois quarts du personnage bleu vif sur un fond en damier.",
+            "experiment6Alt": "Le personnage décomposé en couches, avec les yeux, la bouche, le torse, les bras et les jambes séparés."
         },
         "trunk": {
             "description": "Un outil de compilation Rust WebAssembly, du développement local avec rechargement à chaud à la préparation pour la production."
@@ -130,7 +138,16 @@
         "blueOrigin": {
             "name": "Diffusion en direct de Blue Origin",
             "description": "Télémétrie de diffusion et graphismes accélérés par GPU pour les missions New Shepard et New Glenn.",
-            "imageAlt": "Visuel officiel de la diffusion NG-1 montrant les moteurs de New Glenn et l’écusson de la mission"
+            "imageAlt": "Visuel officiel de la diffusion NG-1 montrant les moteurs de New Glenn et l’écusson de la mission",
+            "videoTitle": "Diffusion NG-1 : jumeau numérique de la Terre à 2:00:28",
+            "galleryLabel": "Captures des graphismes de diffusion de Blue Origin",
+            "telemetry1Alt": "L’horizon terrestre avec des trajectoires depuis le complexe de lancement 36 et des repères de position lumineux.",
+            "telemetry2Alt": "Une vue d’ensemble de la Terre montrant l’Amérique du Nord, l’océan Atlantique et une trajectoire de vol.",
+            "telemetry3Alt": "Une vue rapprochée de la Floride montrant le complexe de lancement 36, des trajectoires divergentes et des repères de position.",
+            "ns35VideoTitle": "Diffusion NS-35 : distribution de télémétrie en action à 21:31",
+            "teamGalleryLabel": "Photos de l’équipe de Blue Origin",
+            "teamAlt": "Notre équipe réunie chez Blue Origin.",
+            "teamBlueMoonAlt": "Une photo d’équipe devant la présentation de l’atterrisseur lunaire Blue Moon."
         }
     },
     "aboutPage": {
@@ -161,7 +178,7 @@
     "latest": {
         "title": "Derniers articles",
         "draft": "Brouillon",
-        "more": "Voir tous les articles"
+        "more": "Tous les articles du blog"
     },
     "heading": {
         "permalink": "Lien vers {{heading}}"
@@ -185,11 +202,28 @@
         "goHome": "Retour à l’accueil"
     },
     "projectsPage": {
+        "breadcrumb": "Fil d’Ariane",
         "description": "Produits, graphisme et outils. Quelques projets que je développe ou contribue à maintenir.",
         "more": "Tous les projets",
         "featured": "Projet à la une",
-        "visit": "Voir le projet",
+        "links": {
+            "source": "Voir le code source",
+            "crates": "Crates.io",
+            "pressRelease": "Voir le communiqué de presse"
+        },
         "back": "Tous les projets",
-        "all": "Tous les projets"
+        "all": "Tous les projets",
+        "watchVideo": "Regarder sur YouTube",
+        "carousel": "Carrousel d’images",
+        "previousImage": "Image précédente",
+        "nextImage": "Image suivante",
+        "showImage": "Afficher l’image {{number}}",
+        "imagePosition": "Image {{number}} sur {{total}}",
+        "chooseImage": "Choisir une image",
+        "learnMoreAbout": "En savoir plus sur {{name}}",
+        "visitProject": "Visiter {{name}}",
+        "learnMore": "En savoir plus",
+        "viewImage": "Agrandir l’image {{number}}",
+        "closeImage": "Fermer la visionneuse"
     }
 }

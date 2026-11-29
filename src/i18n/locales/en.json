@@ -42,7 +42,7 @@
         "andA": "and a",
         "biographies": {
             "spencer": {
-                "introduction": "I am a member of technical staff at <blue>Blue Origin</blue>, a <rust>Rust triage team member</rust>, a <bevy>Bevy contributor</bevy>, a <trunk>Trunk core maintainer</trunk>, and a <linebender>Linebender maintainer</linebender>.",
+                "introduction": "I am a member of technical staff at <blue>Blue Origin</blue> and <nominal>Nominal</nominal>. I am a <rust>Rust triage team member</rust>, a <bevy>Bevy contributor</bevy>, a <trunk>Trunk core maintainer</trunk>, and a <linebender>Linebender maintainer</linebender>.",
                 "details": ""
             },
             "sara": {
@@ -110,7 +110,15 @@
         },
         "bevyVello": {
             "description": "Bringing Vello’s GPU-accelerated vector graphics to the Bevy game engine.",
-            "imageAlt": "A tiger drawn with vector graphics in bevy_vello"
+            "imageAlt": "Bevy Meetup thumbnail for Spencer Imbleau’s talk, Compute-centric vector graphics using bevy_vello",
+            "talkTitle": "Bevy Meetup #5: Compute-centric vector graphics using bevy_vello",
+            "experimentsLabel": "Experiments with 3D-to-2D vector animation",
+            "experiment1Alt": "A dark blue character model selected in Blender, with modeling controls visible.",
+            "experiment2Alt": "Front view of the character model with its arms extended in Blender.",
+            "experiment3Alt": "Side view of the character model and its tail against Blender’s grid.",
+            "experiment4Alt": "A bright blue character rendered from the front against a checkerboard background.",
+            "experiment5Alt": "A three-quarter view of the bright blue character against a checkerboard background.",
+            "experiment6Alt": "The character separated into layers, with its eyes, mouth, torso, arms, and legs pulled apart."
         },
         "trunk": {
             "description": "A Rust WebAssembly build tool, from local development and hot reload to production packaging."
@@ -130,7 +138,16 @@
         "blueOrigin": {
             "name": "Blue Origin live broadcast",
             "description": "Broadcast telemetry and GPU-accelerated graphics for New Shepard and New Glenn missions.",
-            "imageAlt": "Official NG-1 broadcast artwork showing New Glenn’s engines and mission patch"
+            "imageAlt": "Official NG-1 broadcast artwork showing New Glenn’s engines and mission patch",
+            "videoTitle": "NG-1 broadcast: Earth digital twin graphics at 2:00:28",
+            "galleryLabel": "Blue Origin broadcast graphics screenshots",
+            "telemetry1Alt": "Earth’s horizon with flight paths from Launch Complex 36 and glowing position markers.",
+            "telemetry2Alt": "A wide view of Earth showing North America, the Atlantic Ocean, and a flight path.",
+            "telemetry3Alt": "A close view of Florida showing Launch Complex 36, diverging flight paths, and position markers.",
+            "ns35VideoTitle": "NS-35 broadcast: telemetry delivery in use at 21:31",
+            "teamGalleryLabel": "Blue Origin team photos",
+            "teamAlt": "Our team together at Blue Origin.",
+            "teamBlueMoonAlt": "A team photo in front of the Blue Moon lunar lander exhibit."
         }
     },
     "aboutPage": {
@@ -161,7 +178,7 @@
     "latest": {
         "title": "Latest",
         "draft": "Draft",
-        "more": "See more posts"
+        "more": "All blog posts"
     },
     "heading": {
         "permalink": "Link to {{heading}}"
@@ -185,11 +202,28 @@
         "goHome": "Go to the homepage"
     },
     "projectsPage": {
+        "breadcrumb": "Breadcrumb",
         "description": "Products, graphics, and tools. A collection of things I build and help maintain.",
         "more": "All projects",
         "featured": "Featured project",
-        "visit": "Visit project",
+        "links": {
+            "source": "View source",
+            "crates": "Crates.io",
+            "pressRelease": "View press release"
+        },
         "back": "All projects",
-        "all": "All projects"
+        "all": "All projects",
+        "watchVideo": "Watch on YouTube",
+        "carousel": "Image carousel",
+        "previousImage": "Previous image",
+        "nextImage": "Next image",
+        "showImage": "Show image {{number}}",
+        "imagePosition": "Image {{number}} of {{total}}",
+        "chooseImage": "Choose an image",
+        "learnMoreAbout": "Learn more about {{name}}",
+        "visitProject": "Visit {{name}}",
+        "learnMore": "Learn more",
+        "viewImage": "View image {{number}}",
+        "closeImage": "Close image viewer"
     }
 }

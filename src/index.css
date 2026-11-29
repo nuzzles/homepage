@@ -150,11 +150,17 @@ html[data-navigating]::before {
     height: 100%;
     object-fit: contain;
 }
-.blue-origin-icon {
+.blue-origin-icon,
+.nominal-icon {
     width: 100%;
     height: 100%;
     background-color: currentColor;
+}
+.blue-origin-icon {
     mask: url("/images/affiliations/blue-origin.png") center / contain no-repeat;
+}
+.nominal-icon {
+    mask: url("/images/affiliations/nominal.svg") center / contain no-repeat;
 }
 .action-section {
     border-top: 1px solid var(--color-border);
@@ -834,7 +840,7 @@ html[data-navigating]::before {
     background: var(--muted);
 }
 .project-card:hover h3,
-.project-card:focus-visible h3 {
+.project-card:has(:focus-visible) h3 {
     text-decoration: underline;
     text-underline-offset: 0.18em;
 }
@@ -849,6 +855,44 @@ html[data-navigating]::before {
     font-size: 1rem;
     line-height: 1.65;
     color: var(--color-muted-foreground);
+}
+.project-card-link {
+    display: block;
+}
+.project-card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+.project-writeup-link {
+    position: absolute;
+    inset-inline-end: 40px;
+    bottom: 0;
+    z-index: 1;
+    width: auto;
+    max-width: calc(100% - 44px);
+    height: 44px;
+    padding: 0;
+    align-items: end;
+    border-radius: 0;
+    --focus-outline-offset: -2px;
+}
+.project-writeup-link:hover {
+    background: transparent;
+}
+.project-writeup-marker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 36px;
+    padding-inline: var(--space-2);
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-size: var(--type-xs);
+}
+.project-writeup-link:hover .project-writeup-marker {
+    background: var(--primary-hover);
 }
 .external-link-marker {
     position: absolute;
@@ -988,23 +1032,10 @@ html[data-navigating]::before {
 .about-prose section:last-child {
     margin-bottom: 0;
 }
-.about-prose p a,
-.about-project-list > li > a {
+.about-prose p a {
     color: var(--primary);
     text-decoration: underline;
     text-underline-offset: 3px;
-}
-.about-project-list > li {
-    padding: var(--space-4) 0;
-    border-top: 1px solid var(--color-border);
-}
-.about-project-list > li > a {
-    font-weight: 600;
-    font-size: 1.125rem;
-}
-.about-project-list p {
-    font-size: 1rem;
-    margin-block: var(--space-2) 0;
 }
 .about-prose .social-strip {
     margin-top: var(--space-6);

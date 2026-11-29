@@ -1,0 +1,233 @@
+.image-carousel {
+    max-width: 1120px;
+    margin-inline: auto;
+}
+.image-carousel-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
+}
+.image-carousel-panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    overflow: hidden;
+    border-radius: var(--media-radius);
+    background: #141514;
+    transition:
+        left var(--carousel-step-duration) cubic-bezier(0.22, 1, 0.36, 1),
+        width var(--carousel-step-duration) cubic-bezier(0.22, 1, 0.36, 1),
+        filter var(--carousel-step-duration) ease,
+        opacity calc(var(--carousel-step-duration) * 0.55) ease;
+}
+.image-carousel-panel[data-position="center"] {
+    left: 15%;
+    width: 70%;
+    z-index: 2;
+    filter: grayscale(0);
+}
+.image-carousel-panel[data-position="left"] {
+    left: 3%;
+    width: 11%;
+    z-index: 1;
+    filter: grayscale(1) brightness(0.5);
+}
+.image-carousel-panel[data-position="right"] {
+    left: 86%;
+    width: 11%;
+    z-index: 1;
+    filter: grayscale(1) brightness(0.5);
+}
+.image-carousel-panel[data-position="far-left"] {
+    left: 0;
+    width: 2%;
+    z-index: 0;
+    filter: grayscale(1) brightness(0.5);
+}
+.image-carousel-panel[data-position="far-right"] {
+    left: 98%;
+    width: 2%;
+    z-index: 0;
+    filter: grayscale(1) brightness(0.5);
+}
+.image-carousel-panel[data-position="left"]:hover,
+.image-carousel-panel[data-position="right"]:hover {
+    filter: grayscale(0.5) brightness(0.85);
+}
+.image-carousel-panel-button {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    gap: normal;
+    cursor: pointer;
+}
+.image-carousel-panel-button:hover {
+    background: transparent;
+}
+.projects-page .about-prose .image-carousel-panel-button img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.image-carousel-panel-button {
+    --focus-outline-offset: -4px;
+}
+.projects-page .about-prose .image-carousel[data-image-fit="contain"] .image-carousel-panel-button img {
+    object-fit: contain;
+}
+.image-carousel-panel[data-position="center"] .image-carousel-panel-button {
+    cursor: zoom-in;
+}
+.image-carousel-panel[data-position^="far"] .image-carousel-panel-button {
+    cursor: default;
+}
+
+.project-image-backdrop {
+    background: var(--image-overlay);
+}
+.project-image-viewer {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: var(--space-2);
+    width: calc(100vw - 32px);
+    height: calc(100dvh - 32px);
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--primary-foreground);
+    box-shadow: none;
+}
+.project-image-toolbar,
+.project-image-navigation {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+.project-image-toolbar {
+    justify-content: space-between;
+}
+.project-image-navigation {
+    justify-content: center;
+}
+.project-image-viewer button {
+    flex: none;
+    color: inherit;
+}
+.project-image-viewer button:hover {
+    background: var(--primary-hover);
+}
+.project-image-stage {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 0;
+}
+.project-image-stage img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+.image-carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 24px;
+}
+.image-carousel-arrow {
+    padding: 0;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    border-radius: 50%;
+}
+.image-carousel-pages {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+.image-carousel-page {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: 50%;
+}
+
+.image-carousel-page span {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--muted-foreground);
+    transition:
+        width calc(var(--carousel-step-duration) * 0.45) ease,
+        border-radius calc(var(--carousel-step-duration) * 0.45) ease,
+        background-color calc(var(--carousel-step-duration) * 0.45) ease;
+}
+.image-carousel-page[aria-current="true"] span {
+    width: 20px;
+    border-radius: 4px;
+    background: var(--foreground);
+}
+@media (max-width: 700px) {
+    .image-carousel-stage {
+        aspect-ratio: 4 / 5;
+    }
+    .image-carousel-panel[data-position="center"] {
+        left: 10%;
+        width: 80%;
+    }
+    .image-carousel-panel[data-position="left"] {
+        left: 1%;
+        width: 8%;
+    }
+    .image-carousel-panel[data-position="right"] {
+        left: 91%;
+        width: 8%;
+    }
+    .image-carousel-panel[data-position^="far"] {
+        opacity: 0;
+        pointer-events: none;
+    }
+    .image-carousel-panel[data-position="far-left"] {
+        left: 0;
+        width: 0.5%;
+    }
+    .image-carousel-panel[data-position="far-right"] {
+        left: 99.5%;
+        width: 0.5%;
+    }
+    .image-carousel-controls {
+        gap: 8px;
+    }
+    .image-carousel-pages {
+        gap: 0;
+    }
+    .image-carousel-page {
+        width: 44px;
+        height: 44px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .image-carousel-panel,
+    .image-carousel-page span {
+        transition: none;
+    }
+}

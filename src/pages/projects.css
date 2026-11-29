@@ -1,19 +1,39 @@
-.projects-gallery,
-.project-story-header {
+.projects-gallery {
     padding: 0 var(--page-gutter);
     min-width: 0;
 }
 .projects-gallery {
     padding-bottom: var(--section-space);
 }
-.portfolio-intro {
-    padding-block: var(--space-8) var(--space-12);
+.project-story-header {
+    display: grid;
+    gap: var(--layout-gap);
+    align-items: center;
+    padding: var(--page-banner-padding) var(--page-gutter);
+    margin-bottom: clamp(28px, 5vw, 48px);
+    border-bottom: 1px solid var(--border-color);
+    background: var(--card);
 }
-.portfolio-intro h1 {
-    margin-block: var(--space-10) var(--space-8);
-    font: 400 var(--type-portfolio) / var(--leading-heading) var(--font-display);
-    letter-spacing: var(--tracking-heading);
-    overflow-wrap: anywhere;
+.project-story-copy {
+    min-width: 0;
+}
+.project-story-image {
+    display: none;
+    min-width: 0;
+}
+.project-story-header .post-breadcrumb a,
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--control-height);
+    color: var(--link-color);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+}
+.project-story-header .post-breadcrumb a:is(:hover, :focus-visible),
+.project-link:is(:hover, :focus-visible) {
+    color: var(--link-hover);
 }
 .portfolio-deck {
     max-width: 42rem;
@@ -47,6 +67,27 @@
     display: none;
 }
 @media (prefers-reduced-motion: no-preference) {
+    .editorial-spread.is-twinkling .featured-project-star {
+        animation: featured-star-twinkle 800ms ease-in-out;
+    }
+    .editorial-spread.is-twinkling .featured-project-star-shine {
+        animation: featured-star-shine 800ms ease-in-out;
+    }
+    @keyframes featured-star-twinkle {
+        0%,
+        100% {
+            transform: rotate(0deg) scale(1);
+            opacity: 1;
+        }
+        20% {
+            transform: rotate(-12deg) scale(0.9);
+            opacity: 0.7;
+        }
+        40% {
+            transform: rotate(12deg) scale(1.15);
+            opacity: 1;
+        }
+    }
     .featured-project-star > .featured-project-star-shine {
         display: block;
         position: absolute;
@@ -56,16 +97,13 @@
         mask-image: linear-gradient(110deg, transparent 40%, black 50%, transparent 60%);
         mask-size: 300% 100%;
         mask-repeat: no-repeat;
-        animation: featured-star-shine 9s ease-in-out infinite;
-        animation-delay: -6s;
+        mask-position: 150% 0;
         pointer-events: none;
     }
     @keyframes featured-star-shine {
-        0%,
-        70% {
+        0% {
             mask-position: 150% 0;
         }
-        90%,
         100% {
             mask-position: -50% 0;
         }
@@ -97,6 +135,10 @@
     display: grid;
     gap: var(--space-2);
 }
+.featured-project-copy {
+    display: grid;
+    gap: var(--space-6);
+}
 .featured-project-heading > .featured-project-label {
     margin-bottom: 0;
 }
@@ -109,9 +151,8 @@
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     object-fit: contain;
-    background: var(--muted);
 }
 .all-projects {
     margin-top: var(--space-8);
@@ -125,18 +166,42 @@
 .all-projects .project-grid {
     grid-template-columns: minmax(0, 1fr);
 }
-.project-story-header .featured-project-image {
-    max-height: 650px;
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin-top: var(--space-8);
+    font-size: var(--type-sm);
+    font-weight: 500;
 }
-.project-back-link {
-    margin-top: var(--space-6);
-    padding-inline: 0;
+.project-link {
+    max-width: 100%;
+    gap: var(--space-2);
 }
-.project-story-header .portfolio-intro h1 {
-    margin-top: var(--space-6);
+.project-link > span:not(.sr-only) {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
-.project-story-links {
-    padding: 0 var(--page-gutter) var(--section-space);
+.project-link > svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+}
+.project-video {
+    min-width: 0;
+    margin-block: var(--space-6);
+}
+.project-video iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 200px;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+.project-video figcaption {
+    margin-top: var(--space-2);
+    font-size: var(--type-sm);
 }
 .projects-page .about-prose img {
     display: block;
@@ -144,29 +209,23 @@
     height: auto;
 }
 @media (min-width: 768px) {
-    .portfolio-intro {
-        padding-block: var(--space-12) var(--space-16);
-    }
-    .portfolio-intro > .portfolio-deck {
-        font-size: var(--type-lead);
-    }
     .editorial-spread {
-        grid-template-columns: minmax(0, 0.5fr) minmax(0, 1.5fr);
-        padding-block: var(--space-12) var(--space-16);
-    }
-    .featured-project-heading {
-        grid-column: 1 / -1;
-        margin-bottom: var(--space-6);
-    }
-    .editorial-spread > .portfolio-deck {
-        grid-column: 1;
-        padding-top: var(--space-4);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        padding-block: var(--space-8) var(--space-12);
     }
     .editorial-spread .featured-project-image {
         grid-column: 2;
-        grid-row: 2;
+        grid-row: 1;
     }
     .all-projects .project-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (min-width: 1024px) {
+    .project-story-header {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .project-story-image {
+        display: block;
     }
 }

@@ -29,6 +29,7 @@ export const ProfileBiography = () => {
         trunk: <AffiliationLink href="https://github.com/trunk-rs/trunk" icon={affiliationIcon("wasm")} />,
         linebender: <AffiliationLink href="https://linebender.org/" icon={affiliationIcon("linebender")} />,
         blue: <AffiliationLink href="https://www.blueorigin.com/" icon={<span className="blue-origin-icon" />} />,
+        nominal: <AffiliationLink href="https://nominal.io/" icon={<span className="nominal-icon" />} />,
         uf: <a href="https://www.ufl.edu/" target="_blank" rel="noopener noreferrer" />,
     }
     return (

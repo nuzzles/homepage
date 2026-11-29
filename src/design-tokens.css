@@ -26,6 +26,7 @@
     --focus-radius: 0;
     --selection: #e9d5b5;
     --overlay: rgb(20 20 19 / 25%);
+    --image-overlay: rgb(20 20 19 / 90%);
     --tooltip-radius: 4px;
     --shadow-tooltip: 0 2px 8px rgb(20 20 19 / 16%);
     --shadow-soft: 0 2px 8px rgb(20 20 19 / 4%);
@@ -40,7 +41,7 @@
     --type-title: 1.25rem;
     --type-section: clamp(1.5rem, 3vw, 2rem);
     --type-portfolio: clamp(2.75rem, 8vw, 7.5rem);
-    --type-project-title: clamp(2.25rem, 5.5vw, 5rem);
+    --type-project-title: clamp(2.25rem, 4vw, 3.5rem);
     --type-display: clamp(2.5rem, 5.5vw, 4.5rem);
     --leading-body: 1.65;
     --leading-prose: 1.8;
@@ -68,6 +69,7 @@
     --control-height: 44px;
     --control-radius: 10px;
     --panel-radius: 12px;
+    --media-radius: 24px;
     --motion-fast: 160ms;
 }
 
