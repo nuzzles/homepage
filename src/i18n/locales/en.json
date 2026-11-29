@@ -75,12 +75,7 @@
     },
     "languageSwitcher": {
         "label": "Site language:",
-        "title": "Language",
-        "names": {
-            "en": "English",
-            "fr": "French",
-            "fa": "Persian"
-        }
+        "title": "Language"
     },
     "profileSwitcher": {
         "label": "Choose profile"
@@ -230,53 +225,5 @@
         "learnMore": "Learn more",
         "viewImage": "View image {{number}}",
         "closeImage": "Close image viewer"
-    },
-    "languageLab": {
-        "title": "Language switcher options",
-        "eyebrow": "Interface study",
-        "description": "Seven button styles, all opening the type-tile menu. Try them in the homepage header at any screen size, or revisit the original dropdown designs below.",
-        "tryHeader": "Try in the header",
-        "list": {
-            "title": "Classic list",
-            "description": "Quiet and familiar. Native language names, a simple checkmark, and very little visual weight."
-        },
-        "cards": {
-            "title": "Language cards",
-            "description": "Roomier rows with a translated label. A clear outline makes the current choice easy to spot."
-        },
-        "tiles": {
-            "title": "Type tiles",
-            "description": "A compact row of letterforms. Bigger visual cues and a strong selected state."
-        },
-        "buttonsTitle": "Buttons with type tiles",
-        "menusTitle": "Dropdown designs",
-        "outline": {
-            "title": "Outlined",
-            "description": "The familiar globe and fine border. Compact on phones, with the language name on larger screens."
-        },
-        "pill": {
-            "title": "Soft fill",
-            "description": "A square button with a quiet fill. The globe and current language stay visible at every size."
-        },
-        "minimal": {
-            "title": "Text only",
-            "description": "The current language and a small chevron. A light underline keeps it recognizable as a control."
-        },
-        "globe": {
-            "title": "Globe only",
-            "description": "Just the globe in a square outline. The lightest option, with more room for navigation."
-        },
-        "code": {
-            "title": "Language code",
-            "description": "A compact language code on a quiet background. Small, direct, and always visible."
-        },
-        "accent": {
-            "title": "Warm accent",
-            "description": "A touch of the site’s yellow accent makes language selection easy to find."
-        },
-        "split": {
-            "title": "Split button",
-            "description": "A divided globe and language label. A structured look that echoes the site’s action bar."
-        }
     }
 }
