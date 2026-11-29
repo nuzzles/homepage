@@ -149,6 +149,7 @@
 }
 .featured-project-image {
     display: block;
+    border-radius: var(--panel-radius);
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
