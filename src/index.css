@@ -730,56 +730,8 @@ html[data-navigating]::before {
 }
 .portrait-photo {
     position: relative;
-    padding: var(--space-2);
-    background: var(--background);
-    clip-path: polygon(
-        0% 1%,
-        7% 0%,
-        15% 1.2%,
-        23% 0.2%,
-        31% 1%,
-        40% 0%,
-        48% 0.6%,
-        56% 0%,
-        64% 1%,
-        73% 0.2%,
-        81% 1%,
-        90% 0%,
-        99% 1%,
-        100% 8%,
-        99% 16%,
-        100% 25%,
-        98.8% 34%,
-        100% 43%,
-        99.3% 52%,
-        100% 61%,
-        99% 69%,
-        100% 79%,
-        98.9% 88%,
-        100% 99%,
-        91% 100%,
-        83% 99%,
-        74% 100%,
-        66% 99.2%,
-        57% 100%,
-        48% 98.9%,
-        39% 100%,
-        31% 99%,
-        22% 100%,
-        14% 99.2%,
-        6% 100%,
-        0% 99%,
-        1% 91%,
-        0.2% 83%,
-        1% 73%,
-        0% 64%,
-        0.8% 55%,
-        0% 46%,
-        1% 37%,
-        0% 28%,
-        1% 19%,
-        0% 10%
-    );
+    overflow: hidden;
+    border-radius: var(--panel-radius);
 }
 .portrait-photo img {
     display: block;
@@ -1105,7 +1057,7 @@ html[data-navigating]::before {
     .portrait-photo::after {
         content: "";
         position: absolute;
-        inset: var(--space-2);
+        inset: 0;
         pointer-events: none;
         background: linear-gradient(
             110deg,
