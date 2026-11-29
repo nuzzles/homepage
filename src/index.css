@@ -2,6 +2,7 @@
 @import "./fonts.css";
 @import "./design-tokens.css";
 @import "./typography.css";
+@import "./media.css";
 @import "./focus.css";
 
 @theme inline {
@@ -1579,13 +1580,16 @@ html[data-navigating]::before {
     max-height: min(360px, var(--radix-popover-content-available-height));
     overflow-y: auto;
     overflow-wrap: anywhere;
-    border: 1px solid var(--foreground);
-    border-radius: var(--tooltip-radius);
+    border: 1px solid var(--border-color);
+    border-radius: var(--panel-radius);
     background: var(--background);
     padding: var(--space-3) var(--space-4);
     color: var(--foreground);
     font-size: var(--type-body);
-    box-shadow: var(--shadow-tooltip);
+    box-shadow: var(--shadow-soft);
+}
+.stats-popover:focus-visible {
+    --focus-radius: var(--panel-radius);
 }
 .stats-popover-heading {
     margin: 0;

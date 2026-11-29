@@ -14,6 +14,7 @@ export const ProjectVideo = ({
     return (
         <figure className="project-video">
             <iframe
+                className="video-embed"
                 src={`https://www.youtube.com/embed/${youtubeId}${startSeconds ? `?start=${startSeconds}` : ""}`}
                 title={t(titleKey)}
                 width="560"

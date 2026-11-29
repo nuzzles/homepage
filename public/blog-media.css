@@ -13,19 +13,10 @@
 
 .evidence-figure figcaption {
     max-width: 78ch;
-    margin-top: 12px;
-    color: var(--muted-foreground);
-    font-size: 0.9rem;
-    line-height: 1.45;
 }
 
 .enlargeable-image {
     cursor: zoom-in;
-}
-
-.enlargeable-image:focus-visible {
-    outline: 3px solid var(--focus-ring);
-    outline-offset: 4px;
 }
 
 .image-viewer {
@@ -42,7 +33,7 @@
         max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
     border: 0;
     background: transparent;
-    color: #fff;
+    color: var(--primary-foreground);
     overflow: hidden;
 }
 
@@ -53,7 +44,9 @@
 }
 
 .image-viewer::backdrop {
-    background: rgb(0 0 0 / 88%);
+    background: var(--image-overlay);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
 }
 
 .image-viewer-toolbar {
@@ -63,26 +56,28 @@
 }
 
 .image-viewer button {
-    min-width: 44px;
-    min-height: 44px;
-    padding: 6px 14px;
-    border: 1px solid #fff8;
-    background: var(--foreground);
-    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--control-height);
+    height: var(--control-height);
+    padding: 0;
+    border: 0;
+    border-radius: var(--control-radius);
+    background: transparent;
+    color: inherit;
     font: inherit;
-    font-size: 16px;
     cursor: pointer;
 }
 
-.image-viewer .image-viewer-close {
-    padding: 0;
-    font-size: 30px;
-    line-height: 1;
+.image-viewer button:hover {
+    background: var(--primary-hover);
 }
 
-.image-viewer :focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 3px;
+.image-viewer button svg {
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
 }
 
 .image-viewer-viewport {
@@ -121,9 +116,6 @@
 
 .mermaid-figure figcaption {
     max-width: none;
-    margin-top: 8px;
-    font-size: 11px;
-    line-height: 1.4;
 }
 
 .mermaid-viewport {
@@ -132,6 +124,12 @@
     padding: 16px;
     border: 1px solid var(--border-color);
     background: var(--background);
+    border-radius: var(--panel-radius);
+}
+
+.mermaid-viewport.is-interactive {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
 }
 
 .mermaid-controls {
@@ -143,6 +141,7 @@
     border: 1px solid var(--border-color);
     border-top: 0;
     background: var(--card);
+    border-radius: 0 0 var(--panel-radius) var(--panel-radius);
 }
 
 .mermaid-controls[hidden] {
@@ -153,25 +152,26 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    margin-left: auto;
+    margin-inline-start: auto;
+    flex-wrap: wrap;
+    min-width: 0;
 }
 
 .mermaid-controls button {
-    min-width: 36px;
-    min-height: 36px;
+    min-width: var(--control-height);
+    min-height: var(--control-height);
     padding: 5px 10px;
     border: 1px solid var(--border-color);
-    border-radius: 0;
+    border-radius: var(--control-radius);
     color: var(--foreground);
     background: var(--background);
     font: inherit;
-    font-size: 13px;
+    font-size: var(--type-sm);
     cursor: pointer;
 }
 
 .mermaid-controls button:hover:not(:disabled) {
-    border-color: var(--focus-ring);
-    color: var(--focus-ring);
+    background: var(--accent-surface);
 }
 
 .mermaid-controls button:disabled {

@@ -1,0 +1,18 @@
+/* Shared editorial media treatment for React projects and Hugo articles. */
+.post-content iframe.video-embed,
+.project-video iframe.video-embed {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: var(--panel-radius);
+    background: var(--foreground);
+}
+
+.post-content img:not([src$=".svg"]):not(.technical-image),
+.editorial-image {
+    border: 0;
+    border-radius: var(--panel-radius);
+}

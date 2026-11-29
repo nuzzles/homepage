@@ -23,3 +23,9 @@
     vector-effect: non-scaling-stroke;
     rx: 0;
 }
+
+/* Native blog dialogs and Radix project dialogs share their visual tokens. */
+.image-viewer,
+.project-image-viewer {
+    --focus-ring: var(--primary-foreground);
+}

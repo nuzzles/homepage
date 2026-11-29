@@ -192,18 +192,6 @@
     min-width: 0;
     margin-block: var(--space-6);
 }
-.project-video iframe {
-    display: block;
-    width: 100%;
-    height: auto;
-    min-height: 200px;
-    aspect-ratio: 16 / 9;
-    border: 0;
-}
-.project-video figcaption {
-    margin-top: var(--space-2);
-    font-size: var(--type-sm);
-}
 .projects-page .about-prose img {
     display: block;
     max-width: 100%;
