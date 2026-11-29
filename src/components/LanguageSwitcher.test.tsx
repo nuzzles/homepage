@@ -65,6 +65,7 @@ describe("language tile menu", () => {
         const trigger = await render(lang)
         const menu = document.querySelector<HTMLElement>('[role="menu"]')!
         const items = [...menu.querySelectorAll<HTMLElement>('[role="menuitem"]')]
+        expect(menu.dataset.inputMethod).toBe("pointer")
         await act(async () => items[0].focus())
         await act(async () =>
             items[0].dispatchEvent(
@@ -75,6 +76,11 @@ describe("language tile menu", () => {
             )
         )
         expect(document.activeElement).toBe(items[1])
+        expect(menu.dataset.inputMethod).toBe("keyboard")
+        await act(async () => items[1].dispatchEvent(new MouseEvent("pointermove", { bubbles: true })))
+        expect(menu.dataset.inputMethod).toBe("pointer")
+        await act(async () => items[1].dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true })))
+        expect(menu.dataset.inputMethod).toBe("keyboard")
         await act(async () =>
             document.activeElement!.dispatchEvent(
                 new KeyboardEvent("keydown", {

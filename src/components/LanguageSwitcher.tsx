@@ -20,6 +20,7 @@ const languages = [
 export const LanguageSwitcher = ({ englishOnly = false }: { englishOnly?: boolean }) => {
     const { t, language, languageHref, rememberLanguage } = useLanguage()
     const [hintOpen, setHintOpen] = useState(false)
+    const [inputMethod, setInputMethod] = useState<"pointer" | "keyboard">("pointer")
     const selected = languages.find(({ code }) => code === language) ?? languages[0]
     if (englishOnly) {
         return (
@@ -52,6 +53,8 @@ export const LanguageSwitcher = ({ englishOnly = false }: { englishOnly?: boolea
                     variant="ghost"
                     className="language-trigger ms-auto shrink-0 px-3"
                     aria-label={t("languageSwitcher.label")}
+                    onPointerDown={() => setInputMethod("pointer")}
+                    onKeyDown={() => setInputMethod("keyboard")}
                 >
                     <Globe2 aria-hidden="true" />
                     <span className="language-label hidden md:inline">{selected.label}</span>
@@ -64,6 +67,9 @@ export const LanguageSwitcher = ({ englishOnly = false }: { englishOnly?: boolea
                 sideOffset={8}
                 collisionPadding={20}
                 aria-label={t("languageSwitcher.label")}
+                data-input-method={inputMethod}
+                onPointerMove={() => setInputMethod("pointer")}
+                onKeyDownCapture={() => setInputMethod("keyboard")}
                 onKeyDown={(event) => {
                     if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return
                     event.preventDefault()
