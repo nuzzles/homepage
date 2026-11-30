@@ -2,5 +2,5 @@
 export function notFoundDocument(html: string): string {
     return html
         .replace(/(<title[^>]*>)[^<]*(<\/title>)/, (_, open, close) => `${open}404${close}`)
-        .replace(/(<meta name="robots" content=")[^"]*("[^>]*>)/, "$1noindex, follow$2")
+        .replace("</head>", '<meta name="robots" content="noindex, follow" data-page-metadata="true"></head>')
 }

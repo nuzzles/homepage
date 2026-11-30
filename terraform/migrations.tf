@@ -78,3 +78,9 @@ moved {
   from = cloudflare_record.tls_dns_validation_sara
   to   = cloudflare_record.profile_tls_dns_validation["sara"]
 }
+
+# Keep the existing primary function while the other distributions get their own route tables.
+moved {
+  from = aws_cloudfront_function.spa_router
+  to   = aws_cloudfront_function.spa_router["spencer"]
+}

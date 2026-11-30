@@ -1,10 +1,9 @@
-import { useLayoutEffect, type ReactNode } from "react"
+import type { ReactNode } from "react"
 import { Helmet } from "react-helmet-async"
-import { languageConfig } from "@/i18n/languages"
+import { getLanguageAlternates } from "@/i18n/languages"
+import { stripLanguagePrefix } from "@/i18n/i18n"
 import { useLanguage } from "@/hooks/useLanguage"
 
-// React 19 hoists metadata, but does not replace the static Vite fallback tags.
-// Remove only those tagged fallbacks after the page's metadata has been committed.
 export function PageMetadata({
     title,
     description,
@@ -26,12 +25,6 @@ export function PageMetadata({
 }) {
     const { t } = useLanguage()
     const url = canonical ? new URL(canonical) : null
-    const route = url?.pathname.replace(/^\/(en|fr|fa)(?=\/|$)/, "") || "/"
-
-    useLayoutEffect(() => {
-        document.head.querySelectorAll("[data-page-metadata]").forEach((node) => node.remove())
-    }, [])
-
     return (
         <Helmet>
             <title>{title}</title>
@@ -50,15 +43,9 @@ export function PageMetadata({
             {canonical && !noindex && <link rel="canonical" href={canonical} />}
             {url &&
                 !noindex &&
-                Object.values(languageConfig).map(({ urlPrefix, hreflang }) => (
-                    <link
-                        key={hreflang}
-                        rel="alternate"
-                        hrefLang={hreflang}
-                        href={`${url.origin}${urlPrefix}${route}`}
-                    />
+                getLanguageAlternates(url.origin, stripLanguagePrefix(url.pathname)).map(({ hreflang, href }) => (
+                    <link key={hreflang} rel="alternate" hrefLang={hreflang} href={href} />
                 ))}
-            {url && !noindex && <link rel="alternate" hrefLang="x-default" href={`${url.origin}${route}`} />}
             {children}
         </Helmet>
     )

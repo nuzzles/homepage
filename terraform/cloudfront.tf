@@ -5,7 +5,26 @@ locals {
   blog_sites = {
     for site, config in local.profile_sites : site => config if config.blog_base_path != null
   }
-  spa_route_patterns = ["/resume*", "/en*", "/fr*", "/fa*", "/how-i-work*", "/about*", "/books*", "/reading-list*", "/projects*"]
+  language_prefixes = [for language in jsondecode(file("${path.module}/../src/i18n/languages.json")) : language.urlPrefix]
+  # Both the cache behaviors and their function use the same per-site page inventory.
+  spa_paths = {
+    for site in keys(local.sites) : site => concat(
+      ["/"],
+      site == "selector" ? [] : ["/resume"],
+      [for page in try(local.profile_config[site], {}) : page.path if can(page.path)],
+      [for project in try(local.profile_config[site].projects, []) :
+        "${local.profile_config[site].projectsPage.path}/${project.feature.slug}" if can(project.feature.slug)
+      ]
+    )
+  }
+  reading_list_paths = { for site in keys(local.sites) : site => try(local.profile_config[site].readingList.path, null) }
+  spa_route_patterns = {
+    for site, paths in local.spa_paths : site => sort(distinct(concat(
+      [for prefix in local.language_prefixes : "${prefix}*"],
+      [for path in paths : "/${split("/", trimprefix(path, "/"))[0]}*" if path != "/"],
+      local.reading_list_paths[site] == null ? [] : ["/reading-list*"]
+    )))
+  }
   # The preview iframe and the PDF's HEAD/download requests use separate CSP directives.
   web_connect_sources = concat(["'self'"], distinct(compact([
     for profile in values(local.profile_config) : try(profile.resume.pdfUrl, "")
@@ -26,11 +45,17 @@ resource "aws_cloudfront_function" "blog_router" {
 }
 
 resource "aws_cloudfront_function" "spa_router" {
-  name    = "homepage-${var.environment}-spa-router"
+  for_each = local.sites
+
+  name    = each.key == local.primary_profile_id ? "homepage-${var.environment}-spa-router" : "homepage-${var.environment}-${each.key}-spa-router"
   runtime = "cloudfront-js-1.0"
   comment = "Resolve direct requests for client-side website routes."
   publish = true
-  code    = file("${path.module}/functions/spa-router.js")
+  code = templatefile("${path.module}/functions/spa-router.js", {
+    paths             = jsonencode(local.spa_paths[each.key])
+    language_prefixes = jsonencode(local.language_prefixes)
+    reading_list_path = jsonencode(local.reading_list_paths[each.key])
+  })
 }
 
 resource "aws_cloudfront_origin_access_control" "web_oac" {
@@ -209,7 +234,7 @@ resource "aws_cloudfront_distribution" "web_distribution" {
   }
 
   dynamic "ordered_cache_behavior" {
-    for_each = local.spa_route_patterns
+    for_each = local.spa_route_patterns[local.primary_profile_id]
     content {
       path_pattern               = ordered_cache_behavior.value
       allowed_methods            = ["GET", "HEAD", "OPTIONS"]
@@ -222,7 +247,7 @@ resource "aws_cloudfront_distribution" "web_distribution" {
 
       function_association {
         event_type   = "viewer-request"
-        function_arn = aws_cloudfront_function.spa_router.arn
+        function_arn = aws_cloudfront_function.spa_router[local.primary_profile_id].arn
       }
     }
   }
@@ -313,7 +338,7 @@ resource "aws_cloudfront_distribution" "additional" {
   }
 
   dynamic "ordered_cache_behavior" {
-    for_each = local.spa_route_patterns
+    for_each = local.spa_route_patterns[each.key]
     content {
       path_pattern               = ordered_cache_behavior.value
       allowed_methods            = ["GET", "HEAD", "OPTIONS"]
@@ -326,7 +351,7 @@ resource "aws_cloudfront_distribution" "additional" {
 
       function_association {
         event_type   = "viewer-request"
-        function_arn = aws_cloudfront_function.spa_router.arn
+        function_arn = aws_cloudfront_function.spa_router[each.key].arn
       }
     }
   }

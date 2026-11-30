@@ -4,14 +4,7 @@ import tailwindcss from "@tailwindcss/vite"
 import { readFile, writeFile } from "node:fs/promises"
 import { resolve } from "node:path"
 import { notFoundDocument } from "./src/notFoundDocument.ts"
-import {
-    getAlternateUrls,
-    getRobotsTxt,
-    getSitemapXml,
-    getStaticSiteMetadata,
-    isBuildSite,
-    type BuildSite,
-} from "./src/siteMetadata.ts"
+import { getRobotsTxt, getSitemapXml, getStaticSiteMetadata, isBuildSite, type BuildSite } from "./src/siteMetadata.ts"
 import { getProfile, PROFILE_CARD_IMAGE_SIZES, PROFILE_ENTRIES, PROFILE_HERO_IMAGE_SIZES } from "./src/profiles.ts"
 
 const meta = (name: string, content: string): HtmlTagDescriptor => ({
@@ -19,7 +12,7 @@ const meta = (name: string, content: string): HtmlTagDescriptor => ({
     attrs: {
         name,
         content,
-        ...(["robots", "description", "title", "twitter:title", "twitter:description", "twitter:image"].includes(name)
+        ...(["description", "title", "twitter:title", "twitter:description", "twitter:image"].includes(name)
             ? { "data-page-metadata": "true" }
             : {}),
     },
@@ -31,7 +24,7 @@ const property = (name: string, content: string): HtmlTagDescriptor => ({
     attrs: {
         property: name,
         content,
-        ...(["og:title", "og:description", "og:type", "og:locale", "og:url", "og:image"].includes(name)
+        ...(["og:title", "og:description", "og:type", "og:locale", "og:image"].includes(name)
             ? { "data-page-metadata": "true" }
             : {}),
     },
@@ -62,7 +55,6 @@ const sitePlugin = (site: BuildSite, documentSite: BuildSite | "local"): Plugin 
                         },
                         injectTo: "head",
                     })),
-                    meta("robots", "index, follow"),
                     meta("description", metadata.description),
                     meta("title", metadata.title),
                     meta("author", metadata.author),
@@ -71,7 +63,6 @@ const sitePlugin = (site: BuildSite, documentSite: BuildSite | "local"): Plugin 
                     property("og:description", metadata.description),
                     property("og:locale", "en_US"),
                     property("og:type", metadata.type),
-                    property("og:url", metadata.baseUrl),
                     property("og:image", image),
                     property("og:image:width", "1280"),
                     property("og:image:height", "640"),
@@ -85,11 +76,6 @@ const sitePlugin = (site: BuildSite, documentSite: BuildSite | "local"): Plugin 
                         attrs: { rel: "sitemap", type: "application/xml", href: "/sitemap.xml" },
                         injectTo: "head",
                     },
-                    ...getAlternateUrls(site).map<HtmlTagDescriptor>(({ hreflang, href }) => ({
-                        tag: "link",
-                        attrs: { rel: "alternate", hreflang, href, "data-page-metadata": "true" },
-                        injectTo: "head",
-                    })),
                 ]
 
                 if (metadata.keywords) tags.push(meta("keywords", metadata.keywords))

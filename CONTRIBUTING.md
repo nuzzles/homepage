@@ -75,6 +75,20 @@ terraform -chdir=terraform init -backend=false -input=false -lockfile=readonly
 terraform -chdir=terraform validate
 ```
 
+For route changes, CI runs the generated CloudFront functions against the page paths and language
+alternates for each site. To run that check locally after Terraform initialization, use the project
+Node version and a temporary file for the mock plan:
+
+```sh
+routing_tmp=$(mktemp -d)
+terraform -chdir=terraform test -json -verbose > "$routing_tmp/plan.ndjson"
+jq 'select(.type == "test_plan").test_plan | {resource_changes}' "$routing_tmp/plan.ndjson" > "$routing_tmp/plan.json"
+node scripts/check-routing-plan.mjs "$routing_tmp/plan.json"
+```
+
+Deployments also fetch every URL advertised by the generated sitemaps, including unprefixed
+language alternates, from the updated distribution after cache invalidation.
+
 The PR description should explain the resulting behavior, important decisions, exact validation
 commands and manual scenarios, and any known limitations or follow-up work. Before merging,
 confirm that the required GitHub checks have passed on the current head commit.

@@ -147,19 +147,16 @@ jobs:
             "https://${{ matrix.distribution_domain_name }}${{ matrix.blog_base_path }}/" \
             | grep -F 'data-blog-chrome="header"'
 
-      - name: Verify | Stats and reading list
-        if: matrix.site == 'spencer'
+      - name: Verify | Blog stats
+        if: matrix.has_blog
         run: |
-          curl --fail --silent --show-error --location \
+          curl --fail --silent --show-error \
             --retry 12 --retry-delay 5 --retry-connrefused \
             "https://${{ matrix.distribution_domain_name }}${{ matrix.blog_base_path }}/stats/" \
             | grep -F 'class="blog-stats"' > /dev/null
-          for prefix in "" /en /fr /fa; do
-            curl --fail --silent --show-error \
-              --retry 12 --retry-delay 5 --retry-connrefused \
-              "https://${{ matrix.distribution_domain_name }}${prefix}/books" \
-              | grep -F 'data-site="spencer"' > /dev/null
-          done
+
+      - name: Verify | Deployed sitemaps and language alternates
+        run: node scripts/verify-deployed-sitemaps.mjs "https://${{ matrix.distribution_domain_name }}" "${{ matrix.site }}" "${{ inputs.environment }}" "${{ matrix.website_url }}"
 
   deployment:
     name: Complete ${{ inputs.environment }} deployment

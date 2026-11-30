@@ -1,3 +1,5 @@
+import languages from "./languages.json" with { type: "json" }
+
 export interface LanguageConfig {
     urlPrefix: string
     htmlLang: string
@@ -6,12 +8,17 @@ export interface LanguageConfig {
     dir: "ltr" | "rtl"
 }
 
-export const languageConfig = {
-    en: { urlPrefix: "/en", htmlLang: "en-US", hreflang: "en-US", browserPrefix: "en", dir: "ltr" },
-    fr: { urlPrefix: "/fr", htmlLang: "fr-FR", hreflang: "fr", browserPrefix: "fr", dir: "ltr" },
-    fa: { urlPrefix: "/fa", htmlLang: "fa-IR", hreflang: "fa", browserPrefix: "fa", dir: "rtl" },
-} as const satisfies Record<string, LanguageConfig>
-
-export type SupportedLanguage = keyof typeof languageConfig
+export type SupportedLanguage = keyof typeof languages
+export const languageConfig = languages as Record<SupportedLanguage, LanguageConfig>
 export const supportedLanguages = Object.keys(languageConfig) as SupportedLanguage[]
 export const defaultLanguage: SupportedLanguage = "en"
+
+export function getLanguageAlternates(baseUrl: string, route: string) {
+    return [
+        ...Object.values(languageConfig).map(({ urlPrefix, hreflang }) => ({
+            hreflang,
+            href: baseUrl + urlPrefix + route,
+        })),
+        { hreflang: "x-default", href: baseUrl + route },
+    ]
+}

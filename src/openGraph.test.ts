@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs"
 import { resolve } from "node:path"
 import { describe, expect, it } from "vitest"
 import { PROFILE_ENTRIES } from "@/profiles"
-import { BUILD_SITES, getAlternateUrls, getRobotsTxt, getSitemapXml, getStaticSiteMetadata } from "@/siteMetadata"
+import { BUILD_SITES, getRobotsTxt, getSitemapXml, getStaticSiteMetadata } from "@/siteMetadata"
 
 const readEntry = (filename: string) => readFileSync(resolve(import.meta.dirname, "..", filename), "utf8")
 
@@ -81,11 +81,10 @@ describe("static Open Graph metadata", () => {
     })
 
     it("reserves the bare URL for language negotiation", () => {
-        const alternates = getAlternateUrls("selector")
         const sitemap = getSitemapXml("selector")
 
-        expect(alternates).toContainEqual({ hreflang: "en-US", href: "https://imbleau.com/en/" })
-        expect(alternates).toContainEqual({ hreflang: "x-default", href: "https://imbleau.com/" })
+        expect(sitemap).toContain('hreflang="en-US" href="https://imbleau.com/en/"')
+        expect(sitemap).toContain('hreflang="x-default" href="https://imbleau.com/"')
         expect(sitemap).toContain("<loc>https://imbleau.com/en/</loc>")
         expect(sitemap).not.toContain("<loc>https://imbleau.com/</loc>")
     })
