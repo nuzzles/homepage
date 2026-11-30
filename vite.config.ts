@@ -16,13 +16,25 @@ import { getProfile, PROFILE_CARD_IMAGE_SIZES, PROFILE_ENTRIES, PROFILE_HERO_IMA
 
 const meta = (name: string, content: string): HtmlTagDescriptor => ({
     tag: "meta",
-    attrs: { name, content },
+    attrs: {
+        name,
+        content,
+        ...(["robots", "description", "title", "twitter:title", "twitter:description", "twitter:image"].includes(name)
+            ? { "data-page-metadata": "true" }
+            : {}),
+    },
     injectTo: "head",
 })
 
 const property = (name: string, content: string): HtmlTagDescriptor => ({
     tag: "meta",
-    attrs: { property: name, content },
+    attrs: {
+        property: name,
+        content,
+        ...(["og:title", "og:description", "og:type", "og:locale", "og:url", "og:image"].includes(name)
+            ? { "data-page-metadata": "true" }
+            : {}),
+    },
     injectTo: "head",
 })
 
@@ -75,7 +87,7 @@ const sitePlugin = (site: BuildSite, documentSite: BuildSite | "local"): Plugin 
                     },
                     ...getAlternateUrls(site).map<HtmlTagDescriptor>(({ hreflang, href }) => ({
                         tag: "link",
-                        attrs: { rel: "alternate", hreflang, href },
+                        attrs: { rel: "alternate", hreflang, href, "data-page-metadata": "true" },
                         injectTo: "head",
                     })),
                 ]
@@ -98,7 +110,10 @@ const sitePlugin = (site: BuildSite, documentSite: BuildSite | "local"): Plugin 
                 return {
                     html: html
                         .replace('data-site="local"', `data-site="${documentSite}"`)
-                        .replace("<title>Homepage</title>", `<title>${metadata.title}</title>`),
+                        .replace(
+                            "<title>Homepage</title>",
+                            `<title data-page-metadata="true">${metadata.title}</title>`
+                        ),
                     tags,
                 }
             },

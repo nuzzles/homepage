@@ -5,7 +5,7 @@ locals {
   blog_sites = {
     for site, config in local.profile_sites : site => config if config.blog_base_path != null
   }
-  spa_route_patterns = ["/resume*", "/en*", "/fr*", "/fa*", "/how-i-work*", "/about*", "/books*", "/reading-list*"]
+  spa_route_patterns = ["/resume*", "/en*", "/fr*", "/fa*", "/how-i-work*", "/about*", "/books*", "/reading-list*", "/projects*"]
   # The preview iframe and the PDF's HEAD/download requests use separate CSP directives.
   web_connect_sources = concat(["'self'"], distinct(compact([
     for profile in values(local.profile_config) : try(profile.resume.pdfUrl, "")

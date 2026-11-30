@@ -1,5 +1,5 @@
 import { Trans } from "react-i18next"
-import { Helmet } from "react-helmet-async"
+import { PageMetadata } from "@/components/PageMetadata"
 import { ProfileHeader } from "@/components/ProfileHeader"
 import { ProfileFooter } from "@/components/ProfileFooter"
 import { ContentHeading } from "@/components/ContentHeading"
@@ -20,28 +20,7 @@ export const ReadingListPage = () => {
     const { htmlLang, dir } = languageConfig[language]
     return (
         <>
-            <Helmet>
-                <title>{title}</title>
-                <meta name="title" content={title} />
-                <meta name="description" content={t(page.descriptionKey)} />
-                <meta property="og:title" content={title} />
-                <meta property="og:description" content={t(page.descriptionKey)} />
-                <meta property="og:type" content="website" />
-                <meta property="og:locale" content={t("meta.ogLocale")} />
-                <meta property="og:url" content={canonicalUrl} />
-                <meta name="twitter:title" content={title} />
-                <meta name="twitter:description" content={t(page.descriptionKey)} />
-                <link rel="canonical" href={canonicalUrl} />
-                {Object.values(languageConfig).map(({ urlPrefix, hreflang }) => (
-                    <link
-                        key={hreflang}
-                        rel="alternate"
-                        hrefLang={hreflang}
-                        href={`${profile.canonicalUrl}${urlPrefix}${page.path}`}
-                    />
-                ))}
-                <link rel="alternate" hrefLang="x-default" href={`${profile.canonicalUrl}${page.path}`} />
-            </Helmet>
+            <PageMetadata title={title} description={t(page.descriptionKey)} canonical={canonicalUrl} />
             <div className="profile-page portfolio-page reading-list-page">
                 <ProfileHeader />
                 <header className="about-banner">

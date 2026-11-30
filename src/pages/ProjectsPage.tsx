@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async"
+import { PageMetadata } from "@/components/PageMetadata"
 import { Link, useParams } from "react-router-dom"
 import { ProfileHeader } from "@/components/ProfileHeader"
 import { ProfileFooter } from "@/components/ProfileFooter"
@@ -36,28 +36,7 @@ export const ProjectsPage = () => {
     const { htmlLang, dir } = languageConfig[language]
     return (
         <>
-            <Helmet>
-                <title>{title}</title>
-                <meta name="title" content={title} />
-                <meta name="description" content={description} />
-                <meta property="og:title" content={title} />
-                <meta property="og:description" content={description} />
-                <meta property="og:type" content="website" />
-                <meta property="og:locale" content={t("meta.ogLocale")} />
-                <meta property="og:url" content={canonicalUrl} />
-                <meta name="twitter:title" content={title} />
-                <meta name="twitter:description" content={description} />
-                <link rel="canonical" href={canonicalUrl} />
-                {Object.values(languageConfig).map(({ urlPrefix, hreflang }) => (
-                    <link
-                        key={hreflang}
-                        rel="alternate"
-                        hrefLang={hreflang}
-                        href={`${profile.canonicalUrl}${urlPrefix}${path}`}
-                    />
-                ))}
-                <link rel="alternate" hrefLang="x-default" href={`${profile.canonicalUrl}${path}`} />
-            </Helmet>
+            <PageMetadata title={title} description={description} canonical={canonicalUrl} />
             <div className="profile-page portfolio-page projects-page" lang={htmlLang} dir={dir}>
                 <ProfileHeader />
                 {project && feature ? (

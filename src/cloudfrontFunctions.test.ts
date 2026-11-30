@@ -64,6 +64,12 @@ describe("CloudFront request routing", () => {
 
     it.each([
         "/resume",
+        ...["", "/en", "/fr", "/fa"].flatMap((prefix) =>
+            ["", "/bevy-vello", "/blue-origin-broadcast"].flatMap((project) => [
+                `${prefix}/projects${project}`,
+                `${prefix}/projects${project}/`,
+            ])
+        ),
         ...["", "/en", "/fr", "/fa"].flatMap((prefix) => [`${prefix}/books`, `${prefix}/books/`]),
         ...["", "/en", "/fr", "/fa"].flatMap((prefix) => [`${prefix}/about`, `${prefix}/about/`]),
         "/en",

@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react"
-import { Helmet } from "react-helmet-async"
+import { PageMetadata } from "@/components/PageMetadata"
 import { Card } from "@/components/ui/card"
 import { LanguageSwitcher } from "@/components/LanguageSwitcher"
 import { useLanguage } from "@/hooks/useLanguage"
@@ -33,25 +33,7 @@ export const ProfileSelectorPage = () => {
 
     return (
         <>
-            <Helmet>
-                <title>{meta("metaTitle")}</title>
-                <meta name="description" content={meta("metaDescription")} />
-                <meta name="title" content={meta("metaTitle")} />
-                <meta property="og:title" content={meta("metaTitle")} />
-                <meta property="og:description" content={meta("metaDescription")} />
-                <meta property="og:url" content={canonicalUrl} />
-                <meta property="og:image" content="https://imbleau.com/og-banner.png" />
-                <meta property="og:image:alt" content="Imbleau" />
-                <meta name="twitter:title" content={meta("metaTitle")} />
-                <meta name="twitter:description" content={meta("metaDescription")} />
-                <meta name="twitter:image" content="https://imbleau.com/og-banner.png" />
-                <link rel="canonical" href={canonicalUrl} />
-                <link rel="alternate" hrefLang="en-US" href="https://imbleau.com/en/" />
-                <link rel="alternate" hrefLang="x-default" href="https://imbleau.com/" />
-                <link rel="alternate" hrefLang="fr" href="https://imbleau.com/fr/" />
-                <link rel="alternate" hrefLang="fa" href="https://imbleau.com/fa/" />
-                <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-            </Helmet>
+            <PageMetadata title={meta("metaTitle")} description={meta("metaDescription")} canonical={canonicalUrl} />
             <article className="w-full max-w-3xl">
                 <header className="profile-header justify-between">
                     <h1 className="text-2xl font-semibold tracking-tight">{t("profileSelector.headerLabel")}</h1>
