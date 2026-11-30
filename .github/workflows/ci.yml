@@ -25,6 +25,7 @@ jobs:
         uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: 1.15.8
+          terraform_wrapper: false
 
       - name: Format | Terraform
         run: terraform -chdir=terraform fmt -check -recursive
@@ -34,6 +35,18 @@ jobs:
 
       - name: Validate | Terraform
         run: terraform -chdir=terraform validate
+
+      - name: Setup | Node for routing checks
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Test | Sitemap routes against planned CloudFront distributions
+        run: |
+          terraform -chdir=terraform test -verbose -json > "$RUNNER_TEMP/routing.ndjson" || { jq -c 'select(.diagnostic).diagnostic' "$RUNNER_TEMP/routing.ndjson"; exit 1; }
+          jq 'select(.type == "test_plan").test_plan | {resource_changes}' "$RUNNER_TEMP/routing.ndjson" > "$RUNNER_TEMP/routing.json"
+          node scripts/check-routing-plan.mjs "$RUNNER_TEMP/routing.json"
 
   web:
     name: web

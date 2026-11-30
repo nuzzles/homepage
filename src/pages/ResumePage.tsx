@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { ExternalLink, Download, LoaderCircle } from "lucide-react"
-import { Helmet } from "react-helmet-async"
+import { PageMetadata } from "@/components/PageMetadata"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ProfileHeader } from "@/components/ProfileHeader"
@@ -119,11 +119,7 @@ export const ResumePage = () => {
 
     return (
         <>
-            <Helmet>
-                <title>{text("title")}</title>
-                <meta name="description" content={text("description")} />
-                <link rel="canonical" href={canonicalUrl} />
-            </Helmet>
+            <PageMetadata title={text("title")} description={text("description")} canonical={canonicalUrl} />
 
             <div className="profile-page portfolio-page resume-page">
                 <ProfileHeader />

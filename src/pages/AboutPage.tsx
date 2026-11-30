@@ -1,6 +1,6 @@
 import { MarkdownReadingLayout } from "@/components/MarkdownReadingLayout"
 import { ProfileFooter } from "@/components/ProfileFooter"
-import { Helmet } from "react-helmet-async"
+import { PageMetadata } from "@/components/PageMetadata"
 import { Link } from "react-router-dom"
 import { aboutSections } from "@/content/about"
 import { ProfileHeader } from "@/components/ProfileHeader"
@@ -12,7 +12,6 @@ import { useLanguage } from "@/hooks/useLanguage"
 import { useProfile } from "@/hooks/useProfile"
 import { useProfileNavigation } from "@/hooks/useProfileNavigation"
 import { usePageAnchor } from "@/hooks/usePageAnchor"
-import { languageConfig } from "@/i18n/i18n"
 
 export const AboutPage = () => {
     usePageAnchor()
@@ -26,24 +25,7 @@ export const AboutPage = () => {
     const sections = aboutSections(language)
     return (
         <div className="profile-page portfolio-page about-page">
-            <Helmet>
-                <title>{title}</title>
-                <meta name="description" content={t(page.descriptionKey)} />
-                <meta property="og:title" content={title} />
-                <meta property="og:description" content={t(page.descriptionKey)} />
-                <meta property="og:url" content={canonical} />
-                <meta property="og:locale" content={t("meta.ogLocale")} />
-                <link rel="canonical" href={canonical} />
-                {Object.values(languageConfig).map(({ urlPrefix, hreflang }) => (
-                    <link
-                        key={hreflang}
-                        rel="alternate"
-                        hrefLang={hreflang}
-                        href={`${profile.canonicalUrl}${urlPrefix}${page.path}`}
-                    />
-                ))}
-                <link rel="alternate" hrefLang="x-default" href={`${profile.canonicalUrl}${page.path}`} />
-            </Helmet>
+            <PageMetadata title={title} description={t(page.descriptionKey)} canonical={canonical} />
             <ProfileHeader current="about" />
             <header className="about-banner">
                 <h1>{t(page.titleKey)}</h1>

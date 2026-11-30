@@ -6,15 +6,14 @@ import {
     PROFILE_IDS,
     type ProfileId,
 } from "./profiles.ts"
-import { defaultLanguage, languageConfig } from "./i18n/languages.ts"
+import { defaultLanguage, getLanguageAlternates, languageConfig } from "./i18n/languages.ts"
 
 export type BuildSite = "selector" | ProfileId
 
 export const BUILD_SITES: BuildSite[] = ["selector", ...PROFILE_IDS]
 
-const languages = Object.entries(languageConfig).map(([language, { urlPrefix: prefix, hreflang }]) => ({
+const languages = Object.entries(languageConfig).map(([language, { urlPrefix: prefix }]) => ({
     prefix,
-    hreflang,
     isDefault: language === defaultLanguage,
 }))
 
@@ -73,17 +72,6 @@ export function getStaticSiteMetadata(site: BuildSite): StaticSiteMetadata {
     }
 }
 
-export function getAlternateUrls(site: BuildSite) {
-    const { baseUrl } = getStaticSiteMetadata(site)
-    return [
-        ...languages.map(({ prefix, hreflang }) => ({ hreflang, href: `${baseUrl}${prefix}/` })),
-        { hreflang: "x-default", href: `${baseUrl}/` },
-    ]
-}
-
-const localizedUrl = (baseUrl: string, prefix: string, route: string) =>
-    `${baseUrl}${prefix}${route === "/" ? "/" : route}`
-
 export function getRobotsTxt(site: BuildSite): string {
     const metadata = getStaticSiteMetadata(site)
     const sitemaps = [`${metadata.baseUrl}/sitemap.xml`]
@@ -92,8 +80,7 @@ export function getRobotsTxt(site: BuildSite): string {
     return `User-agent: *\nAllow: /\n\n${sitemaps.map((sitemap) => `Sitemap: ${sitemap}`).join("\n")}\n`
 }
 
-export function getSitemapXml(site: BuildSite): string {
-    const metadata = getStaticSiteMetadata(site)
+export function getSitePages(site: BuildSite) {
     const profile = site === "selector" ? null : getProfile(site)
     const lastModified = profile
         ? profile.lastModified
@@ -135,20 +122,25 @@ export function getSitemapXml(site: BuildSite): string {
         pages.push({ route: profile.readingList.path, lastModified: profile.readingList.lastModified, priority: "0.6" })
     }
 
+    return pages
+}
+
+export function getSitemapXml(site: BuildSite): string {
+    const { baseUrl } = getStaticSiteMetadata(site)
+    const pages = getSitePages(site)
     const urls = languages.flatMap((language) =>
         pages.map((page) => {
-            const alternates = languages
+            const alternates = getLanguageAlternates(baseUrl, page.route)
                 .map(
-                    (alternate) =>
-                        `        <xhtml:link rel="alternate" hreflang="${alternate.hreflang}" href="${localizedUrl(metadata.baseUrl, alternate.prefix, page.route)}" />`
+                    ({ hreflang, href }) =>
+                        `        <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`
                 )
                 .join("\n")
             const priority = language.isDefault ? page.priority : (Number(page.priority) - 0.2).toFixed(1)
 
             return `    <url>
-        <loc>${localizedUrl(metadata.baseUrl, language.prefix, page.route)}</loc>
+        <loc>${baseUrl}${language.prefix}${page.route}</loc>
 ${alternates}
-        <xhtml:link rel="alternate" hreflang="x-default" href="${localizedUrl(metadata.baseUrl, "", page.route)}" />
         <lastmod>${page.lastModified}</lastmod>
         <changefreq>monthly</changefreq>
         <priority>${priority}</priority>

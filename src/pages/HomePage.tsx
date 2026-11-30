@@ -1,7 +1,7 @@
 import { ProfileFooter } from "@/components/ProfileFooter"
 import { Trans } from "react-i18next"
 import { LatestPosts } from "@/components/LatestPosts"
-import { Helmet } from "react-helmet-async"
+import { PageMetadata } from "@/components/PageMetadata"
 import { ProfileHeader } from "@/components/ProfileHeader"
 import { ProfilePortrait } from "@/components/ProfilePortrait"
 import { ProfileActions } from "@/components/ProfileActions"
@@ -24,23 +24,14 @@ export const HomePage = () => {
     const meta = (key: string) => t(`${profile.metaKey}.${key}`)
     return (
         <>
-            <Helmet>
-                <title>{meta("title")}</title>
-                <meta name="description" content={meta("description")} />
-                <meta name="title" content={meta("title")} />
-                <meta property="og:description" content={meta("ogDescription")} />
-                <meta property="og:locale" content={t("meta.ogLocale")} />
-                <meta property="og:url" content={canonicalUrl} />
-                <meta property="og:image" content={`${profileBaseUrl}/og-banner.png`} />
-                <meta property="og:image:alt" content="Imbleau" />
-                <meta name="twitter:description" content={meta("twitterDescription")} />
-                <meta name="twitter:image" content={`${profileBaseUrl}/og-banner.png`} />
-                <link rel="canonical" href={canonicalUrl} />
-                <link rel="alternate" hrefLang="en-US" href={`${profileBaseUrl}/en/`} />
-                <link rel="alternate" hrefLang="x-default" href={`${profileBaseUrl}/`} />
-                <link rel="alternate" hrefLang="fr" href={`${profileBaseUrl}/fr/`} />
-                <link rel="alternate" hrefLang="fa" href={`${profileBaseUrl}/fa/`} />
-                <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+            <PageMetadata
+                title={meta("title")}
+                description={meta("description")}
+                ogDescription={meta("ogDescription")}
+                twitterDescription={meta("twitterDescription")}
+                canonical={canonicalUrl}
+                type="profile"
+            >
                 <script type="application/ld+json">
                     {JSON.stringify({
                         "@context": "https://schema.org",
@@ -54,7 +45,7 @@ export const HomePage = () => {
                         sameAs: profile.socials.map(({ href }) => href),
                     })}
                 </script>
-            </Helmet>
+            </PageMetadata>
 
             <article className="profile-page portfolio-page">
                 <ProfileHeader />

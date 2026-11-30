@@ -3,9 +3,8 @@ import { ProfileHeader } from "@/components/ProfileHeader"
 import { ProfileFooter } from "@/components/ProfileFooter"
 import { howIWorkContent } from "@/content/how-i-work"
 import { usePageAnchor } from "@/hooks/usePageAnchor"
-import { Helmet } from "react-helmet-async"
+import { PageMetadata } from "@/components/PageMetadata"
 import { useLanguage } from "@/hooks/useLanguage"
-import { languageConfig } from "@/i18n/i18n"
 import { ProfileDocumentLink } from "@/components/ProfileDocumentLink"
 import { useProfile } from "@/hooks/useProfile"
 
@@ -23,28 +22,7 @@ export const HowIWorkPage = () => {
 
     return (
         <>
-            <Helmet>
-                <title>{title}</title>
-                <meta name="title" content={title} />
-                <meta name="description" content={t(page.descriptionKey)} />
-                <meta property="og:title" content={title} />
-                <meta property="og:description" content={t(page.descriptionKey)} />
-                <meta property="og:type" content="article" />
-                <meta property="og:locale" content={t("meta.ogLocale")} />
-                <meta property="og:url" content={canonicalUrl} />
-                <meta name="twitter:title" content={title} />
-                <meta name="twitter:description" content={t(page.descriptionKey)} />
-                <link rel="canonical" href={canonicalUrl} />
-                {Object.values(languageConfig).map(({ urlPrefix, hreflang }) => (
-                    <link
-                        key={hreflang}
-                        rel="alternate"
-                        hrefLang={hreflang}
-                        href={`${profile.canonicalUrl}${urlPrefix}${page.path}`}
-                    />
-                ))}
-                <link rel="alternate" hrefLang="x-default" href={`${profile.canonicalUrl}${page.path}`} />
-            </Helmet>
+            <PageMetadata title={title} description={t(page.descriptionKey)} canonical={canonicalUrl} type="article" />
             <div className="profile-page portfolio-page how-i-work-page">
                 <ProfileHeader />
                 <header className="about-banner">

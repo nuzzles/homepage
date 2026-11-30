@@ -68,11 +68,12 @@ describe("translated missing pages", () => {
     })
     it("builds an unindexed error document without changing app assets or profile identity", () => {
         const html =
-            '<html data-site="sara"><head><title>Sara</title><meta name="robots" content="index, follow"></head><body><div id="root"></div><script src="/assets/homepage-abc.js"></script></body></html>'
+            '<html data-site="sara"><head><title data-page-metadata="true">Sara</title></head><body><div id="root"></div><script src="/assets/homepage-abc.js"></script></body></html>'
         const page = new DOMParser().parseFromString(notFoundDocument(html), "text/html")
         expect(page.documentElement.dataset.site).toBe("sara")
         expect(page.title).toBe("404")
         expect(page.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex, follow")
+        expect(page.querySelector('meta[name="robots"]')?.getAttribute("data-page-metadata")).toBe("true")
         expect(page.querySelector("script")?.getAttribute("src")).toBe("/assets/homepage-abc.js")
     })
 })

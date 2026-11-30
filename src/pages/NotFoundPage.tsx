@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async"
+import { PageMetadata } from "@/components/PageMetadata"
 import { Link, useLocation } from "react-router-dom"
 import { LanguageSwitcher } from "@/components/LanguageSwitcher"
 import { ProfileHeader } from "@/components/ProfileHeader"
@@ -18,11 +18,7 @@ export function NotFoundPage() {
     const home = localizedPath(profile ? getProfileHomePath(window.location.hostname, profile) : "/")
     const page = (
         <div className="profile-page portfolio-page">
-            <Helmet>
-                <title>{t("notFound.title")}</title>
-                <meta name="robots" content="noindex, follow" />
-                <meta name="description" content={t("notFound.description")} />
-            </Helmet>
+            <PageMetadata title={t("notFound.title")} description={t("notFound.description")} noindex />
             {profile ? (
                 <ProfileHeader current="none" />
             ) : (

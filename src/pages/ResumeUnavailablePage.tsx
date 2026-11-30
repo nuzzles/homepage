@@ -1,5 +1,5 @@
 import { ArrowLeft, FileText } from "lucide-react"
-import { Helmet } from "react-helmet-async"
+import { PageMetadata } from "@/components/PageMetadata"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { LanguageSwitcher } from "@/components/LanguageSwitcher"
@@ -8,19 +8,14 @@ import { useProfile } from "@/hooks/useProfile"
 import { getProfileHomePath } from "@/profiles"
 
 export const ResumeUnavailablePage = () => {
-    const { t, routePrefix, localizedPath } = useLanguage()
+    const { t, localizedPath } = useLanguage()
     const profile = useProfile()
     const text = (key: string) => t(`resumePage.${key}`, { profile: profile.fullName })
-    const canonicalUrl = `${profile.canonicalUrl}${routePrefix}/resume`
     const profileHomePath = localizedPath(getProfileHomePath(window.location.hostname, profile.id))
 
     return (
         <>
-            <Helmet>
-                <title>{text("unavailablePageTitle")}</title>
-                <meta name="description" content={text("unavailableDescription")} />
-                <link rel="canonical" href={canonicalUrl} />
-            </Helmet>
+            <PageMetadata title={text("unavailablePageTitle")} description={text("unavailableDescription")} noindex />
 
             <div className="flex w-full max-w-lg flex-col items-center gap-4">
                 <LanguageSwitcher />
