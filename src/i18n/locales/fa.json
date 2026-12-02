@@ -42,7 +42,7 @@
         "andA": "و یک",
         "biographies": {
             "spencer": {
-                "introduction": "من عضو کادر فنی <blue>Blue Origin</blue> و <nominal>Nominal</nominal> هستم. من <rust>عضو تیم تریاژ Rust</rust>، <bevy>مشارکت‌کننده در Bevy</bevy>، <trunk>نگه‌دارندهٔ اصلی Trunk</trunk> و <linebender>نگه‌دارنده در Linebender</linebender> هستم.",
+                "introduction": "من عضو کادر فنی <blue>Blue Origin</blue> و <nominal>Nominal</nominal> هستم. من <rust>عضو تیم تریاژ Rust</rust>، <bevy>مشارکت‌کننده در Bevy</bevy>، <trunk>نگه‌دارندهٔ اصلی Trunk</trunk>، <linebender>نگه‌دارنده در Linebender</linebender> و <mcp>عضو پروژهٔ MCP</mcp> هستم.",
                 "details": ""
             },
             "sara": {

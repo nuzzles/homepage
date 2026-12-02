@@ -28,6 +28,7 @@ export const ProfileBiography = () => {
         bevy: <AffiliationLink href="https://github.com/bevyengine/bevy" icon={affiliationIcon("bevy")} />,
         trunk: <AffiliationLink href="https://github.com/trunk-rs/trunk" icon={affiliationIcon("wasm")} />,
         linebender: <AffiliationLink href="https://linebender.org/" icon={affiliationIcon("linebender")} />,
+        mcp: <AffiliationLink href="https://github.com/modelcontextprotocol" icon={affiliationIcon("mcp")} />,
         blue: <AffiliationLink href="https://www.blueorigin.com/" icon={<span className="blue-origin-icon" />} />,
         nominal: <AffiliationLink href="https://nominal.io/" icon={<span className="nominal-icon" />} />,
         uf: <a href="https://www.ufl.edu/" target="_blank" rel="noopener noreferrer" />,
