@@ -1,52 +1,105 @@
 ---
-title: "Three years of trying to deliver the world a better language-learning app"
-description: "Three years of trying to build a language-learning app, from a RuneScape translator and a multiplayer world to serverless chat and a personal Lingodex."
+title: "Trying to deliver the world a better language-learning app"
+description: "Three years of trying, and failing, to build a language-learning app."
 date: 2026-11-26
 categories: ["ai"]
 url: ai-language-learning/
 draft: true
 ---
 
-## 1. What AI makes possible for language learning
+Disclaimer: I am an adult American, and we generally have low second-language proficiency. I think something like 20% of americans can even speak a second language. The Europeans definitely have us beat.
 
-TODO - Human writing; Explain how streaming speech recognition, translation that understands context and slang, and natural text-to-speech could support conversations informed by a learner's history. Ground the capabilities in examples and identify the learning benefits you still need to evaluate.
+## Learning Danish through RuneScape
 
-## 2. Learning Danish in RuneScape
+I, like many people, want to learn a new language.
 
-TODO - Human writing; Describe why you built Chat Translator to learn Danish, the response to the [original Reddit announcement](https://www.reddit.com/r/2007scape/comments/l9935w/i_released_the_chat_translator_plugin_on_the_rl/), and what encouraged you to pursue a dedicated product. Establish when the three-year product effort began and how the plugin benefited from an existing community.
+The first time I seriously tried to learn a language I approached it from a completely different direction. In 2020, I wanted to learn Danish. I played so much OldSchool RuneScape at the time, I thought to myself - Why can't I play the game and find a group of Danes to speak to? Maybe I can learn some Danish through osmosis. Thankfully, RuneScape supported plugins, so I created and published a Chat Translator to learn Danish. The response to the [original Reddit announcement](https://www.reddit.com/r/2007scape/comments/l9935w/i_released_the_chat_translator_plugin_on_the_rl/) was what encouraged me to pursue further language, and products, like [Duolingo](https://duolingo.com).
 
-## 3. The world I wanted to build
+Well, that was over six years ago, and I will be your primary source for this opinion: Duolingo isn't teaching languages. Neither is Parrot, Babbel, or any other memorization, drilling-based game. You might have a 1,200 day streak on Duolingo right now but I bet you can't converse in the language.
 
-TODO - Human writing; Introduce the Club Penguin and Duolingo-inspired world, its approachable vector style, and the translation-and-retyping interaction through the Hello, Hola, and Bonjour example. Explain what each participant would type and see, and why you thought that interaction could help them learn.
+These apps are exceptional at making you *feel* like you are learning, but fall short in actual *learning*. Or maybe my brain works differently. To me, these context-free vocabulary content treadmills don't translate to speaking a language.
 
-## 4. Building the game's foundations
+## What AI enables
 
-TODO - Human writing; Show the consequential graphics and networking decisions behind bevy_vello, Matchbox, bevy_rtc, and Lightyear, using specific code or demos to explain the work each choice created. Include the depth of SVG, Lottie, text, and scene rendering, the other game systems you had to learn, and why WebTransport and maintaining less networking code appealed to you.
+Google Translate would have a better reputation if it knew the context of what you wanted to say. If you asked Google to translate *"I beat my cousin"* there will be a lot of issues.
 
-## 5. Why I couldn't launch it
+Firstly, (1) your cousin is a guy, (2) you want to sound humble, and (3) you were talking about a foot race.
 
-TODO - Human writing; Explain the empty-world problem, your attempts to find co-founders among friends, family, and through Y Combinator, and how distribution, costs, and limited time prevented a launch. Describe which assumptions you failed to validate and why continuous spending during breaks made the project difficult to sustain.
+Those cues are invisible when you ask Google Translate to do its best translating "I beat my cousin" in a context-free vaccuum.
 
-## 6. Starting again with serverless chat
+If I was starting an AI language learning app today (fore-shadowing), I would start by making AI more personalized and fun. I would also start with OpenAI's models. OpenAI deserves its flowers: They have low-latency transcription models, speech-to-text models, text-to-speech models, and up-to-date slang-aware translation models.
 
-TODO - Human writing; Describe leaving Bevy, bevy_vello, and Lightyear, preserving the conversation mechanic, and designing around your requirement for zero idle infrastructure cost. Show how the architecture changed, account for any remaining costs, and distinguish what works today from what you are still building.
+So the OpenAI models are pretty much all multi-modal, which is a great thing. But why is there no better app yet? It can't be the cost: Even the most expensive models only cost a couple dollars per million tokens. That's a lot of potential learning chapters.
 
-## 7. What I want to improve
+## The world I wanted to build
 
-TODO - Human writing; Describe the learning experience you still want to create and the choices that matter to you as its designer. Establish chat, Lingodex, and learning-history data collection as the first release, with small games and partner matching planned afterward.
+After the RuneScape plugin, trying Duolingo (and friends), I thought I would make something new. I wanted to combine the likes of Club Penguin and Duolingo.
 
-### 7.1. A Lingodex built from your conversations
+Club Penguin was a simple, enjoyable game that I played as a child: Walk and talk to others. You can also play small games like mancala to earn coins and dress up your character.
 
-TODO - Human writing; Explain how the first release will collect encountered words and sentences in a personal Lingodex, and describe how that history could support new sentence exercises, flashcards, and trivia. Track exposure, copying, unaided recall, and successful use in a new sentence separately so the record can distinguish practice from demonstrated learning.
+![alt text](image.png)
 
-### 7.2. Finding people to learn with
+Why? Firstly, in a game like this, every message is recorded. AI would have complete context for better translation. Secondly, I saw a potentially valuable IP: modernizing the chat experience.
 
-TODO - Human writing; Describe the later addition of "perfect pairs" who want to learn each other's languages, with asynchronous games such as turn-based chess or Connect Four giving them a reason to meet and continue talking without being online together. Explain how you would evaluate partner availability, time to a first reply, and stalled games, including what a new or returning user can do while waiting.
+- The chat bar could accept speech-to-text
+- The chat bar could force you to type properly in a specific language
+- Speech bubbles could play sound using AI speech
+- Speech bubbles could be bilingual or in a specific language
+- Modern typing indicators and UX practice
 
-### 7.3. Bringing back the visual style
+and make no mistake, the text-to-speech models are *good*. A French person saying baguette sounds totally different from [Microsoft Sam](https://en.wikipedia.org/wiki/Microsoft_text-to-speech_voices).
 
-TODO - Human writing; Explain why approachable vector graphics still matter to the experience after leaving the original game stack. Describe how that style could carry into the chat interface and later small games, without making a return to Bevy or the live world a requirement.
+For fun, here is an early vision I had of chat bubbles.
 
-## 8. What I need to prove
+![bilingual chat bubbles](chat.png)
 
-TODO - Human writing; Explain how you will evaluate the first release's chat, Lingodex, and data collection, including whether retyping leads to independent recall and whether the learning history helps people practice. Describe the later evaluation of small games and partner matching, including whether asynchronous partners keep conversations going.
+And here is an early vision I had of the chat bar.
+
+![bilingual chat bar](chatbar.png)
+
+The rooms would be themed with activities and inspire conversation, such as ordering pizza, fishing, or celebrating a birthday.
+
+![Birthday](birthday.png)
+![Fishing](fishing.png)
+
+## Building, or not
+
+For some reason I was determined that this game should use vector graphics to mimic the early 2000s Club Penguin style. [I wrote 86 pages trying to understand modern vector graphics](https://doi.org/10.71889/5fylantbak.29867612). Turns out that when Adobe killed Shockwave Flash (SWF) games they really left a black hole in its wake.
+
+For the next years I think I learned everything *except a language* building this game. Instead I became an expert (with help) in very deep subjects like:
+
+- Vector graphics (primitives, fonts, SVG, Lottie)
+- Computer graphics
+- Web Assembly and packaging
+- The Bevy game engine
+- User interfaces
+- Web-specific networking (Websockets, WebRTC, and WebTransport)
+- Frontend web development
+- Infrastructure as code (Terraform, AWS)
+- Business stuff (Starting an LLC, validating your idea, profiteering)
+
+The list seriously goes on. I spent so much time in these communities that I am still trusted enough as a GitHub member of Rust, Bevy, Model Context Protocol, Trunk, and Linebender.
+
+Eventually I ended up with this.
+
+![alt text](image-1.png)
+
+It actually worked end to end.
+
+## Why I couldn't launch it
+
+From 2020 to today, 6 years later, AI advanced so much that it completely outpaced my hobby time spent making this game. Truthfully, the joy of coding that hobby game went away. Now, if I wanted to build this game, it could probably be done *better* in a month by someone else, with little to no understanding of robust web networking, or compute-centric vector graphics.
+
+I could've lived with that. But I waited too long to validate my idea. My game had an identity crisis: was it a language learning app? Was it a game? Eventually, I couldn't live with an "empty-world" problem in my head. I thought it would be difficult to find people to log into this game and learn a language with it. I slowly realizated that this entire project was just a romanticized journey that only existed in my head. Its chances were unlikely as a B2C product.
+
+## Starting again
+
+They say you can't fail at something unless you give up.
+
+Well, I'm also stubborn. I think I will continue, but approaching it more from the product-side first. I would like to redo this whole thing with the chat platform coming first, completely forgoing the vector graphics and online world aspect. Just a chat platform like iMessage, but multi-modal and multi-lingual, maybe with a Lingodex or something.
+
+Either way, baby steps. I started recreating *Netspeak*.
+
+![Netspeak](netspeak.png)
+
+If I make another blog about this in five years, just know I was serious.
