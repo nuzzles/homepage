@@ -79,7 +79,7 @@ describe("profile controls", () => {
 
     it("shows the complete introduction without an expansion control", () => {
         expect(container.querySelector(".biography")?.textContent).toContain("Blue Origin")
-        expect(container.querySelector(".biography")?.textContent).toContain("Rust triage team member")
+        expect(container.querySelector(".biography")?.textContent).toContain("Rust team member")
         expect(container.querySelector(".biography")?.textContent).toContain("Linebender maintainer")
         expect(container.querySelector(".biography button")).toBeNull()
         expect(container.querySelector('button[aria-label="Choose profile"]')).toBeNull()

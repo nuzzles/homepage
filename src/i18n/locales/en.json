@@ -42,7 +42,7 @@
         "andA": "and a",
         "biographies": {
             "spencer": {
-                "introduction": "I am a member of technical staff at <blue>Blue Origin</blue> and <nominal>Nominal</nominal>. I am a <rust>Rust triage team member</rust>, a <bevy>Bevy contributor</bevy>, a <trunk>Trunk core maintainer</trunk>, and a <linebender>Linebender maintainer</linebender>.",
+                "introduction": "I am a member of technical staff at <blue>Blue Origin</blue> and <nominal>Nominal</nominal>. I am a <rust>Rust team member</rust>, an <mcp>MCP member</mcp>, a <bevy>Bevy member</bevy>, a <linebender>Linebender maintainer</linebender>, and a <trunk>Trunk core maintainer</trunk>.",
                 "details": ""
             },
             "sara": {
