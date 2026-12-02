@@ -1,70 +1,84 @@
 ---
 title: "Trying to deliver the world a better language-learning app"
-description: "Three years of trying, and failing, to build a language-learning app."
+description: "Years of trying, and failing, to build a language-learning app."
 date: 2026-11-26
 categories: ["ai"]
 url: ai-language-learning/
 draft: true
 ---
 
-Disclaimer: I am an adult American, and we generally have low second-language proficiency. I think something like 20% of americans can even speak a second language. The Europeans definitely have us beat.
+Like many people, I want to learn a new language. However, I am an adult American with no natural exposure to other languages. This is common in America; Americans have low second-language proficiency. Roughly 20% of americans can speak a second language, compared to more than half of all Europeans. But I'm a problem solver, surely I can figure it my own way.
 
 ## Learning Danish through RuneScape
 
-I, like many people, want to learn a new language.
+The first time I tried to seriously learn a language was in 2020, I wanted to learn Danish. I was playing OldSchool RuneScape with some online Danish people and thought, could I speak to them? Maybe I can learn some Danish through osmosis.
 
-The first time I seriously tried to learn a language I approached it from a completely different direction. In 2020, I wanted to learn Danish. I played so much OldSchool RuneScape at the time, I thought to myself - Why can't I play the game and find a group of Danes to speak to? Maybe I can learn some Danish through osmosis. Thankfully, RuneScape supported plugins, so I created and published a Chat Translator to learn Danish. The response to the [original Reddit announcement](https://www.reddit.com/r/2007scape/comments/l9935w/i_released_the_chat_translator_plugin_on_the_rl/) was what encouraged me to pursue further language, and products, like [Duolingo](https://duolingo.com).
+RuneScape supported plugins, so I created an open-source RuneLite plugin called *Chat Translator* to learn Danish.
 
-Well, that was over six years ago, and I will be your primary source for this opinion: Duolingo isn't teaching languages. Neither is Parrot, Babbel, or any other memorization, drilling-based game. You might have a 1,200 day streak on Duolingo right now but I bet you can't converse in the language.
+<figure class="evidence-figure">
+    <video controls playsinline preload="metadata" width="426" style="max-width: 100%; height: auto" aria-labelledby="chat-translator-caption" src="{{< asset "assets/ai-language-learning/chat-translator.mp4" >}}"></video>
+    <figcaption id="chat-translator-caption">Chat Translator turns an English greeting into “God dag!” in the RuneScape chat box.</figcaption>
+</figure>
 
-These apps are exceptional at making you *feel* like you are learning, but fall short in actual *learning*. Or maybe my brain works differently. To me, these context-free vocabulary content treadmills don't translate to speaking a language.
+The response to my [Reddit announcement](https://www.reddit.com/r/2007scape/comments/l9935w/i_released_the_chat_translator_plugin_on_the_rl/) was overwhelmingly positive, and encouraged me to pursue further language learning. Enter: [Duolingo](https://duolingo.com).
+
+Well, that was over six years ago, and I will be your primary source for this opinion: Duolingo isn't teaching languages. Neither is Parrot, Babbel, or any other memorization, drilling-based game. If you have a 1,200 day streak on Duolingo right now, you'd probably agree it's a waste of time.
+
+These apps are exceptional at making you *feel* like you are learning, but fall short in *actual learning*. Or maybe my brain works differently. To me, these context-free vocabulary content treadmills don't transfer to speaking a language.
 
 ## What AI enables
 
-Google Translate would have a better reputation if it knew the context of what you wanted to say. If you asked Google to translate *"I beat my cousin"* there will be a lot of issues.
+Google Translate has trained everyone to think language translation *can't be good*. I think that is far from the truth. Google Translate would have a better reputation if it knew the context of what you wanted to say.
 
-Firstly, (1) your cousin is a guy, (2) you want to sound humble, and (3) you were talking about a foot race.
+Imagine you ask Google to translate *"I beat my cousin"*. Phew, lots of issues there.
 
-Those cues are invisible when you ask Google Translate to do its best translating "I beat my cousin" in a context-free vaccuum.
+If I heard this eavesdropping at a Café, I would have many questions: Is your cousin a guy or girl? Is this slang? Do you want to sound humble? When did this happen - past tense? Did you win a foot race?
 
-If I was starting an AI language learning app today (fore-shadowing), I would start by making AI more personalized and fun. I would also start with OpenAI's models. OpenAI deserves its flowers: They have low-latency transcription models, speech-to-text models, text-to-speech models, and up-to-date slang-aware translation models.
+This context is necessary for correct translation, but absent when you ask Google Translate to do its best in a vaccuum.
 
-So the OpenAI models are pretty much all multi-modal, which is a great thing. But why is there no better app yet? It can't be the cost: Even the most expensive models only cost a couple dollars per million tokens. That's a lot of potential learning chapters.
+If I was starting an AI language learning app today (fore-shadowing), I would start by making AI more personalized and fun. I would also recommend you start with OpenAI's models. OpenAI deserves its flowers: They have low-latency transcription models, speech-to-text models, multi-voice text-to-speech models, and up-to-date slang-aware translation models.
+
+So the OpenAI models are pretty much all multi-modal, which is a great thing. But why is there no better language learning app yet? It can't be the cost: Even the most expensive models only cost a couple dollars per million tokens. That's a lot of potential learning chapters.
 
 ## The world I wanted to build
 
-After the RuneScape plugin, trying Duolingo (and friends), I thought I would make something new. I wanted to combine the likes of Club Penguin and Duolingo.
+After the RuneScape plugin and trying Duolingo et. al., I thought I would make something new. I wanted to combine the chat bar from my RuneScape plugin, Club Penguin, and Duolingo.
 
-Club Penguin was a simple, enjoyable game that I played as a child: Walk and talk to others. You can also play small games like mancala to earn coins and dress up your character.
+For a slice of my childhood, Club Penguin was *it*: a simple, enjoyable game that we played as children. It was a simple room-based walk and talk app. You can also play small games like mancala to earn coins and dress up your character.
 
-![alt text](image.png)
+![alt text]({{< asset "assets/ai-language-learning/image.png" >}})
 
-Why? Firstly, in a game like this, every message is recorded. AI would have complete context for better translation. Secondly, I saw a potentially valuable IP: modernizing the chat experience.
+For those older than me, think of it as graphical [IRC](https://en.wikipedia.org/wiki/IRC).
+
+Why? Firstly, in a game like this, every message is recorded. AI has more context for better translation: who a player is talking to, the messages before it, player genders, whether you are wearing suits or t-shirts, etc.
+
+I wanted to modernizing the chat experience for language learning.
 
 - The chat bar could accept speech-to-text
 - The chat bar could force you to type properly in a specific language
 - Speech bubbles could play sound using AI speech
 - Speech bubbles could be bilingual or in a specific language
-- Modern typing indicators and UX practice
+- Modern typing indicators and intent
+- Modern UI and UX
 
-and make no mistake, the text-to-speech models are *good*. A French person saying baguette sounds totally different from [Microsoft Sam](https://en.wikipedia.org/wiki/Microsoft_text-to-speech_voices).
+Try to avoid your previous biases: these models are good. The text-to-speech models don't sound like [Microsoft Sam](https://en.wikipedia.org/wiki/Microsoft_text-to-speech_voices) anymore.
 
 For fun, here is an early vision I had of chat bubbles.
 
-![bilingual chat bubbles](chat.png)
+![bilingual chat bubbles]({{< asset "assets/ai-language-learning/chat.png" >}})
 
-And here is an early vision I had of the chat bar.
+And here is an early vision I had of the chat bar, teaching you how to type a new phrase.
 
-![bilingual chat bar](chatbar.png)
+![bilingual chat bar]({{< asset "assets/ai-language-learning/chatbar.png" >}})
 
-The rooms would be themed with activities and inspire conversation, such as ordering pizza, fishing, or celebrating a birthday.
+The room-based model of Club Penguin fit perfectly, since they can be themed with activities and inspire conversation, such as ordering pizza, fishing, or celebrating a birthday.
 
-![Birthday](birthday.png)
-![Fishing](fishing.png)
+![Birthday]({{< asset "assets/ai-language-learning/birthday.png" >}})
+![Fishing]({{< asset "assets/ai-language-learning/fishing.png" >}})
 
 ## Building, or not
 
-For some reason I was determined that this game should use vector graphics to mimic the early 2000s Club Penguin style. [I wrote 86 pages trying to understand modern vector graphics](https://doi.org/10.71889/5fylantbak.29867612). Turns out that when Adobe killed Shockwave Flash (SWF) games they really left a black hole in its wake.
+For some reason I was determined that this game should use vector graphics to mimic the early 2000s Club Penguin style. [I wrote 86 pages trying to understand modern vector graphics](https://doi.org/10.71889/5fylantbak.29867612). Turns out that when Adobe killed Shockwave Flash (SWF) games they really left a really big black hole in its wake.
 
 For the next years I think I learned everything *except a language* building this game. Instead I became an expert (with help) in very deep subjects like:
 
@@ -80,15 +94,17 @@ For the next years I think I learned everything *except a language* building thi
 
 The list seriously goes on. I spent so much time in these communities that I am still trusted enough as a GitHub member of Rust, Bevy, Model Context Protocol, Trunk, and Linebender.
 
-Eventually I ended up with this.
+I ended up with some big wins, like a vector graphic game eninge and a prototype of 3d animation to 2d lottie for game assets.
 
-![alt text](image-1.png)
+<TODO>
 
-It actually worked end to end.
+Eventually, I ended up with a working multiplayer game that looked like this.
+
+![alt text]({{< asset "assets/ai-language-learning/image-1.png" >}})
 
 ## Why I couldn't launch it
 
-From 2020 to today, 6 years later, AI advanced so much that it completely outpaced my hobby time spent making this game. Truthfully, the joy of coding that hobby game went away. Now, if I wanted to build this game, it could probably be done *better* in a month by someone else, with little to no understanding of robust web networking, or compute-centric vector graphics.
+When I started in 2020, six years have passed. The ChatGPT moment arrived in the middle, and now - years later, AI advanced so much that it has completely outpaced my hobby time spent making this game. Truthfully, the joy of coding that hobby game went away. In a way, this blog post is a euology to the joy I lost making this. Now, if I wanted to build this game, it could probably be done *better* in a month by someone else, with little to no understanding of robust web networking, or compute-centric vector graphics.
 
 I could've lived with that. But I waited too long to validate my idea. My game had an identity crisis: was it a language learning app? Was it a game? Eventually, I couldn't live with an "empty-world" problem in my head. I thought it would be difficult to find people to log into this game and learn a language with it. I slowly realizated that this entire project was just a romanticized journey that only existed in my head. Its chances were unlikely as a B2C product.
 
@@ -100,6 +116,6 @@ Well, I'm also stubborn. I think I will continue, but approaching it more from t
 
 Either way, baby steps. I started recreating *Netspeak*.
 
-![Netspeak](netspeak.png)
+![Netspeak]({{< asset "assets/ai-language-learning/netspeak.png" >}})
 
 If I make another blog about this in five years, just know I was serious.
