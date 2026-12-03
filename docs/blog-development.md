@@ -33,7 +33,7 @@ Dates and category arrays belong in front matter. Use `draft: true` for unfinish
 posts. Local development (`pnpm dev`) and deployed dev include drafts in the blog
 and mark them with a Draft badge in the five newest homepage posts. Scheduled posts
 can be previewed there but stay out of Latest until their publication date.
-RSS and stats cover published posts only. Staging, production, and unqualified
+Blog stats count drafts in local and deployed dev. Future-dated and scheduled posts stay out of stats in every build. RSS covers published posts only. Staging, production, and unqualified
 builds omit drafts entirely. Staging still previews scheduled posts that are marked for publication.
 
 Put post-specific media in `blog/post-assets/<post>/` and reference each file with

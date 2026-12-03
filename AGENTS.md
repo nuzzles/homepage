@@ -206,7 +206,7 @@ and distinguish Spencer's contribution from the team's achievements.
   social-bar links, scheduling, and PDF actions.
 - Spencer's shared footer links to Blog stats (`/blog/stats/`) and Reading list
   (`/books`). Keep stats in the English-only Hugo blog, derived at build time
-  from published posts; exclude drafts and future-dated posts even in previews.
+  from the posts available in each build. Count drafts in local and deployed dev stats. Exclude future-dated and scheduled posts from stats in every environment.
   Calendars fill the available width, with full month names and Monday-first weekday labels.
   Use only two day colors: muted for no posts and foreground black for one or more posts.
   Reflow calendars into quarterly rows on smaller screens without horizontal scrolling. Stats graphs are full-width

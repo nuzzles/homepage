@@ -333,7 +333,7 @@ describe("Hugo migration", () => {
         expect(stats.querySelector('a[href="https://spencer.imbleau.com/books"]')).not.toBeNull()
         expect(readFileSync(join(output, "sitemap.xml"), "utf8")).toContain("/blog/stats/")
     })
-    it("includes eligible drafts in preview Latest and excludes drafts from published output", () => {
+    it("includes eligible drafts in preview Latest and stats and excludes drafts from published output", () => {
         expect(existsSync(join(output, "unpublished/index.html"))).toBe(false)
         expect(existsSync(join(output, "scheduled/index.html"))).toBe(false)
         for (const path of ["index.html", "tags/index.html", "latest.json", "feed.xml", "sitemap.xml"]) {
@@ -342,9 +342,11 @@ describe("Hugo migration", () => {
             )
         }
         expect(existsSync(join(output, "assets/draft-note.txt"))).toBe(false)
-        const publishedStats = html("stats/index.html").querySelector(".blog-stats").textContent
+        const publishedCount = Number(html("stats/index.html").querySelector('[data-stat="posts"]').textContent)
         build(["--buildDrafts", "--buildFuture"])
-        expect(html("stats/index.html").querySelector(".blog-stats").textContent).toBe(publishedStats)
+        const stats = html("stats/index.html")
+        expect(Number(stats.querySelector('[data-stat="posts"]').textContent)).toBe(publishedCount + 1)
+        expect(stats.querySelector("#day-2026-11-20").content.querySelector('a[href$="/unpublished/"]')).not.toBeNull()
         expect(readFileSync(join(output, "assets/draft-note.txt"), "utf8")).toBe("Draft attachment")
         const postCount = readdirSync(join(temp, "content/posts")).filter((name) => name.endsWith(".md")).length
         expect(html("index.html").querySelectorAll(".archive-posts li")).toHaveLength(postCount)

@@ -2,7 +2,7 @@
 {{ $stats := partial "stats/data.html" . }}
 <div class="blog-stats">
     <header class="blog-banner"><h1 class="page-heading">Blog stats</h1></header>
-    <p class="stats-introduction">A look at how much I write and how that changes over time. These numbers come from the published posts on this blog.</p>
+    <p class="stats-introduction">A look at how much I write and how that changes over time.</p>
     {{ if $stats.postCount }}
     <dl class="stats-totals">
         <div><dt>Years writing</dt><dd><strong>{{ len $stats.years }}</strong><span>{{ $stats.firstYear }}–{{ $stats.lastYear }}</span></dd></div>
@@ -11,7 +11,7 @@
     </dl>
     <section class="stats-activity" aria-labelledby="per-day">
         <h2 class="content-heading" id="per-day"><span class="marker-underline">Posts per day</span><a class="heading-anchor" href="#per-day" aria-label="Link to Posts per day">#</a></h2>
-        <p class="stats-note">Each square is one day. Select a published day to see its posts.</p>
+        <p class="stats-note">Each square is one day. Select a day with posts to see its posts.</p>
         <div class="stats-legend"><span><i class="stats-day" aria-hidden="true"></i>No posts</span><span><i class="stats-day has-posts" aria-hidden="true"></i>1+ posts</span></div>
         {{ range sort $stats.years "year" "desc" }}{{ partial "stats/calendar.html" (dict "year" . "days" $stats.days "dayPosts" $stats.dayPosts) }}{{ end }}
     </section>
@@ -23,7 +23,7 @@
         {{ partial "stats/chart.html" (dict "id" "median-words" "title" "Median words per post" "period" "Year" "valueLabel" "Words" "metric" "median" "rows" $stats.years) }}
     </div>
     <p class="stats-note stats-method">Last updated on <time datetime="{{ now.Format "2006-01-02" }}">{{ now.Format "January 2, 2006" }}</time>.</p>
-    {{ else }}<p>No published posts yet.</p>{{ end }}
+    {{ else }}<p>No posts yet.</p>{{ end }}
     <div data-stats-interactions></div>
 </div>
 {{ end }}
