@@ -36,6 +36,10 @@
                 "target": "assets"
             },
             {
+                "source": "post-assets",
+                "target": "assets/assets"
+            },
+            {
                 "source": "assets",
                 "target": "static/assets"
             }

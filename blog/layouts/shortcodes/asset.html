@@ -1,1 +1,6 @@
-{{- strings.TrimPrefix "/" (.Get 0) | relURL -}}
+{{- $path := strings.TrimPrefix "/" (.Get 0) -}}
+{{- with resources.Get $path -}}
+    {{- .RelPermalink -}}
+{{- else -}}
+    {{- $path | relURL -}}
+{{- end -}}

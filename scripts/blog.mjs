@@ -53,7 +53,7 @@ if ((command === "build" && requestedSite !== "spencer") || requestedSite === "s
 if (!process.env.HUGO_BINARY) await setupHugo()
 const hugo = process.env.HUGO_BINARY ?? hugoBinary
 
-const includeDrafts = command === "dev" || deploymentEnvironment === "dev" || deploymentEnvironment === "stg"
+const includeDrafts = command === "dev" || deploymentEnvironment === "dev"
 const themeSource = join(root, "public/blog-theme.css")
 const themeStylesheet =
     command === "build"
@@ -202,7 +202,8 @@ if (command === "build") {
         "--cacheDir",
         join(root, "node_modules/.cache/hugo-build"),
     ]
-    if (includeDrafts) args.push("--buildDrafts", "--buildFuture")
+    if (includeDrafts) args.push("--buildDrafts")
+    if (includeDrafts || deploymentEnvironment === "stg") args.push("--buildFuture")
     const child = run(hugo, args)
     child.on("error", (error) => fail(`Unable to start Hugo: ${error.message}`))
     child.on("exit", async (code, signal) => {
