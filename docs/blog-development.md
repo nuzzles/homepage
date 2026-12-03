@@ -84,12 +84,17 @@ Use Hugo shortcodes for assets and demos:
 
 ```text
 {{< asset "assets/image.png" >}}
+{{< mp4-loop src="assets/my-post/demo.mp4" width="640" >}}
+A caption describing the recording.
+{{< /mp4-loop >}}
 {{< youtube id="video-id" >}}
 {{< iframe src="https://example.com/demo/" title="Interactive demo" >}}
 {{< motion-replay file="/assets/motion-replay/octagon.html" title="Replay" >}}
 {{< mermaid file="/assets/diagrams/example.mermaid" title="Diagram" >}}
 {{< hex-viewer >}}
 ```
+
+MP4 loops play muted and inline. Readers can pause them with the video controls. With reduced motion enabled, playback starts manually. The width is optional and captions support inline Markdown.
 
 The hex viewer reads the existing sample from `blog/data/halo_theater_hex.json`.
 Raw HTML is enabled for author-controlled figures and video. Preserve iframe sandbox

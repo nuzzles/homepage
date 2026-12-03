@@ -18,10 +18,9 @@ A RuneScape client called _[RuneLite](https://runelite.net)_ supported plugins, 
 - Right-click my chat bar to translate what I'd typed into Danish
 - Get help typing in Danish
 
-<figure class="evidence-figure">
-    <video controls playsinline preload="metadata" width="426" style="max-width: 100%; height: auto" aria-labelledby="chat-translator-caption" src="{{< asset "assets/ai-language-learning/chat-translator.mp4" >}}"></video>
-    <figcaption id="chat-translator-caption">Chat Translator turns the English greeting “Good day!” into the Danish greeting “God dag!”</figcaption>
-</figure>
+{{< mp4-loop src="assets/ai-language-learning/chat-translator.mp4" width="426" >}}
+Chat Translator turns the English greeting “Good day!” into the Danish greeting “God dag!”
+{{< /mp4-loop >}}
 
 This actually allowed me to talk to people who only spoke Danish and pick up a little bit of Danish. The response to my [Reddit announcement](https://www.reddit.com/r/2007scape/comments/l9935w/i_released_the_chat_translator_plugin_on_the_rl/) was overwhelmingly positive and encouraged me to pursue further language learning.
 
@@ -115,10 +114,9 @@ The list goes on. I spent so much time in these communities that I'm now a membe
     </tbody>
 </table>
 
-<figure class="evidence-figure">
-    <video controls playsinline preload="metadata" width="960" style="max-width: 100%; height: auto" aria-labelledby="lottify-caption" src="{{< asset "assets/ai-language-learning/lottify.mp4" >}}"></video>
-    <figcaption id="lottify-caption">An old video of <i>Lottify</i>, a tool that flattened 3D animations into 2D Lottie files.</figcaption>
-</figure>
+{{< mp4-loop src="assets/ai-language-learning/lottify.mp4" width="960" >}}
+An old video of _Lottify_, a tool that flattened 3D animations into 2D Lottie files.
+{{< /mp4-loop >}}
 
 Eventually, I ended up with a working multiplayer game that looked like this.
 
@@ -127,15 +125,13 @@ Eventually, I ended up with a working multiplayer game that looked like this.
     <figcaption>A room with your player in it.</figcaption>
 </figure>
 
-<figure class="evidence-figure">
-    <video controls playsinline preload="metadata" width="960" style="max-width: 100%; height: auto" aria-labelledby="chat-feedback-caption" src="{{< asset "assets/ai-language-learning/chat-feedback.mp4" >}}"></video>
-    <figcaption id="chat-feedback-caption">The chat bar helps you say “I would like a coffee.”</figcaption>
-</figure>
+{{< mp4-loop src="assets/ai-language-learning/chat-feedback.mp4" width="960" >}}
+The chat bar helps you say “I would like a coffee.”
+{{< /mp4-loop >}}
 
-<figure class="evidence-figure">
-    <video controls playsinline preload="metadata" width="420" style="max-width: 100%; height: auto" aria-labelledby="typing-indicator-caption" src="{{< asset "assets/ai-language-learning/typing-indicator.mp4" >}}"></video>
-    <figcaption id="typing-indicator-caption">While you type, other players see your typing intent.</figcaption>
-</figure>
+{{< mp4-loop src="assets/ai-language-learning/typing-indicator.mp4" width="420" >}}
+While you type, other players see your typing intent.
+{{< /mp4-loop >}}
 
 <figure class="evidence-figure">
     <img src="{{< asset "assets/ai-language-learning/french-chat-bubble.png" >}}" alt="A multiplayer greeting." />

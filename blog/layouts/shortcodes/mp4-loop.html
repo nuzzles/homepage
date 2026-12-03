@@ -1,0 +1,5 @@
+{{- $captionID := printf "mp4-loop-%d-caption" .Ordinal -}}
+<figure class="evidence-figure">
+    <video class="mp4-loop" controls muted playsinline loop preload="auto"{{ with .Get "width" }} width="{{ . }}"{{ end }} aria-labelledby="{{ $captionID }}" src="{{ partial "asset-url.html" (.Get "src") }}"></video>
+    <figcaption id="{{ $captionID }}">{{ .Inner | strings.TrimSpace | markdownify }}</figcaption>
+</figure>

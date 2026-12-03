@@ -97,3 +97,18 @@ function setupImages() {
 }
 
 setupImages()
+
+const loops = document.querySelectorAll("video.mp4-loop")
+if (loops.length) {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const updatePlayback = () => {
+        for (const video of loops) {
+            if (motion.matches) video.pause()
+            else video.play().catch(() => {
+                // Native controls allow playback when the browser blocks autoplay.
+            })
+        }
+    }
+    updatePlayback()
+    motion.addEventListener("change", updatePlayback)
+}
