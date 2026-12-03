@@ -30,12 +30,16 @@ reading the archive. Each post's timeline includes up to two earlier and two lat
 Keep the explicit `url` on migrated posts: it preserves their original category/date
 URLs, including `.html`. New posts can choose a short `url`, such as `my-post/`.
 Dates and category arrays belong in front matter. Use `draft: true` for unfinished
-posts. Development and staging builds include drafts and future posts; production
-excludes them. The homepage feed includes drafts during local development (`pnpm dev`),
-with a Draft badge in Latest. Latest shows up to five posts, with Draft and Opinion badges
-below their titles. Built feeds, including staging, exclude drafts; scheduled
-posts are excluded from the homepage feed in every environment. RSS and stats remain
-limited to published posts.
+posts. Local development (`pnpm dev`) and deployed dev include drafts in the blog
+and mark them with a Draft badge in the five newest homepage posts. Scheduled posts
+can be previewed there but stay out of Latest until their publication date.
+RSS and stats cover published posts only. Staging, production, and unqualified
+builds omit drafts entirely. Staging still previews scheduled posts that are marked for publication.
+
+Put post-specific media in `blog/post-assets/<post>/` and reference each file with
+the `asset` shortcode using `assets/<post>/<filename>`. Hugo publishes these files
+when rendering a post that references them. Shared files in `blog/assets/` are
+copied into every blog build.
 
 ```yaml
 ---
