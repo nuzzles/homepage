@@ -110,11 +110,20 @@ if (loopButtons.length) {
             if (motion.matches) video.pause()
             else play()
         }
-        video.addEventListener("play", () => button.setAttribute("aria-label", "Pause video"))
-        video.addEventListener("pause", () => button.setAttribute("aria-label", "Play video"))
+        video.addEventListener("play", () => {
+            button.toggleAttribute("data-playing", true)
+            button.setAttribute("aria-label", "Pause video")
+        })
+        video.addEventListener("pause", () => {
+            button.removeAttribute("data-playing")
+            button.removeAttribute("data-manual-play")
+            button.setAttribute("aria-label", "Play video")
+        })
         button.addEventListener("click", () => {
-            if (video.paused) play()
-            else video.pause()
+            if (video.paused) {
+                button.toggleAttribute("data-manual-play", true)
+                play()
+            } else video.pause()
         })
         applyMotionPreference()
         motion.addEventListener("change", applyMotionPreference)
