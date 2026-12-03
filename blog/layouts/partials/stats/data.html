@@ -1,4 +1,4 @@
-{{ $posts := (where (where (where site.RegularPages "Section" "posts") "Draft" false) "Date" "le" now).ByDate }}
+{{ $posts := (where (where (where site.RegularPages "Section" "posts") "PublishDate" "le" now) "Date" "le" now).ByDate }}
 {{ $words := slice }}
 {{ $totalWords := 0 }}
 {{ $days := dict }}
