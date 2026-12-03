@@ -98,17 +98,25 @@ function setupImages() {
 
 setupImages()
 
-const loops = document.querySelectorAll("video.mp4-loop")
-if (loops.length) {
+const loopButtons = document.querySelectorAll(".mp4-loop-toggle")
+if (loopButtons.length) {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const updatePlayback = () => {
-        for (const video of loops) {
+    for (const button of loopButtons) {
+        const video = button.querySelector("video")
+        const play = () => video.play().catch(() => {
+            // A reader can start playback if the browser blocks autoplay.
+        })
+        const applyMotionPreference = () => {
             if (motion.matches) video.pause()
-            else video.play().catch(() => {
-                // Native controls allow playback when the browser blocks autoplay.
-            })
+            else play()
         }
+        video.addEventListener("play", () => button.setAttribute("aria-label", "Pause video"))
+        video.addEventListener("pause", () => button.setAttribute("aria-label", "Play video"))
+        button.addEventListener("click", () => {
+            if (video.paused) play()
+            else video.pause()
+        })
+        applyMotionPreference()
+        motion.addEventListener("change", applyMotionPreference)
     }
-    updatePlayback()
-    motion.addEventListener("change", updatePlayback)
 }

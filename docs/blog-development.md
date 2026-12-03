@@ -94,7 +94,7 @@ A caption describing the recording.
 {{< hex-viewer >}}
 ```
 
-MP4 loops play muted and inline. Readers can pause them with the video controls. With reduced motion enabled, playback starts manually. The width is optional and captions support inline Markdown.
+MP4 loops play muted and inline. Click or tap the clip to pause or resume, or focus it and press Space or Enter. With reduced motion enabled, playback starts manually. The width is optional and captions support inline Markdown.
 
 The hex viewer reads the existing sample from `blog/data/halo_theater_hex.json`.
 Raw HTML is enabled for author-controlled figures and video. Preserve iframe sandbox

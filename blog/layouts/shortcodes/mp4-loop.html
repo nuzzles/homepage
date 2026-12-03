@@ -1,5 +1,7 @@
 {{- $captionID := printf "mp4-loop-%d-caption" .Ordinal -}}
 <figure class="evidence-figure">
-    <video class="mp4-loop" controls muted playsinline loop preload="auto"{{ with .Get "width" }} width="{{ . }}"{{ end }} aria-labelledby="{{ $captionID }}" src="{{ partial "asset-url.html" (.Get "src") }}"></video>
+    <button type="button" class="mp4-loop-toggle" aria-label="Play video" aria-describedby="{{ $captionID }}">
+        <video class="mp4-loop" muted playsinline loop preload="auto"{{ with .Get "width" }} width="{{ . }}"{{ end }} src="{{ partial "asset-url.html" (.Get "src") }}"></video>
+    </button>
     <figcaption id="{{ $captionID }}">{{ .Inner | strings.TrimSpace | markdownify }}</figcaption>
 </figure>

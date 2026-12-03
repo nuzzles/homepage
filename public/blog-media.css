@@ -7,7 +7,17 @@
     display: block;
 }
 
+.mp4-loop-toggle {
+    display: block;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
 .mp4-loop {
+    display: block;
     max-width: 100%;
     height: auto;
 }
