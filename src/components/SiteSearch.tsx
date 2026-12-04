@@ -91,7 +91,9 @@ function SearchForm() {
             <form role="search" className="search-field" onSubmit={(event) => event.preventDefault()}>
                 <Search aria-hidden="true" />
                 <input
-                    type="search"
+                    type="text"
+                    inputMode="search"
+                    enterKeyHint="search"
                     value={query}
                     role="combobox"
                     aria-autocomplete="list"
