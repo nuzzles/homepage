@@ -27,7 +27,8 @@ an English-only indicator; posts stay English-only. Hugo renders the article con
 time; a small script adds collapse and scroll highlighting. Year labels stick while
 reading the archive. Each post's timeline includes up to two earlier and two later posts.
 
-Spencer’s header search opens with the magnifying glass or the `/` key. Pagefind searches
+Spencer’s header search opens with the magnifying glass, `/`, or Cmd/Ctrl+K. Use the up and down
+arrows to select a result while typing, Enter to open it, and Escape to close search. Pagefind searches
 profile content in the selected language alongside English blog posts. Hugo supplies post
 text and permalinks in `search.json`. The development server builds the index on demand,
 and Spencer’s production build writes static search assets under `dist/pagefind/`.

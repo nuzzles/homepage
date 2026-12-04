@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import { ArrowUpRight, Search, X } from "lucide-react"
 import { useLanguage } from "@/hooks/useLanguage"
 import { Button } from "@/components/ui/button"
@@ -47,6 +47,8 @@ function SearchForm() {
     const { t, language } = useLanguage()
     const [query, setQuery] = useState("")
     const [response, setResponse] = useState<{ term: string; hits: Hit[]; failed?: boolean }>()
+    const listId = useId()
+    const [selected, setSelected] = useState(-1)
     const term = query.trim()
     useEffect(() => {
         if (!term) return
@@ -67,6 +69,11 @@ function SearchForm() {
         }
     }, [term, language])
     const current = term && response?.term === term ? response : undefined
+    const hits = current?.hits ?? []
+    const selectedId = hits[selected] ? `${listId}-${selected}` : undefined
+    useEffect(() => {
+        if (selectedId) document.getElementById(selectedId)?.scrollIntoView({ block: "nearest" })
+    }, [selectedId])
     const status = !term
         ? ""
         : !current
@@ -81,19 +88,48 @@ function SearchForm() {
     return (
         <>
             <DialogTitle className="sr-only">{t("search.label")}</DialogTitle>
-            <form
-                role="search"
-                className="search-field"
-                onSubmit={(event) => {
-                    event.preventDefault()
-                    if (current?.hits[0]) window.location.assign(current.hits[0].url)
-                }}
-            >
+            <form role="search" className="search-field" onSubmit={(event) => event.preventDefault()}>
                 <Search aria-hidden="true" />
                 <input
                     type="search"
                     value={query}
-                    onChange={(event) => setQuery(event.target.value)}
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded={hits.length > 0}
+                    aria-controls={hits.length ? listId : undefined}
+                    aria-activedescendant={selectedId}
+                    aria-description={t("search.keyboard")}
+                    onChange={(event) => {
+                        setSelected(-1)
+                        setQuery(event.target.value)
+                    }}
+                    onBlur={() => setSelected(-1)}
+                    onKeyDown={(event) => {
+                        if (
+                            !hits.length ||
+                            event.nativeEvent.isComposing ||
+                            event.nativeEvent.keyCode === 229 ||
+                            event.altKey ||
+                            event.ctrlKey ||
+                            event.metaKey ||
+                            event.shiftKey
+                        )
+                            return
+                        switch (event.key) {
+                            case "ArrowDown":
+                                event.preventDefault()
+                                setSelected((index) => Math.min(index + 1, hits.length - 1))
+                                break
+                            case "ArrowUp":
+                                event.preventDefault()
+                                setSelected((index) => (index < 0 ? hits.length - 1 : Math.max(0, index - 1)))
+                                break
+                            case "Enter":
+                                event.preventDefault()
+                                window.location.assign(hits[Math.max(selected, 0)].url)
+                                break
+                        }
+                    }}
                     aria-label={t("search.placeholder")}
                     placeholder={t("search.placeholder")}
                     autoComplete="off"
@@ -108,10 +144,19 @@ function SearchForm() {
                 {status || (current?.hits.length ? t("search.count", { count: current.hits.length }) : "")}
             </div>
             {!!current?.hits.length && (
-                <ul className="search-results">
-                    {current.hits.map((hit) => (
-                        <li key={hit.url}>
-                            <a href={hit.url} lang={hit.meta.language} dir="auto">
+                <ul className="search-results" id={listId} role="listbox" aria-label={t("search.results")}>
+                    {current.hits.map((hit, index) => (
+                        <li key={hit.url} role="presentation">
+                            <a
+                                id={`${listId}-${index}`}
+                                role="option"
+                                aria-selected={selected === index}
+                                onFocus={() => setSelected(index)}
+                                onBlur={() => setSelected(-1)}
+                                href={hit.url}
+                                lang={hit.meta.language}
+                                dir="auto"
+                            >
                                 <b className="search-result-title">
                                     {titlePattern ? highlight(hit.meta.title, titlePattern) : hit.meta.title}
                                 </b>
@@ -132,15 +177,10 @@ export function SiteSearch() {
     const trigger = useRef<HTMLButtonElement>(null)
     useEffect(() => {
         function shortcut(event: KeyboardEvent) {
-            if (
-                event.defaultPrevented ||
-                event.isComposing ||
-                event.key !== "/" ||
-                event.metaKey ||
-                event.ctrlKey ||
-                event.altKey
-            )
-                return
+            if (event.defaultPrevented || event.isComposing || event.repeat || event.altKey) return
+            const commandK = !event.shiftKey && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k"
+            const slash = event.key === "/" && !event.metaKey && !event.ctrlKey
+            if (!commandK && !slash) return
             if (
                 event.target instanceof Element &&
                 event.target.closest("input,textarea,select,[contenteditable],[role=dialog],[role=menu]")
@@ -161,12 +201,18 @@ export function SiteSearch() {
                     size="icon"
                     aria-label={t("search.label")}
                     title={t("search.label") + " (/)"}
-                    aria-keyshortcuts="/"
+                    aria-keyshortcuts="/ Meta+K Control+K"
                 >
                     <Search />
                 </Button>
             </DialogTrigger>
-            <DialogContent className="site-search" aria-describedby={undefined}>
+            <DialogContent
+                className="site-search"
+                aria-describedby={undefined}
+                onEscapeKeyDown={(event) => {
+                    if (event.isComposing || event.keyCode === 229) event.preventDefault()
+                }}
+            >
                 <SearchForm />
             </DialogContent>
         </Dialog>

@@ -11,6 +11,15 @@
     border-radius: var(--control-radius);
 }
 
+/* An underline on the search icon marks the focused input in the dialog. */
+.search-field:has(input:focus-visible) > svg {
+    border-block-end: var(--focus-width) solid var(--focus-ring);
+}
+
+:root .search-field input:focus-visible {
+    outline: none;
+}
+
 /* Keep outlines inside adjoining cells and clipped menu viewports. */
 .action-strip .social-bar-action,
 .profile-choice,
