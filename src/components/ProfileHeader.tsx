@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom"
+import { SiteSearch } from "@/components/SiteSearch"
 import { Squiggle } from "@/components/Squiggle"
 import { LanguageSwitcher } from "@/components/LanguageSwitcher"
 import { useLanguage } from "@/hooks/useLanguage"
@@ -29,6 +30,7 @@ export const ProfileHeader = ({ current = "home" }: { current?: "home" | "about"
                         {t("navigation.about")}
                     </Link>
                 )}
+                {profile.id === "spencer" && <SiteSearch />}
             </nav>
             <LanguageSwitcher englishOnly={current === "blog"} />
         </header>

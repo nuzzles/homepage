@@ -225,5 +225,14 @@
         "learnMore": "En savoir plus",
         "viewImage": "Agrandir l’image {{number}}",
         "closeImage": "Fermer la visionneuse"
+    },
+    "search": {
+        "label": "Rechercher",
+        "placeholder": "Rechercher des pages et articles",
+        "close": "Fermer la recherche",
+        "loading": "Recherche en cours…",
+        "empty": "Aucun résultat.",
+        "error": "La recherche est indisponible. Réessayez.",
+        "count": "Résultats : {{count}}"
     }
 }

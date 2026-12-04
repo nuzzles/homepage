@@ -17,7 +17,7 @@
         }
     },
     "outputs": {
-        "home": ["HTML", "RSS", "Latest"]
+        "home": ["HTML", "RSS", "Latest", "Search"]
     },
     "outputFormats": {
         "RSS": {
@@ -26,6 +26,11 @@
         "Latest": {
             "mediaType": "application/json",
             "baseName": "latest",
+            "isPlainText": true
+        },
+        "Search": {
+            "mediaType": "application/json",
+            "baseName": "search",
             "isPlainText": true
         }
     },
