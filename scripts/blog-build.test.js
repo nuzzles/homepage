@@ -83,7 +83,7 @@ beforeAll(() => {
     writeFileSync(join(temp, "post-assets/draft-note.txt"), "Draft attachment")
     writeFileSync(
         join(temp, "content/posts/draft.md"),
-        '---\ntitle: Unpublished test\ndate: 2026-11-20\ndraft: true\nurl: unpublished/\n---\n[Draft attachment]({{< asset "assets/draft-note.txt" >}})\n'
+        '---\ntitle: Unpublished test\ndate: 2026-11-20\ndraft: true\nurl: unpublished/\n---\nA reader&rsquo;s note.\n\n[Draft attachment]({{< asset "assets/draft-note.txt" >}})\n'
     )
     writeFileSync(
         join(temp, "content/posts/future.md"),
@@ -352,7 +352,7 @@ describe("Hugo migration", () => {
         expect(html("index.html").querySelectorAll(".archive-posts li")).toHaveLength(postCount)
         expect(html("unpublished/index.html").querySelector(".draft-marker").textContent).toBe("Draft")
         const search = JSON.parse(readFileSync(join(output, "search.json"), "utf8"))
-        expect(search.map((page) => page.title)).toContain("Unpublished test")
+        expect(search.find((page) => page.title === "Unpublished test").text).toContain("A reader’s note.")
         expect(search.map((page) => page.title)).not.toContain("Scheduled test")
         const latest = JSON.parse(readFileSync(join(output, "latest.json"), "utf8"))
         expect(latest).toContainEqual(expect.objectContaining({ title: "Unpublished test", draft: true }))

@@ -1650,8 +1650,14 @@ html[data-navigating]::before {
 .search-results a:focus-visible {
     outline-offset: -3px;
 }
-.search-results strong {
+.search-result-title {
+    font-weight: 550;
     font-size: var(--type-lead);
+}
+.search-results mark {
+    background: transparent;
+    color: var(--foreground);
+    font-weight: 750;
 }
 .search-results svg {
     width: 1rem;

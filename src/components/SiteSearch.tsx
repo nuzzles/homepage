@@ -7,7 +7,7 @@ import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "
 interface Hit {
     url: string
     meta: { title: string; language: string }
-    plain_excerpt: string
+    excerpt: string
 }
 
 interface SearchIndex {
@@ -36,6 +36,11 @@ function getIndex(language: string) {
         indexes.set(language, index)
     }
     return index
+}
+
+// The capture group keeps each match between its surrounding plain-text segments.
+function highlight(text: string, pattern: RegExp) {
+    return text.split(pattern).map((part, index) => (index % 2 ? <mark key={index}>{part}</mark> : part))
 }
 
 function SearchForm() {
@@ -71,6 +76,8 @@ function SearchForm() {
             : !current.hits.length
               ? t("search.empty")
               : ""
+    const titleTerms = term.match(/[\p{L}\p{M}\p{N}_]+/gu)
+    const titlePattern = titleTerms && new RegExp(`(${titleTerms.join("|")})`, "giu")
     return (
         <>
             <DialogTitle className="sr-only">{t("search.label")}</DialogTitle>
@@ -105,9 +112,11 @@ function SearchForm() {
                     {current.hits.map((hit) => (
                         <li key={hit.url}>
                             <a href={hit.url} lang={hit.meta.language} dir="auto">
-                                <strong>{hit.meta.title}</strong>
+                                <b className="search-result-title">
+                                    {titlePattern ? highlight(hit.meta.title, titlePattern) : hit.meta.title}
+                                </b>
                                 <ArrowUpRight aria-hidden="true" />
-                                <span>{hit.plain_excerpt}</span>
+                                <span>{highlight(hit.excerpt, /<mark>(.*?)<\/mark>/gs)}</span>
                             </a>
                         </li>
                     ))}
