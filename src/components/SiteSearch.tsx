@@ -187,7 +187,7 @@ function SearchForm() {
 export function SiteSearch() {
     const { t, language } = useLanguage()
     const [open, setOpen] = useState(false)
-    const trigger = useRef<HTMLButtonElement>(null)
+    const shortcutOrigin = useRef<HTMLElement | null>(null)
     useEffect(() => {
         function shortcut(event: KeyboardEvent) {
             if (event.defaultPrevented || event.isComposing || event.repeat || event.altKey) return
@@ -200,7 +200,8 @@ export function SiteSearch() {
             )
                 return
             event.preventDefault()
-            trigger.current?.click()
+            shortcutOrigin.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+            setOpen(true)
         }
         window.addEventListener("keydown", shortcut)
         return () => window.removeEventListener("keydown", shortcut)
@@ -209,7 +210,6 @@ export function SiteSearch() {
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
                 <Button
-                    ref={trigger}
                     variant="ghost"
                     size="icon"
                     aria-label={t("search.label")}
@@ -222,6 +222,14 @@ export function SiteSearch() {
             <DialogContent
                 className="site-search"
                 aria-describedby={undefined}
+                onCloseAutoFocus={(event) => {
+                    const origin = shortcutOrigin.current
+                    shortcutOrigin.current = null
+                    if (origin?.isConnected) {
+                        event.preventDefault()
+                        origin.focus({ preventScroll: true })
+                    }
+                }}
                 onEscapeKeyDown={(event) => {
                     if (event.isComposing || event.keyCode === 229) event.preventDefault()
                 }}

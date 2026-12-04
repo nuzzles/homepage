@@ -1,6 +1,8 @@
 import { readFile } from "node:fs/promises"
 import { createIndex, type CustomRecord } from "pagefind"
+import { fromMarkdown } from "mdast-util-from-markdown"
 import profiles from "../profiles.json" with { type: "json" }
+import { getIdentityAccounts, getProfile } from "../src/profiles.ts"
 import languages from "../src/i18n/languages.json" with { type: "json" }
 import { readingList } from "../src/content/reading-list.ts"
 
@@ -10,21 +12,48 @@ interface SearchPage {
     text: string
 }
 
-async function profileRecords(language: string, base: string) {
+interface MarkdownNode {
+    type: string
+    value?: string
+    alt?: string | null
+    children?: MarkdownNode[]
+}
+
+function plainText(node: MarkdownNode): string {
+    if (node.type === "html") return ""
+    if (node.type === "break") return " "
+    if (node.alt != null) return node.alt
+    if (node.value != null) return node.value
+    const block = ["root", "blockquote", "list", "listItem"].includes(node.type)
+    return node.children?.map(plainText).join(block ? "\n" : "") ?? ""
+}
+
+export async function profileRecords(language: string, base: string) {
     const profile = profiles.spencer
     const locale = JSON.parse(await readFile(`src/i18n/locales/${language}.json`, "utf8"))
     const translate = (key: string): string => key.split(".").reduce((value, part) => value[part], locale)
-    const markdown = async (section: string) =>
-        (await readFile(`src/content/${section}/${language}.md`, "utf8"))
+    const biography = translate("home.biographies.spencer.introduction").replace(/<[^>]+>/g, "")
+    const identity = [
+        translate("aboutPage.identity.platform"),
+        translate("aboutPage.identity.account"),
+        translate("home.revealEmail"),
+        translate("aboutPage.identity.revealEmail"),
+        ...getIdentityAccounts(getProfile("spencer")).map(({ label, account }) => `${label} ${account}`),
+    ].join(". ")
+    const markdown = async (section: string) => {
+        const source = await readFile(`src/content/${section}/${language}.md`, "utf8")
+        const text = source
+            .replace(/^::biography$/gm, () => biography)
+            .replace(/^::identity$/gm, () => identity)
             .replace(/^::.*$/gm, "")
-            .replace(/\{#[^}]+\}/g, "")
-            .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-            .replace(/^#+\s*/gm, "")
+            .replace(/\s*\{#[\w-]+\}$/gm, "")
+        return plainText(fromMarkdown(text))
+    }
     const pages: SearchPage[] = []
     function add(url: string, title: string, text: string) {
         pages.push({ url: `/${language}${base}${url}`, title, text })
     }
-    add("", profile.fullName, translate("home.biographies.spencer.introduction").replace(/<[^>]+>/g, ""))
+    add("", profile.fullName, biography)
     add(
         "/resume",
         translate("home.resume"),

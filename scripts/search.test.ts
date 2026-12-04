@@ -1,0 +1,18 @@
+import { expect, it } from "vitest"
+import { profileRecords } from "./search"
+
+it.each(["en", "fr", "fa"])("indexes public About accounts and the biography in %s", async (language) => {
+    const records = await profileRecords(language, "")
+    const about = records.find((record) => record.url === `/${language}/about`)
+    for (const term of ["Calendly", "simbleau", "@nuzzles", "Nominal"]) {
+        expect(about?.content).toContain(term)
+    }
+})
+
+it("indexes project Markdown as readable text, including image descriptions", async () => {
+    const records = await profileRecords("en", "")
+    const project = records.find((record) => record.url === "/en/projects/bevy-vello")
+    expect(project?.content).toContain("Lottie animations through velato.")
+    expect(project?.content).toContain("The Ghostscript tiger rendered with bevy_vello.")
+    expect(project?.content).not.toMatch(/\*\*|!The Ghostscript|::carousel|\{#/)
+})
