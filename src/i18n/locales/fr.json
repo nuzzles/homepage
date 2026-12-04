@@ -225,5 +225,16 @@
         "learnMore": "En savoir plus",
         "viewImage": "Agrandir l’image {{number}}",
         "closeImage": "Fermer la visionneuse"
+    },
+    "search": {
+        "results": "Résultats de recherche",
+        "keyboard": "Utilisez les flèches haut et bas pour choisir un résultat, puis appuyez sur Entrée pour l’ouvrir.",
+        "label": "Rechercher",
+        "placeholder": "Rechercher des pages et articles",
+        "close": "Fermer la recherche",
+        "loading": "Recherche en cours…",
+        "empty": "Aucun résultat.",
+        "error": "La recherche est indisponible. Réessayez.",
+        "count": "Résultats : {{count}}"
     }
 }

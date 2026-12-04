@@ -210,6 +210,13 @@ if (command === "build") {
         process.exitCode = signal ? 1 : (code ?? 1)
         if (process.exitCode !== 0) return
         try {
+            const { buildSearch } = await import("./search.ts")
+            const searchFiles = await buildSearch(JSON.parse(readFileSync(join(output, "search.json"), "utf8")))
+            for (const [name, contents] of searchFiles) {
+                const path = join(root, "dist/pagefind", name)
+                mkdirSync(dirname(path), { recursive: true })
+                writeFileSync(path, contents)
+            }
             const replayDirectory = join(output, "assets/motion-replay")
             if (!existsSync(replayDirectory)) return
             for (const file of readdirSync(replayDirectory, { withFileTypes: true })) {
@@ -221,7 +228,7 @@ if (command === "build") {
                 console.log(`Compacted ${file.name}: ${Buffer.byteLength(html)} → ${Buffer.byteLength(compact)} bytes`)
             }
         } catch (error) {
-            fail(`Unable to prepare replay assets: ${error.message}`)
+            fail(`Unable to prepare blog assets: ${error.message}`)
         }
     })
 } else {

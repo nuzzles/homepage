@@ -83,7 +83,7 @@ beforeAll(() => {
     writeFileSync(join(temp, "post-assets/draft-note.txt"), "Draft attachment")
     writeFileSync(
         join(temp, "content/posts/draft.md"),
-        '---\ntitle: Unpublished test\ndate: 2026-11-20\ndraft: true\nurl: unpublished/\n---\n[Draft attachment]({{< asset "assets/draft-note.txt" >}})\n'
+        '---\ntitle: Unpublished test\ndate: 2026-11-20\ndraft: true\nurl: unpublished/\n---\nA reader&rsquo;s note.\n\n[Draft attachment]({{< asset "assets/draft-note.txt" >}})\n'
     )
     writeFileSync(
         join(temp, "content/posts/future.md"),
@@ -336,7 +336,7 @@ describe("Hugo migration", () => {
     it("includes eligible drafts in preview Latest and stats and excludes drafts from published output", () => {
         expect(existsSync(join(output, "unpublished/index.html"))).toBe(false)
         expect(existsSync(join(output, "scheduled/index.html"))).toBe(false)
-        for (const path of ["index.html", "tags/index.html", "latest.json", "feed.xml", "sitemap.xml"]) {
+        for (const path of ["index.html", "tags/index.html", "latest.json", "search.json", "feed.xml", "sitemap.xml"]) {
             expect(readFileSync(join(output, path), "utf8")).not.toMatch(
                 /Unpublished test|Scheduled test|\/unpublished\/|\/scheduled\//
             )
@@ -351,6 +351,9 @@ describe("Hugo migration", () => {
         const postCount = readdirSync(join(temp, "content/posts")).filter((name) => name.endsWith(".md")).length
         expect(html("index.html").querySelectorAll(".archive-posts li")).toHaveLength(postCount)
         expect(html("unpublished/index.html").querySelector(".draft-marker").textContent).toBe("Draft")
+        const search = JSON.parse(readFileSync(join(output, "search.json"), "utf8"))
+        expect(search.find((page) => page.title === "Unpublished test").text).toContain("A reader’s note.")
+        expect(search.map((page) => page.title)).not.toContain("Scheduled test")
         const latest = JSON.parse(readFileSync(join(output, "latest.json"), "utf8"))
         expect(latest).toContainEqual(expect.objectContaining({ title: "Unpublished test", draft: true }))
         expect(latest.map((post) => post.title)).not.toContain("Scheduled test")

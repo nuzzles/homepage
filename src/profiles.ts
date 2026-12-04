@@ -96,6 +96,18 @@ export interface ProfileConfig {
     socials: readonly SocialLink[]
 }
 
+export function getIdentityAccounts(profile: ProfileConfig) {
+    const accounts = profile.socials.map(({ kind, label, href }) => {
+        const path = new URL(href).pathname.replace(/\/$/, "")
+        return { label, href, account: kind === "github" ? `@${path.split("/").at(-1)}` : path }
+    })
+    if (profile.calendlyUrl) {
+        const href = profile.calendlyUrl
+        accounts.unshift({ label: "Calendly", href, account: new URL(href).pathname.split("/")[1] })
+    }
+    return accounts
+}
+
 const config = rawConfig as Record<keyof typeof rawConfig, ProfileConfig>
 
 export type ProfileId = keyof typeof config

@@ -225,5 +225,16 @@
         "learnMore": "Learn more",
         "viewImage": "View image {{number}}",
         "closeImage": "Close image viewer"
+    },
+    "search": {
+        "results": "Search results",
+        "keyboard": "Use the up and down arrows to choose a result, then press Enter to open it.",
+        "label": "Search",
+        "placeholder": "Search pages and posts",
+        "close": "Close search",
+        "loading": "Searching…",
+        "empty": "No results found.",
+        "error": "Search is unavailable. Try again.",
+        "count": "Results: {{count}}"
     }
 }

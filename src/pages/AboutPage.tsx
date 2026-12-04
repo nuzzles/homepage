@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { ExternalLink } from "lucide-react"
 import { ProfileBiography } from "@/components/ProfileBiography"
 import { useLanguage } from "@/hooks/useLanguage"
+import { getIdentityAccounts } from "@/profiles"
 import { useProfile } from "@/hooks/useProfile"
 import { useProfileNavigation } from "@/hooks/useProfileNavigation"
 import { usePageAnchor } from "@/hooks/usePageAnchor"
@@ -56,34 +57,8 @@ export const AboutPage = () => {
                                                 </EmailDialog>
                                             </td>
                                         </tr>
-                                        {profile.calendlyUrl && (
-                                            <tr>
-                                                <th scope="row">Calendly</th>
-                                                <td>
-                                                    <a
-                                                        className="identity-account-link"
-                                                        href={profile.calendlyUrl}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        dir="ltr"
-                                                    >
-                                                        <span>
-                                                            {
-                                                                new URL(profile.calendlyUrl).pathname
-                                                                    .split("/")
-                                                                    .filter(Boolean)[0]
-                                                            }
-                                                        </span>
-                                                        <ExternalLink
-                                                            aria-hidden="true"
-                                                            className="external-link-icon"
-                                                        />
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                        )}
-                                        {profile.socials.map(({ kind, label, href }) => (
-                                            <tr key={kind}>
+                                        {getIdentityAccounts(profile).map(({ label, href, account }) => (
+                                            <tr key={href}>
                                                 <th scope="row">{label}</th>
                                                 <td>
                                                     <a
@@ -93,11 +68,7 @@ export const AboutPage = () => {
                                                         rel="noopener noreferrer"
                                                         dir="ltr"
                                                     >
-                                                        <span>
-                                                            {kind === "github"
-                                                                ? `@${new URL(href).pathname.split("/").filter(Boolean).at(-1)}`
-                                                                : new URL(href).pathname.replace(/\/$/, "")}
-                                                        </span>
+                                                        <span>{account}</span>
                                                         <ExternalLink
                                                             aria-hidden="true"
                                                             className="external-link-icon"
