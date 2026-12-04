@@ -1,5 +1,7 @@
-import { useEffect, useId, useRef, useState } from "react"
+import { useContext, useEffect, useId, useRef, useState } from "react"
 import { ArrowUpRight, Search, X } from "lucide-react"
+import { BlogChromeContext } from "@/blog/chrome-context"
+import { stripLanguagePrefix, type SupportedLanguage } from "@/i18n/i18n"
 import { useLanguage } from "@/hooks/useLanguage"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
@@ -16,20 +18,20 @@ interface SearchIndex {
     search(query: string): Promise<{ results: { data(): Promise<Hit> }[] }>
 }
 
-async function loadIndex(): Promise<SearchIndex> {
+async function loadIndex(language: SupportedLanguage): Promise<SearchIndex> {
     const path = "/pagefind/site/pagefind.js"
     const { createInstance } = await import(/* @vite-ignore */ path)
     const index: SearchIndex = createInstance({ baseUrl: "/", excerptLength: 22 })
     await index.init()
-    await index.mergeIndex("/pagefind/blog/", { language: "en", baseUrl: "/" })
+    if (language === "en") await index.mergeIndex("/pagefind/blog/", { language: "en", baseUrl: "/" })
     return index
 }
 
 const indexes = new Map<string, Promise<SearchIndex>>()
-function getIndex(language: string) {
+function getIndex(language: SupportedLanguage) {
     let index = indexes.get(language)
     if (!index) {
-        index = loadIndex().catch((error) => {
+        index = loadIndex(language).catch((error) => {
             indexes.delete(language)
             throw error
         })
@@ -44,7 +46,8 @@ function highlight(text: string, pattern: RegExp) {
 }
 
 function SearchForm() {
-    const { t, language } = useLanguage()
+    const { t, language, localizedPath } = useLanguage()
+    const blog = useContext(BlogChromeContext)
     const [query, setQuery] = useState("")
     const [response, setResponse] = useState<{ term: string; hits: Hit[]; failed?: boolean }>()
     const listId = useId()
@@ -57,7 +60,15 @@ function SearchForm() {
             try {
                 const index = await getIndex(language)
                 const { results } = await index.search(term)
-                const hits = await Promise.all(results.map((result) => result.data()))
+                const records = await Promise.all(results.map((result) => result.data()))
+                const hits = records
+                    .filter((hit) => hit.meta.language === language)
+                    .map((hit) => {
+                        const path = stripLanguagePrefix(hit.url)
+                        // Hugo has only English routes. Its profile links explicitly select English,
+                        // even when the visitor prefers a different language on unprefixed pages.
+                        return blog || path === hit.url ? hit : { ...hit, url: localizedPath(path) }
+                    })
                 if (active) setResponse({ term, hits })
             } catch {
                 if (active) setResponse({ term, hits: [], failed: true })
@@ -67,7 +78,7 @@ function SearchForm() {
             active = false
             window.clearTimeout(timer)
         }
-    }, [term, language])
+    }, [term, language, blog, localizedPath])
     const current = term && response?.term === term ? response : undefined
     const hits = current?.hits ?? []
     const selectedId = hits[selected] ? `${listId}-${selected}` : undefined
@@ -174,7 +185,7 @@ function SearchForm() {
 }
 
 export function SiteSearch() {
-    const { t } = useLanguage()
+    const { t, language } = useLanguage()
     const [open, setOpen] = useState(false)
     const trigger = useRef<HTMLButtonElement>(null)
     useEffect(() => {
@@ -215,7 +226,7 @@ export function SiteSearch() {
                     if (event.isComposing || event.keyCode === 229) event.preventDefault()
                 }}
             >
-                <SearchForm />
+                <SearchForm key={language} />
             </DialogContent>
         </Dialog>
     )

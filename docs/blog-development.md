@@ -29,7 +29,9 @@ reading the archive. Each post's timeline includes up to two earlier and two lat
 
 Spencer’s header search opens with the magnifying glass, `/`, or Cmd/Ctrl+K. Use the up and down
 arrows to select a result while typing, Enter to open it, and Escape to close search. Pagefind searches
-profile content in the selected language alongside English blog posts. Hugo supplies post
+profile content in the current language. Profile results preserve the current URL prefix, including
+unprefixed routes. English searches also include the blog. From the English-only blog, profile
+results link to explicit English routes so a saved preference cannot switch languages. Hugo supplies post
 text and permalinks in `search.json`. The development server builds the index on demand,
 and Spencer’s production build writes static search assets under `dist/pagefind/`.
 Search includes eligible drafts in dev and omits future posts in every environment.
