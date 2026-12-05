@@ -99,7 +99,7 @@ Over the next few years, I think I learned everything _except a language_ buildi
 - Artificial intelligence (MCP, LLMs, etc.)
 - Business stuff (starting an LLC, validating your idea, profiteering)
 
-The list goes on. I spent so much time in these communities that I'm now a member of Rust, Bevy, Model Context Protocol, and Trunk, and a co-owner of Linebender. I'm probably proudest of [bevy_vello](https://github.com/linebender/bevy_vello), an open-source integration I wrote for rendering vector graphics in Bevy, and my prototype of _Lottify_, a tool for converting 3D game animations to 2D Lottie files.
+The list goes on. I spent so much time in these communities that I'm now a member of Rust, Bevy, Model Context Protocol, and Trunk, and maintainer of Linebender projects. I'm probably proudest of [bevy_vello](https://github.com/linebender/bevy_vello), an open-source integration I wrote for rendering vector graphics in Bevy, and my prototype of _Lottify_, a tool for converting 3D game animations to 2D Lottie files.
 
 <table style="table-layout: fixed" aria-label="Converting a 3D game character to Lottie">
     <thead>
