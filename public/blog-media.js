@@ -97,3 +97,35 @@ function setupImages() {
 }
 
 setupImages()
+
+const loopButtons = document.querySelectorAll(".mp4-loop-toggle")
+if (loopButtons.length) {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    for (const button of loopButtons) {
+        const video = button.querySelector("video")
+        const play = () => video.play().catch(() => {
+            // A reader can start playback if the browser blocks autoplay.
+        })
+        const applyMotionPreference = () => {
+            if (motion.matches) video.pause()
+            else play()
+        }
+        video.addEventListener("play", () => {
+            button.toggleAttribute("data-playing", true)
+            button.setAttribute("aria-label", "Pause video")
+        })
+        video.addEventListener("pause", () => {
+            button.removeAttribute("data-playing")
+            button.removeAttribute("data-manual-play")
+            button.setAttribute("aria-label", "Play video")
+        })
+        button.addEventListener("click", () => {
+            if (video.paused) {
+                button.toggleAttribute("data-manual-play", true)
+                play()
+            } else video.pause()
+        })
+        applyMotionPreference()
+        motion.addEventListener("change", applyMotionPreference)
+    }
+}

@@ -7,6 +7,59 @@
     display: block;
 }
 
+.mp4-loop-toggle {
+    position: relative;
+    display: block;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.mp4-loop {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.mp4-loop-icon {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: var(--control-height);
+    height: var(--control-height);
+    box-sizing: border-box;
+    padding: var(--space-2);
+    border-radius: 50%;
+    background: var(--image-overlay);
+    fill: var(--primary-foreground);
+    pointer-events: none;
+}
+
+.mp4-loop-pause,
+.mp4-loop-toggle[data-playing] .mp4-loop-play {
+    display: none;
+}
+
+.mp4-loop-toggle[data-playing] .mp4-loop-pause {
+    display: inline;
+}
+
+.mp4-loop-toggle[data-playing] .mp4-loop-icon {
+    opacity: 0;
+}
+
+.mp4-loop-toggle[data-playing][data-manual-play] .mp4-loop-icon {
+    transition: opacity var(--motion-fast) ease 600ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mp4-loop-toggle[data-playing][data-manual-play] .mp4-loop-icon {
+        transition-duration: 0s;
+    }
+}
+
 .evidence-figure img {
     margin: 0;
 }
