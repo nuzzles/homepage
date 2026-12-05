@@ -6,7 +6,7 @@ categories: ["ai", "netspeak"]
 url: ai-language-learning/
 ---
 
-For the first time, I am seeing the future of language learning with some real clarity and hope. Like many people, I want to learn a new language. Unfortunately, I have a lot tolerance for classical language lessons. I still hope there could be a more fun way for me to learn a language.
+For the first time, I am seeing the future of language learning with some real clarity and hope. Like many people, I want to learn a new language. Unfortunately, I have little tolerance for classical language lessons. I still hope there could be a more fun way for me to learn a language.
 
 ## Learning Danish through RuneScape
 
@@ -30,7 +30,7 @@ I will be another primary source for this opinion: Duolingo isn't successfully t
 
 These apps are exceptional at making you _feel_ like you are learning, but they fall short when it comes to _actual learning_. Or maybe my brain works differently. To me, the vocabulary I learn on these context-free content treadmills doesn't carry over into conversation.
 
-I think that may begin to change, though, thanks in part to artification intelligence.
+I think that may begin to change, though, thanks in part to artificial intelligence.
 
 ## The new AI sandbox
 
@@ -54,7 +54,7 @@ For a slice of my childhood, Club Penguin was _it!_ It was a simple, enjoyable g
 
 At its core, it was [IRC](https://en.wikipedia.org/wiki/IRC) with tiny penguins.
 
-This idea, if made, is great for AI. In a game like this, every message is recorded, and AI context for translation: who a player is talking to, what was said earlier, the players’ genders, whether they're wearing a t-shirt or a penguin tux.
+This idea, if made, is great for AI. In a game like this, every message is recorded, and AI has context for translation: who a player is talking to, what was said earlier, the players’ genders, whether they're wearing a t-shirt or a penguin tux.
 
 I wanted to modernize the chat experience for language learning with a few ideas.
 
@@ -156,7 +156,7 @@ I can live with that. I made mistakes. Took too long to validate my idea. I didn
 - Was the platform a language-learning app? Was it a game?
 - How do I launch an "empty world"? How do I get those first players into the game?
 
-These were hard questions to answer, and slowly realized I didn't just want to recreate Club Penguin, I wanted to recreate being 12 again. This game has a version of success that existed in my head, but I wasn't talking to users. For something like this to be truly successful, it would be hard as a solo developer. I think I would need to reinvent.
+These were hard questions to answer, and I slowly realized I didn't just want to recreate Club Penguin, I wanted to recreate being 12 again. This game has a version of success that existed in my head, but I wasn't talking to users. For something like this to be truly successful, it would be hard as a solo developer. I think I would need to reinvent.
 
 ## Starting again
 
