@@ -4,6 +4,8 @@
 
 I like to work close to developers, working on computer graphics, AI systems, and Rust.
 
+[How I work](how-i-work)
+
 ## Projects {#projects}
 
 You can see all my projects on the [Projects page](projects).
@@ -22,11 +24,17 @@ These are my public accounts.
 
 I write often on [my blog](blog). The opinions expressed there are my own, and are not official statements of my employer or teams. It works the other way, too.
 
+## Credit {#credit}
+
+I’m grateful to my wife, [Sara](sara), for her constant support.
+
 The source for this blog is [on GitHub](https://github.com/nuzzles/homepage). Pull requests are welcome, as are [issues](https://github.com/nuzzles/homepage/issues).
 
-The text of this blog is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Feel free to quote and adapt it, as long as you give attribution. All code snippets, including the interactive demos, are licensed under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+[![Creative Commons Attribution 4.0](/images/cc-by-4.0.png)](https://creativecommons.org/licenses/by/4.0/)
 
-## Credit {#credit}
+The text of this blog is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Feel free to quote and adapt it, as long as you give attribution.
+
+You can use the code snippets and interactive demos under either the [MIT](https://github.com/nuzzles/homepage/blob/main/LICENSE-MIT) license or the [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) license.
 
 The Clawd mascot icons in the footer are by [Icons8](https://icons8.com/icons/set/anthropic-claude).
 

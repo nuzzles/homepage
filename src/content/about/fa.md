@@ -4,6 +4,8 @@
 
 دوست دارم از نزدیک با توسعه‌دهندگان روی گرافیک رایانه‌ای، سیستم‌های هوش مصنوعی و Rust کار کنم.
 
+[شیوهٔ کار من](how-i-work)
+
 ## پروژه‌ها {#projects}
 
 می‌توانید همهٔ پروژه‌های من را در [صفحهٔ پروژه‌ها](projects) ببینید.
@@ -22,11 +24,17 @@
 
 اغلب در [وبلاگم](blog) می‌نویسم. دیدگاه‌های بیان‌شده در آن متعلق به خودم هستند و موضع رسمی کارفرما یا تیم‌هایم نیستند. عکس این موضوع هم صادق است.
 
+## قدردانی {#credit}
+
+از همسرم [سارا](sara) برای حمایت همیشگی‌اش سپاسگزارم.
+
 کد منبع این وبلاگ [در GitHub](https://github.com/nuzzles/homepage) است. از درخواست‌های ادغام و [ایشوها](https://github.com/nuzzles/homepage/issues) استقبال می‌کنم.
 
-متن این وبلاگ تحت مجوز [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) است. می‌توانید با ذکر منبع، آزادانه از آن نقل‌قول کنید یا آن را تغییر دهید. همهٔ قطعه‌کدها، از جمله دموهای تعاملی، تحت مجوز [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) هستند.
+[![مجوز کریتیو کامنز با ذکر نام ۴٫۰](/images/cc-by-4.0.png)](https://creativecommons.org/licenses/by/4.0/)
 
-## قدردانی {#credit}
+متن این وبلاگ تحت مجوز [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) است. می‌توانید با ذکر منبع، آزادانه از آن نقل‌قول کنید یا آن را تغییر دهید.
+
+می‌توانید قطعه‌کدها و نمونه‌های تعاملی را به انتخاب خود تحت مجوز [MIT](https://github.com/nuzzles/homepage/blob/main/LICENSE-MIT) یا [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) استفاده کنید.
 
 آیکون‌های شخصیت Clawd در پایین صفحه اثر [Icons8](https://icons8.com/icons/set/anthropic-claude) هستند.
 

@@ -294,9 +294,7 @@ describe("About and portfolio routes", () => {
         expect(projectsLink.hasAttribute("target")).toBe(false)
         expect(projectsSection.querySelectorAll("p")).toHaveLength(1)
         expect(projectsSection.querySelector("ul")).toBeNull()
-        expect(container.querySelector("#status")?.textContent).toContain(
-            aboutSections(lang)[0].body.split("\n").filter(Boolean).at(-1)
-        )
+        expect(container.querySelector("#status")?.textContent).toContain(aboutSections(lang)[0].body.split("\n\n")[1])
         expect(
             [...container.querySelectorAll("article h2 .heading-title")].map((heading) => heading.textContent)
         ).toEqual(
@@ -317,9 +315,9 @@ describe("About and portfolio routes", () => {
         expect(
             container.querySelector('.identity-table a[href="https://www.linkedin.com/in/simbleau/"]')?.textContent
         ).toBe("/in/simbleau")
-        expect(
-            container.querySelector('#disclaimer a[href="https://github.com/nuzzles/homepage"]')?.textContent
-        ).toContain("GitHub")
+        expect(container.querySelector('#credit a[href="https://github.com/nuzzles/homepage"]')?.textContent).toContain(
+            "GitHub"
+        )
         expect(container.querySelector('a[aria-current="page"]')?.textContent).toBe(copy.navigation.about)
         expect(container.querySelector(`a[href="/${lang}/spencer/resume"]`)).not.toBeNull()
         expect(
@@ -335,14 +333,13 @@ describe("About and portfolio routes", () => {
         )
         expect(container.querySelector("button[aria-expanded]")).not.toBeNull()
         expect(
-            container.querySelector('#disclaimer a[href="https://creativecommons.org/licenses/by/4.0/"]')
+            container.querySelector('#credit a[href="https://creativecommons.org/licenses/by/4.0/"] img[alt]')
         ).not.toBeNull()
-        expect(
-            container.querySelector('#disclaimer a[href="https://www.apache.org/licenses/LICENSE-2.0"]')
-        ).not.toBeNull()
-        expect(
-            container.querySelector('#disclaimer a[href="https://github.com/nuzzles/homepage/issues"]')
-        ).not.toBeNull()
+        expect(container.querySelector('#credit a[href="https://www.apache.org/licenses/LICENSE-2.0"]')).not.toBeNull()
+        expect(container.querySelector('#credit a[href="https://github.com/nuzzles/homepage/issues"]')).not.toBeNull()
+        expect(container.querySelector('#credit a[href$="/LICENSE-MIT"]')).not.toBeNull()
+        expect(container.querySelector(`#status a[href="/${lang}/spencer/how-i-work"]`)).not.toBeNull()
+        expect(container.querySelector(`#credit a[href="/${lang}/sara"]`)).not.toBeNull()
         expect(container.querySelector('.footer-links a[href$="/how-i-work"]')).not.toBeNull()
         expect(document.documentElement.dir).toBe(lang === "fa" ? "rtl" : "ltr")
         expect(window.location.pathname).toBe(path)

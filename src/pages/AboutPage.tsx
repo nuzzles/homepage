@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { ExternalLink } from "lucide-react"
 import { ProfileBiography } from "@/components/ProfileBiography"
 import { useLanguage } from "@/hooks/useLanguage"
-import { getIdentityAccounts } from "@/profiles"
+import { getIdentityAccounts, getProfile, getProfileHostname, isLocalProfileHostname } from "@/profiles"
 import { useProfile } from "@/hooks/useProfile"
 import { useProfileNavigation } from "@/hooks/useProfileNavigation"
 import { usePageAnchor } from "@/hooks/usePageAnchor"
@@ -85,6 +85,16 @@ export const AboutPage = () => {
                     a: ({ href, children }) => {
                         if (href === "projects" && navigation.projects)
                             return <Link to={navigation.projects}>{children}</Link>
+                        if (href === "how-i-work" && navigation.howIWork)
+                            return <Link to={navigation.howIWork}>{children}</Link>
+                        if (href === "sara") {
+                            if (isLocalProfileHostname(window.location.hostname))
+                                return <Link to={`${routePrefix}/sara`}>{children}</Link>
+                            const host =
+                                getProfileHostname(window.location.hostname, "sara") ??
+                                getProfile("sara").hostnames.prod
+                            href = `https://${host}${routePrefix || "/"}`
+                        }
                         if (href === "blog") return <a href={navigation.blog ?? "/blog/"}>{children}</a>
                         return (
                             <a href={href} target="_blank" rel="noopener noreferrer">
