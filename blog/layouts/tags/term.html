@@ -1,0 +1,7 @@
+{{ define "main" }}
+<header class="blog-banner">
+    <nav class="post-breadcrumb" aria-label="Breadcrumb"><a href="{{ .Parent.RelPermalink }}">Tags</a></nav>
+    <h1 class="page-heading">#{{ .Data.Term }}</h1>
+</header>
+{{ partial "archive-years.html" .Pages }}
+{{ end }}

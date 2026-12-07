@@ -28,7 +28,7 @@
     {{- end -}}
 
     {{- $category := "Notes" -}}
-    {{- with .Params.categories -}}
+    {{- with .Params.tags -}}
         {{- $labels := slice -}}
         {{- range . -}}
             {{- $label := title . -}}

@@ -3,7 +3,7 @@ title: "High performance vector graphic video games"
 description: "Lessons from making the first modern compute-centric vector graphic game for web"
 date: 2023-11-20
 lastmod: 2024-01-15
-categories: ["rust", "graphics"]
+tags: ["rust", "graphics"]
 image:
     path: /assets/opengraph/vong-closeup.png
     width: 1200

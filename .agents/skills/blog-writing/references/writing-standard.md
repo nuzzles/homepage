@@ -95,7 +95,7 @@ title: "A specific, human title"
 description: "A concise standalone description of the post and its value."
 date: YYYY-MM-DD
 lastmod: YYYY-MM-DD
-categories: [rust, graphics]
+tags: [rust, graphics]
 image:
     path: /assets/representative-image.png
     width: 1280
@@ -110,7 +110,7 @@ Apply these rules:
 
 - Make the filename date and `date` agree. Use `lastmod` only for a meaningful later revision.
 - Write a unique description that reads naturally in search results, usually about 120–160 characters. Do not reuse another post's description.
-- Use a small number of stable, accurate categories; they also contribute post keywords.
+- Use a small number of stable, accurate tags; they also contribute post keywords.
 - Use a representative page image when one exists. Otherwise rely on the configured site-wide social image.
 - Keep exactly one clear page title and a logical heading hierarchy beneath it.
 - Use descriptive link text and image alt text; do not stuff keywords into either.
@@ -127,5 +127,5 @@ For a production check from the repository root, run `pnpm setup:hugo` and `HOME
 - Every major claim has a credible source and reader-visible evidence or is explicitly bounded.
 - Plots, diagrams, screenshots, and demos are interpretable, tested, accessible, and attributed.
 - Code and commands are correct for the stated versions and environment.
-- Title, description, dates, categories, optional image metadata, heading structure, and links are correct.
+- Title, description, dates, tags, optional image metadata, heading structure, and links are correct.
 - The English-only post builds successfully and appears in the generated sitemap.

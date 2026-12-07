@@ -16,10 +16,10 @@
                 {{ site.Params.contentsHeader | safeHTML }}
                 <div id="post-contents-links" class="contents-links">{{ if findRE `<a\s` .TableOfContents }}{{ .TableOfContents | replaceRE `<nav[^>]*>|</nav>` "" | safeHTML }}{{ else }}<p class="contents-empty">Nothing here.</p>{{ end }}</div>
             </nav>
-            {{ with partial "post-tags.html" . }}
+            {{ with sort (.GetTerms "tags") "LinkTitle" }}
             <nav class="post-tags" aria-label="Tags">
                 <p>Tags</p>
-                <ul>{{ range . }}<li><a href="{{ "tags/" | relURL }}#tag-{{ . | anchorize }}">#{{ . }}</a></li>{{ end }}</ul>
+                <ul>{{ range . }}<li><a href="{{ .RelPermalink }}">#{{ .Data.Term }}</a></li>{{ end }}</ul>
             </nav>
             {{ end }}
             </div>

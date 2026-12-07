@@ -2,8 +2,7 @@
 title: "AI is in its homelab era"
 description: "AI is popular, but not saturated. My predictions for how cost, adoption, and public backlash shape the next five years."
 date: 2026-09-07
-categories: ["ai"]
-tags: ["opinion"]
+tags: ["ai", "opinion"]
 url: ai/2026/09/07/ai-is-still-in-its-homelab-era.html
 ---
 

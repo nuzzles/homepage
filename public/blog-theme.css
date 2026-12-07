@@ -531,3 +531,30 @@ table td {
 .stats-chart-viewport:not([data-enhanced="true"]) .stats-chart-enhancement { position: absolute; visibility: hidden; width: 100%; }
 .stats-library-chart { width: 100%; height: 340px; min-width: 0; font-family: var(--font-body); }
 @media (max-height: 600px) { .stats-library-chart { height: 260px; } }
+
+/* The shared footer supplies the section space after the last tag or post. */
+.page-content.tag-page { padding-block-end: 0; }
+.tag-page .archive-year:first-of-type { padding-block-start: var(--section-space); }
+.tag-page .archive-posts, .tag-page .archive-year-heading p { margin-block-end: 0; }
+
+.page-content .tag-directory {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 0 var(--layout-gap);
+    margin: var(--section-space) 0 0;
+    padding: 0;
+    list-style: none;
+}
+.tag-directory li { min-width: 0; border-bottom: 1px solid var(--border-color); }
+.page-content .tag-directory a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 44px;
+    padding-block: var(--space-3);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+.tag-directory .tag-count { color: var(--muted-foreground); font-variant-numeric: tabular-nums; font-weight: 400; }
