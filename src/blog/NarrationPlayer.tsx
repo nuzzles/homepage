@@ -101,8 +101,7 @@ export function NarrationPlayer({ audio, launcher }: { audio: HTMLAudioElement; 
         return createPortal(
             <Button
                 ref={nextFocus}
-                variant="outline"
-                className="narration-listen"
+                className="narration-listen border border-primary"
                 onClick={() => {
                     toggleBar()
                     togglePlayback()
