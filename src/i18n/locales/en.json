@@ -104,6 +104,7 @@
         "tags": "Tags"
     },
     "projects": {
+        "githubStars": "GitHub stars ({{number}})",
         "title": "Projects",
         "monet": {
             "description": "A declarative 3D engine and collaborative studio for broadcast and live-event graphics."

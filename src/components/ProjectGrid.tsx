@@ -4,6 +4,7 @@ import { useProfile } from "@/hooks/useProfile"
 import { useLanguage } from "@/hooks/useLanguage"
 import { useProfileNavigation } from "@/hooks/useProfileNavigation"
 import { Button } from "@/components/ui/button"
+import { ProjectStars } from "@/components/ProjectStars"
 import { Card } from "@/components/ui/card"
 
 export const ProjectGrid = ({ projects }: { projects?: readonly ProjectConfig[] }) => {
@@ -16,6 +17,7 @@ export const ProjectGrid = ({ projects }: { projects?: readonly ProjectConfig[] 
         <div className="project-grid">
             {items.map((project) => {
                 const name = project.nameKey ? t(project.nameKey) : project.name
+                const repository = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/?$/.exec(project.href)?.[1]
                 return (
                     <Card className="project-card rounded-none border-0" key={project.id}>
                         {project.feature && navigation.projects && (
@@ -37,6 +39,7 @@ export const ProjectGrid = ({ projects }: { projects?: readonly ProjectConfig[] 
                         <a className="project-card-link" href={project.href} target="_blank" rel="noopener noreferrer">
                             <h3>{name}</h3>
                             <p className="project-description">{t(project.descriptionKey)}</p>
+                            {repository && <ProjectStars key={repository} repository={repository} />}
                             <span className="external-link-marker" title={t("projectsPage.visitProject", { name })}>
                                 <ExternalLink aria-hidden="true" />
                                 <span className="sr-only">{t("navigation.newTab")}</span>

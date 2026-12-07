@@ -104,6 +104,7 @@
         "tags": "Étiquettes"
     },
     "projects": {
+        "githubStars": "Étoiles sur GitHub ({{number}})",
         "title": "Projets",
         "monet": {
             "description": "Un moteur 3D déclaratif et un studio collaboratif pour l’habillage graphique de diffusions et d’événements en direct."
