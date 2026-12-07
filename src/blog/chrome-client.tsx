@@ -17,4 +17,7 @@ if (statsRoot) createRoot(statsRoot).render(<StatsInteractions />)
 
 const player = document.querySelector("[data-narration-player]")
 const audio = player?.previousElementSibling
-if (player && audio instanceof HTMLAudioElement) createRoot(player).render(<NarrationPlayer audio={audio} />)
+const launcher = document.querySelector<HTMLElement>("[data-narration-launcher]")
+if (player && launcher && audio instanceof HTMLAudioElement) {
+    createRoot(player).render(<NarrationPlayer audio={audio} launcher={launcher} />)
+}

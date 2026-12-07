@@ -1,5 +1,6 @@
-import { useEffect, useState, type CSSProperties } from "react"
-import { Check, ChevronDown, EyeOff, Headphones, Pause, Play, Volume2, VolumeX } from "lucide-react"
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react"
+import { createPortal } from "react-dom"
+import { Check, ChevronDown, Headphones, Pause, Play, Volume2, VolumeX, X } from "lucide-react"
 import { followNarration } from "./readAlong"
 import { Waveform } from "./Waveform"
 import { Button } from "../components/ui/button"
@@ -18,7 +19,7 @@ function timestamp(seconds: number) {
 }
 
 /* eslint-disable react-hooks/immutability -- The native audio element is owned by Hugo. Its media properties are the browser playback API. */
-export function NarrationPlayer({ audio }: { audio: HTMLAudioElement }) {
+export function NarrationPlayer({ audio, launcher }: { audio: HTMLAudioElement; launcher: HTMLElement }) {
     const [playing, setPlaying] = useState(false)
     const [loading, setLoading] = useState(false)
     const [position, setPosition] = useState(0)
@@ -37,7 +38,14 @@ export function NarrationPlayer({ audio }: { audio: HTMLAudioElement }) {
         }
     })
 
+    const nextFocus = useRef<HTMLButtonElement>(null)
+    const toggled = useRef(false)
+    useLayoutEffect(() => {
+        if (toggled.current) nextFocus.current?.focus({ preventScroll: true })
+    }, [collapsed])
+
     function toggleBar() {
+        toggled.current = true
         if (!collapsed) audio.pause()
         setCollapsed(!collapsed)
         try {
@@ -89,11 +97,29 @@ export function NarrationPlayer({ audio }: { audio: HTMLAudioElement }) {
         })
     }
 
+    if (collapsed) {
+        return createPortal(
+            <Button
+                ref={nextFocus}
+                variant="outline"
+                className="narration-listen"
+                onClick={() => {
+                    toggleBar()
+                    togglePlayback()
+                }}
+            >
+                <Headphones /> Listen to this post
+            </Button>,
+            launcher
+        )
+    }
+
     return (
         <>
-            <div className="narration-controls" data-collapsed={collapsed}>
+            <div className="narration-controls">
                 <div className="narration-transport">
                     <Button
+                        ref={nextFocus}
                         className="narration-play"
                         variant="ghost"
                         size="icon"
@@ -102,15 +128,13 @@ export function NarrationPlayer({ audio }: { audio: HTMLAudioElement }) {
                     >
                         {playing ? <Pause /> : <Play />}
                     </Button>
-                    {!collapsed && (
-                        <Waveform
-                            audio={audio}
-                            position={position}
-                            duration={duration}
-                            onDuration={setDuration}
-                            onPosition={setPosition}
-                        />
-                    )}
+                    <Waveform
+                        audio={audio}
+                        position={position}
+                        duration={duration}
+                        onDuration={setDuration}
+                        onPosition={setPosition}
+                    />
                     <span
                         className="narration-time"
                         style={{ "--timestamp-width": `${timestamp(duration).length}ch` } as CSSProperties}
@@ -196,17 +220,15 @@ export function NarrationPlayer({ audio }: { audio: HTMLAudioElement }) {
                 <Button
                     variant="ghost"
                     className="narration-visibility"
-                    aria-label={collapsed ? "Show audio player" : "Hide audio player"}
-                    aria-expanded={!collapsed}
+                    aria-label="Close audio player"
+                    size="icon"
                     onClick={toggleBar}
                 >
-                    {collapsed ? <Headphones /> : <EyeOff />}
-                    <span>{collapsed ? "Show player" : "Hide"}</span>
+                    <X />
                 </Button>
             </div>
             <span role="status">
-                {!collapsed &&
-                    (failed ? "Audio could not load. Press play to retry." : loading ? "Loading audio…" : "")}
+                {failed ? "Audio could not load. Press play to retry." : loading ? "Loading audio…" : ""}
             </span>
         </>
     )

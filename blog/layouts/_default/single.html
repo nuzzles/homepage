@@ -24,7 +24,10 @@
             {{ end }}
             </div>
         </aside>
-        <div class="post-content e-content" data-reading-content>{{ .Content }}</div>
+        <div class="post-reading-column">
+            {{ if eq .Section "posts" }}<div data-narration-launcher></div>{{ end }}
+            <div class="post-content e-content" data-reading-content>{{ .Content }}</div>
+        </div>
     </div>
     {{ if eq .Section "posts" }}
         {{ partial "narration.html" . }}
