@@ -38,7 +38,7 @@ Search includes eligible drafts in dev and omits future posts in every environme
 
 Keep the explicit `url` on migrated posts: it preserves their original category/date
 URLs, including `.html`. New posts can choose a short `url`, such as `my-post/`.
-Dates and category arrays belong in front matter. Use `draft: true` for unfinished
+Dates and tag arrays belong in front matter. Use `draft: true` for unfinished
 posts. Local development (`pnpm dev`) and deployed dev include drafts in the blog
 and mark them with a Draft badge in the five newest homepage posts. Scheduled posts
 can be previewed there but stay out of Latest until their publication date.
@@ -55,7 +55,7 @@ copied into every blog build.
 title: "A specific title"
 description: "A short description"
 date: 2026-11-24
-categories: [rust, graphics]
+tags: [rust, graphics]
 url: my-post/
 draft: true
 ---
@@ -63,7 +63,7 @@ draft: true
 
 ## Blog sharing images
 
-Hugo generates a 1200×630 PNG for each post from its title, categories (or Opinion tag), and
+Hugo generates a 1200×630 PNG for each post from its title, tags (or Opinion tag), and
 publication month. The template uses Source Serif 4 titles, DM Sans metadata, Spencer's portrait,
 and the shared black IM logo. A warm gradient rises from the bottom behind the author name.
 It wraps titles using the font's character widths and reduces the
@@ -108,8 +108,8 @@ MP4 loops play muted and inline. Click or tap the clip to pause or resume, or fo
 The hex viewer reads the existing sample from `blog/data/halo_theater_hex.json`.
 Raw HTML is enabled for author-controlled figures and video. Preserve iframe sandbox
 attributes and the replay compaction step. RSS remains at `feed.xml`, the homepage
-feed at `latest.json`, tags at `tags.html`, and the sitemap at `sitemap.xml`.
-The former `categories.html` route redirects to the tag archive.
+feed at `latest.json`, the tag directory at `tags/`, and the sitemap at `sitemap.xml`.
+Each tag links to a dated archive at `tags/<tag>/`. The former `categories.html` route redirects to the tag archive.
 Spencer's old blog About URL redirects to his translated site About page.
 
 About prose is Markdown in `src/content/about/{en,fr,fa}.md`, rendered inside the React

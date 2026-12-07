@@ -1,6 +1,12 @@
 {{- $records := slice (dict "url" .RelPermalink "title" .Title "text" site.Params.description) -}}
+{{- range site.Taxonomies.tags }}
+    {{- $records = $records | append (dict "url" .Page.RelPermalink "title" (printf "#%s" .Page.Data.Term) "text" .Page.Description) -}}
+{{- end -}}
+{{- with site.GetPage "/tags" }}
+    {{- $records = $records | append (dict "url" .RelPermalink "title" .Title "text" .Description) -}}
+{{- end -}}
 {{- range where site.RegularPages "PublishDate" "le" now -}}
-    {{- if or (eq .Section "posts") (in (slice "stats" "tags") .Layout) -}}
+    {{- if or (eq .Section "posts") (eq .Layout "stats") -}}
         {{- $records = $records | append (dict "url" .RelPermalink "title" .Title "text" (printf "%s %s %s" .Description (delimit (.Params.tags | default slice) " ") (.Plain | htmlUnescape))) -}}
     {{- end -}}
 {{- end -}}

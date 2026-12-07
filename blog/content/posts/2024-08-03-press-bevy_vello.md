@@ -3,7 +3,7 @@ title: "Press: 'Compute-centric vector graphics using bevy_vello'"
 description: "Lessons from making the first modern compute-centric vector graphic game for web"
 date: 2024-08-01
 lastmod: 2024-08-01
-categories: ["rust", "graphics"]
+tags: ["rust", "graphics"]
 youtubeId: VQGQhotekvY
 url: rust/graphics/2024/08/01/press-bevy_vello.html
 ---

@@ -2,7 +2,7 @@
 title: "The world deserves a better language learning app"
 description: "Years of trying and continuously learning, in pursuit of delivering the world a fun language-learning app prototype - Netspeak."
 date: 2026-12-03
-categories: ["ai", "netspeak"]
+tags: ["ai", "netspeak"]
 url: ai-language-learning/
 ---
 

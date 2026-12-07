@@ -531,3 +531,25 @@ table td {
 .stats-chart-viewport:not([data-enhanced="true"]) .stats-chart-enhancement { position: absolute; visibility: hidden; width: 100%; }
 .stats-library-chart { width: 100%; height: 340px; min-width: 0; font-family: var(--font-body); }
 @media (max-height: 600px) { .stats-library-chart { height: 260px; } }
+
+.page-content .tag-directory {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 0 var(--layout-gap);
+    margin: var(--section-space) 0 0;
+    padding: 0;
+    list-style: none;
+}
+.tag-directory li { min-width: 0; border-bottom: 1px solid var(--border-color); }
+.tag-directory a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 44px;
+    padding-block: var(--space-3);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.tag-directory .tag-hash, .tag-directory .tag-count { color: var(--muted-foreground); }
+.tag-directory .tag-count { font-variant-numeric: tabular-nums; font-weight: 400; }

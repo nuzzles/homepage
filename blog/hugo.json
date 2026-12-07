@@ -1,5 +1,7 @@
 {
-    "disableKinds": ["taxonomy", "term", "section"],
+    "disableKinds": ["section"],
+    "taxonomies": { "tag": "tags" },
+    "capitalizeListTitles": false,
     "enableRobotsTXT": false,
     "markup": {
         "goldmark": {
@@ -17,7 +19,9 @@
         }
     },
     "outputs": {
-        "home": ["HTML", "RSS", "Latest", "Search"]
+        "home": ["HTML", "RSS", "Latest", "Search"],
+        "taxonomy": ["HTML"],
+        "term": ["HTML"]
     },
     "outputFormats": {
         "RSS": {

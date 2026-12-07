@@ -83,7 +83,7 @@ beforeAll(() => {
     writeFileSync(join(temp, "post-assets/draft-note.txt"), "Draft attachment")
     writeFileSync(
         join(temp, "content/posts/draft.md"),
-        '---\ntitle: Unpublished test\ndate: 2026-11-20\ndraft: true\nurl: unpublished/\n---\nA reader&rsquo;s note.\n\n[Draft attachment]({{< asset "assets/draft-note.txt" >}})\n'
+        '---\ntitle: Unpublished test\ndate: 2026-11-20\ndraft: true\ntags: [preview]\nurl: unpublished/\n---\nA reader&rsquo;s note.\n\n[Draft attachment]({{< asset "assets/draft-note.txt" >}})\n'
     )
     writeFileSync(
         join(temp, "content/posts/future.md"),
@@ -210,10 +210,15 @@ describe("Hugo migration", () => {
         expect(redirect.querySelector('link[rel="canonical"]').href).toBe("https://spencer.imbleau.com/blog/tags/")
         expect(redirect.querySelector('meta[http-equiv="refresh"]').content).toBe("0; url=/blog/tags/")
         expect(readFileSync(join(output, "sitemap.xml"), "utf8")).not.toContain("categories.html")
-        const topics = [...html("tags/index.html").querySelectorAll(".archive-year-heading h2")].map(
-            (h) => h.textContent
-        )
-        expect(topics).toEqual(expect.arrayContaining(["#ai", "#rust", "#graphics", "#opinion"]))
+        const links = [...html("tags/index.html").querySelectorAll(".tag-directory a")]
+        expect(links.map((link) => link.id)).toEqual(["tag-ai", "tag-graphics", "tag-opinion", "tag-rust"])
+        for (const link of links) {
+            const path = link.getAttribute("href").replace(/^\/blog\//, "")
+            const archive = html(path + "index.html")
+            expect(parseInt(link.querySelector(".tag-count").textContent)).toBe(
+                archive.querySelectorAll(".archive-posts li").length
+            )
+        }
     })
 
     it("keeps five chronological neighbours, filling the window at either end", () => {
@@ -246,18 +251,19 @@ describe("Hugo migration", () => {
         const latest = JSON.parse(readFileSync(join(output, "latest.json"), "utf8"))
         expect(latest.filter((post) => post.opinion).map((post) => post.title)).toEqual(["AI is in its homelab era"])
     })
-    it("links sidebar tags to populated archive sections", () => {
-        const index = html("tags/index.html")
+    it("links sidebar tags to their dedicated archives", () => {
         const post = html(legacyPaths[4])
         const tags = [...post.querySelectorAll(".post-tags a")]
         expect(tags.map((tag) => tag.textContent)).toEqual(["#ai", "#opinion"])
         for (const tag of tags) {
             const href = new URL(tag.getAttribute("href"), "https://spencer.imbleau.com")
-            expect(href.pathname).toBe("/blog/tags/")
-            const group = index.getElementById(href.hash.slice(1)).closest("section")
-            expect([...group.querySelectorAll("a")].some((a) => a.getAttribute("href").endsWith(legacyPaths[4]))).toBe(
-                true
-            )
+            expect(href.pathname).toBe(`/blog/tags/${tag.textContent.slice(1)}/`)
+            const archive = html(href.pathname.slice("/blog/".length) + "index.html")
+            expect(
+                [...archive.querySelectorAll(".archive-posts a")].some((a) =>
+                    a.getAttribute("href").endsWith(legacyPaths[4])
+                )
+            ).toBe(true)
         }
         expect(html(legacyPaths[1]).querySelector(".post-tags").textContent).toContain("#rust")
     })
@@ -344,6 +350,8 @@ describe("Hugo migration", () => {
         expect(existsSync(join(output, "assets/draft-note.txt"))).toBe(false)
         const publishedCount = Number(html("stats/index.html").querySelector('[data-stat="posts"]').textContent)
         build(["--buildDrafts", "--buildFuture"])
+        expect(html("tags/index.html").querySelector("#tag-preview .tag-count").textContent.trim()).toBe("1 post")
+        expect(html("tags/preview/index.html").querySelector(".archive-posts a").textContent).toBe("Unpublished test")
         const stats = html("stats/index.html")
         expect(Number(stats.querySelector('[data-stat="posts"]').textContent)).toBe(publishedCount + 1)
         expect(stats.querySelector("#day-2026-11-20").content.querySelector('a[href$="/unpublished/"]')).not.toBeNull()
