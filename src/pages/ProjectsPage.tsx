@@ -60,7 +60,9 @@ export const ProjectsPage = () => {
                             {...projectContent(feature.slug, language)}
                             labelledBy="project-title"
                             components={{
-                                img: ({ src, alt }) => <img className="editorial-image" src={src} alt={alt} />,
+                                img: ({ src, alt }) => (
+                                    <img className="editorial-image" loading="lazy" src={src} alt={alt} />
+                                ),
                                 p: ({ children }) => {
                                     if (typeof children === "string" && children.startsWith("::carousel:")) {
                                         const carousel = feature.carousels?.[children.slice(11)]
@@ -68,7 +70,7 @@ export const ProjectsPage = () => {
                                     }
                                     if (typeof children === "string" && children.startsWith("::video:")) {
                                         const video = feature.videos?.find(({ id }) => id === children.slice(8))
-                                        if (video) return <ProjectVideo {...video} />
+                                        if (video) return <ProjectVideo key={video.youtubeId} {...video} />
                                     }
                                     return <p>{children}</p>
                                 },
@@ -88,16 +90,16 @@ export const ProjectsPage = () => {
                         </header>
                         <div className="projects-gallery">
                             <div className="editorial-spreads">
-                                {sortProjectsByName(profile.projects).map(
-                                    (item) =>
-                                        item.feature && (
-                                            <FeaturedProjectCard
-                                                key={item.id}
-                                                project={item}
-                                                to={`${navigation.projects}/${item.feature.slug}`}
-                                            />
-                                        )
-                                )}
+                                {sortProjectsByName(profile.projects)
+                                    .flatMap((item) => (item.feature ? [{ item, feature: item.feature }] : []))
+                                    .map(({ item, feature }, index) => (
+                                        <FeaturedProjectCard
+                                            key={item.id}
+                                            project={item}
+                                            eager={index === 0}
+                                            to={`${navigation.projects}/${feature.slug}`}
+                                        />
+                                    ))}
                             </div>
                             {!!profile.projects?.length && (
                                 <section className="all-projects" aria-labelledby="all-projects-title">

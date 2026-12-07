@@ -1057,12 +1057,6 @@ html[data-navigating]::before {
             opacity: 0;
         }
     }
-    .hero-copy {
-        animation: hero-arrive 550ms ease-out both;
-    }
-    .profile-portrait {
-        animation: hero-arrive 600ms 80ms ease-out both;
-    }
     .portrait-photo::after {
         content: "";
         position: absolute;
@@ -1086,16 +1080,6 @@ html[data-navigating]::before {
         90%,
         100% {
             background-position: -50% 0;
-        }
-    }
-    @keyframes hero-arrive {
-        from {
-            opacity: 0;
-            translate: 0 18px;
-        }
-        to {
-            opacity: 1;
-            translate: 0 0;
         }
     }
 }

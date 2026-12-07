@@ -52,7 +52,7 @@ export const LanguageSwitcher = ({ englishOnly = false }: { englishOnly?: boolea
                 <Button
                     variant="ghost"
                     className="language-trigger ms-auto shrink-0 px-3"
-                    aria-label={t("languageSwitcher.label")}
+                    aria-label={`${t("languageSwitcher.label")} ${selected.label}`}
                     onPointerDown={() => setInputMethod("pointer")}
                     onKeyDown={() => setInputMethod("keyboard")}
                 >

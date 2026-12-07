@@ -147,6 +147,9 @@ const getHugoConfig = (websiteUrl, homepageUrl, basePath) => {
                 }),
                 chromeScript: chromeEntry ? `/${chromeEntry.file}` : "/src/blog/chrome-client.tsx",
                 chromeStylesheets: [...chromeStylesheets],
+                readingFonts: Object.values(manifest ?? {})
+                    .filter(({ src }) => /\/(dm-sans|source-serif-4)-latin-wght-normal\.woff2$/.test(src ?? ""))
+                    .map(({ file }) => `/${file}`),
                 chromeDev: command === "dev",
                 aboutURL: `${homepageUrl}${spencer.about.path}`,
                 fullName: spencer.fullName,
@@ -213,6 +216,17 @@ if (command === "build") {
         if (process.exitCode !== 0) return
         try {
             await buildNarration(output)
+            // Ship the feed with the SPA so the first home render has its final layout.
+            const feed = JSON.parse(readFileSync(join(output, "latest.json"), "utf8"))
+            const initialPosts = JSON.stringify(feed.slice(0, 5)).replaceAll("<", "\\u003c")
+            const shell = join(root, "dist/index.html")
+            writeFileSync(
+                shell,
+                readFileSync(shell, "utf8").replace(
+                    "</head>",
+                    () => `<script id="initial-posts" type="application/json">${initialPosts}</script></head>`
+                )
+            )
             const { buildSearch } = await import("./search.ts")
             const searchFiles = await buildSearch(JSON.parse(readFileSync(join(output, "search.json"), "utf8")))
             for (const [name, contents] of searchFiles) {

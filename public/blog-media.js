@@ -80,7 +80,7 @@ function setupImages() {
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || dialog.open) return
             event.preventDefault()
             trigger = control
-            enlarged.src = link?.href || img.currentSrc || img.src
+            enlarged.src = link?.href || img.src
             enlarged.alt = img.alt
             setZoom(false)
             unlock = lockScroll()
@@ -125,7 +125,30 @@ if (loopButtons.length) {
                 play()
             } else video.pause()
         })
-        applyMotionPreference()
-        motion.addEventListener("change", applyMotionPreference)
+        const observer = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return
+            observer.disconnect()
+            // Load the first frame for readers who prefer reduced motion.
+            if (motion.matches) video.preload = "metadata"
+            else play()
+            motion.addEventListener("change", applyMotionPreference)
+        })
+        observer.observe(button)
     }
+}
+
+for (const link of document.querySelectorAll("[data-youtube-video]")) {
+    link.addEventListener("click", (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        const frame = document.createElement("iframe")
+        frame.className = "video-embed"
+        frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(link.dataset.youtubeVideo)}?autoplay=1`
+        frame.title = link.textContent.trim()
+        frame.allow = "autoplay; encrypted-media; picture-in-picture"
+        frame.allowFullscreen = true
+        frame.referrerPolicy = "strict-origin-when-cross-origin"
+        link.replaceWith(frame)
+        frame.focus()
+    })
 }

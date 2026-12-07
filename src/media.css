@@ -16,3 +16,25 @@
     border: 0;
     border-radius: var(--panel-radius);
 }
+
+.project-video .video-preview,
+.post-content .video-preview {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    height: auto;
+    padding: var(--space-4);
+    aspect-ratio: 16 / 9;
+    border-radius: var(--panel-radius);
+    background: var(--foreground);
+    color: var(--background);
+    text-align: center;
+    white-space: normal;
+}
+.video-preview svg {
+    width: 2rem;
+    height: 2rem;
+}

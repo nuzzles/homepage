@@ -153,31 +153,6 @@ export default defineConfig(({ command }) => {
                     homepage: "index.html",
                     ...(site === "spencer" ? { chrome: "src/blog/chrome-client.tsx" } : {}),
                 },
-                output: {
-                    codeSplitting: {
-                        groups: [
-                            {
-                                name: "react",
-                                test: /node_modules[\\/](react|react-dom|react-router|scheduler)/,
-                                priority: 30,
-                            },
-                            {
-                                name: "i18n",
-                                test: /node_modules[\\/](i18next|react-i18next)/,
-                                priority: 10,
-                            },
-                            {
-                                name: "stats-charts",
-                                test: /node_modules[\\/](echarts|zrender)/,
-                                priority: 20,
-                            },
-                            {
-                                name: "vendor",
-                                test: /node_modules/,
-                            },
-                        ],
-                    },
-                },
             },
         },
         resolve: {

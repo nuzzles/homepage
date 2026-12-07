@@ -1,0 +1,19 @@
+{{- $src := .Destination -}}
+{{- $url := urls.Parse $src -}}
+{{- $path := strings.TrimPrefix (urls.Parse site.BaseURL).Path $url.Path -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}" loading="lazy" decoding="async"{{ with .Title }} title="{{ . }}"{{ end }}
+    {{- if not $url.Host }}
+        {{- with or (resources.Get $path) (resources.Get (strings.TrimPrefix "assets/" $path)) }}
+            {{- if in (slice "png" "jpeg" "webp" "gif") .MediaType.SubType }}
+                width="{{ .Width }}" height="{{ .Height }}"
+                {{- if and (gt .Width 880) (ne .MediaType.SubType "gif") }}
+                    {{- $small := .Resize "880x webp q82" }}
+                    srcset="{{ $small.RelPermalink }} 880w, {{ $src }} {{ .Width }}w" sizes="auto, (min-width: 768px) 65vw, 90vw"
+                {{- end }}
+            {{- else if eq .MediaType.SubType "svg" }}
+                {{- with findRESubmatch `viewBox="[^" ]+ [^" ]+ ([0-9.]+) ([0-9.]+)"` .Content 1 }}
+                    style="aspect-ratio: auto {{ index (index . 0) 1 }} / {{ index (index . 0) 2 }}"
+                {{- end }}
+            {{- end }}
+        {{- end }}
+    {{- end }} />

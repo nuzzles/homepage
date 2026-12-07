@@ -63,6 +63,7 @@
                 "feature": {
                     "slug": "blue-origin-broadcast",
                     "image": "/projects/blue-origin-broadcast.webp",
+                    "imageSrcSet": "/projects/blue-origin-broadcast-640.webp 640w, /projects/blue-origin-broadcast.webp 1280w",
                     "imageAltKey": "projects.blueOrigin.imageAlt",
                     "lastModified": "2026-11-28",
                     "links": [
@@ -133,6 +134,7 @@
                 "feature": {
                     "slug": "bevy-vello",
                     "image": "/projects/bevy-vello-meetup.webp",
+                    "imageSrcSet": "/projects/bevy-vello-meetup-640.webp 640w, /projects/bevy-vello-meetup.webp 1280w",
                     "imageAltKey": "projects.bevyVello.imageAlt",
                     "lastModified": "2026-11-28",
                     "links": [

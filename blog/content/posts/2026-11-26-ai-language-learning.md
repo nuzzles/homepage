@@ -18,7 +18,7 @@ A RuneScape client called _[RuneLite](https://runelite.net)_ supported plugins, 
 - Right-click my chat bar to translate what I'd typed into Danish
 - Get help typing in Danish
 
-{{< mp4-loop src="assets/ai-language-learning/chat-translator.mp4" width="426" narration="In the demo, Chat Translator turns the English greeting “Good day!” into the Danish greeting “God dag!”" >}}
+{{< mp4-loop src="assets/ai-language-learning/chat-translator.mp4" width="426" height="134" narration="In the demo, Chat Translator turns the English greeting “Good day!” into the Danish greeting “God dag!”" >}}
 Chat Translator turns the English greeting “Good day!” into the Danish greeting <span lang="da">“God dag!”</span>
 {{< /mp4-loop >}}
 
@@ -50,7 +50,7 @@ Obviously I have tried to build more. After building the RuneScape plugin and tr
 
 For a slice of my childhood, Club Penguin was _it!_ It was a simple, enjoyable game where we could walk around and talk. You could also play small games like mancala to earn coins and dress up your character. It was very similar to [Habbo](https://www.habbo.com/) and to another favorite of mine, [Puzzle Pirates](https://www.puzzlepirates.com/).
 
-![Penguins gather in a café in Club Penguin, with chat messages floating above their heads.]({{< asset "assets/ai-language-learning/image.png" >}})
+![Penguins gather in a café in Club Penguin, with chat messages floating above their heads.]({{% asset "assets/ai-language-learning/image.png" %}})
 
 At its core, it was [IRC](https://en.wikipedia.org/wiki/IRC) with tiny penguins.
 
@@ -69,16 +69,16 @@ And do, try and avoid your natural biases: these models are _good_ now if you te
 
 For fun, here is an early vision I had of chat bubbles.
 
-![One speech bubble says “Hey!” and another pairs it with the French “Salut!” Both have a speaker icon.]({{< asset "assets/ai-language-learning/chat.png" >}})
+![One speech bubble says “Hey!” and another pairs it with the French “Salut!” Both have a speaker icon.]({{% asset "assets/ai-language-learning/chat.png" %}})
 
 And here is an early vision I had of how the chat bar could teach you to type a new phrase.
 
-![The chat bar suggests formal and informal ways to finish a French greeting.]({{< asset "assets/ai-language-learning/chatbar.png" >}})
+![The chat bar suggests formal and informal ways to finish a French greeting.]({{% asset "assets/ai-language-learning/chatbar.png" %}})
 
 Club Penguin's room-based model fit perfectly. Each room could inspire conversation around an activity like ordering pizza, fishing, or celebrating a birthday.
 
-![Two players stand beside a birthday cake and a game of Connect Four.]({{< asset "assets/ai-language-learning/birthday.png" >}})
-![Two players fish together from the bank.]({{< asset "assets/ai-language-learning/fishing.png" >}})
+![Two players stand beside a birthday cake and a game of Connect Four.]({{% asset "assets/ai-language-learning/birthday.png" %}})
+![Two players fish together from the bank.]({{% asset "assets/ai-language-learning/fishing.png" %}})
 
 ## Learning everything except French
 
@@ -110,38 +110,38 @@ The list goes on. I spent so much time in these communities that I'm now a membe
     </thead>
     <tbody>
         <tr>
-            <td><img src="{{< asset "assets/ai-language-learning/lottify-before.webp" >}}" width="898" height="900" alt="Dark blue character with a white belly and outstretched arms in the 3D editor." /></td>
-            <td><img src="{{< asset "assets/ai-language-learning/lottify-after.webp" >}}" width="574" height="564" alt="The same character in bright blue, with its arms outstretched against a checkerboard background." /></td>
+            <td><img loading="lazy" src="{{< asset "assets/ai-language-learning/lottify-before.webp" >}}" width="898" height="900" alt="Dark blue character with a white belly and outstretched arms in the 3D editor." /></td>
+            <td><img loading="lazy" src="{{< asset "assets/ai-language-learning/lottify-after.webp" >}}" width="574" height="564" alt="The same character in bright blue, with its arms outstretched against a checkerboard background." /></td>
         </tr>
     </tbody>
 </table>
 
-{{< mp4-loop src="assets/ai-language-learning/lottify.mp4" width="960" >}}
+{{< mp4-loop src="assets/ai-language-learning/lottify.mp4" width="960" height="540" >}}
 In the Lottify demo, the 3D character and its 2D animation turn and tilt their heads together.
 {{< /mp4-loop >}}
 
 Eventually, I ended up with a working multiplayer game that looked like this.
 
 <figure class="evidence-figure">
-    <img src="{{< asset "assets/ai-language-learning/finished-website.png" >}}" alt="A blue avatar stands outside a café beside a pond and lounge chairs." />
+    <img loading="lazy" src="{{< asset "assets/ai-language-learning/finished-website.png" >}}" alt="A blue avatar stands outside a café beside a pond and lounge chairs." />
     <figcaption data-narration="">A room with your player in it.</figcaption>
 </figure>
 
-{{< mp4-loop src="assets/ai-language-learning/chat-feedback.mp4" width="960" >}}
+{{< mp4-loop src="assets/ai-language-learning/chat-feedback.mp4" width="960" height="176" >}}
 The chat bar shows the French for “I would like a coffee.” The player types <span lang="fr">“Je voudrais un café”</span> and sends it.
 {{< /mp4-loop >}}
 
-{{< mp4-loop src="assets/ai-language-learning/typing-indicator.mp4" width="420" >}}
+{{< mp4-loop src="assets/ai-language-learning/typing-indicator.mp4" width="420" height="172" >}}
 While you type, other players see your typing intent.
 {{< /mp4-loop >}}
 
 <figure class="evidence-figure">
-    <img src="{{< asset "assets/ai-language-learning/french-chat-bubble.png" >}}" alt="Two green characters meet at a counter. One asks, “Comment ça va ?”" />
+    <img loading="lazy" src="{{< asset "assets/ai-language-learning/french-chat-bubble.png" >}}" alt="Two green characters meet at a counter. One asks, “Comment ça va ?”" />
     <figcaption>A character greets you in French (the language you are learning).</figcaption>
 </figure>
 
 <figure class="evidence-figure">
-    <img src="{{< asset "assets/ai-language-learning/expanded-chat-translation.png" >}}" alt="Expanded chat entry showing the original “comment cava?”, the English “How are you?”, and the French “Comment ça va ?”." />
+    <img loading="lazy" src="{{< asset "assets/ai-language-learning/expanded-chat-translation.png" >}}" alt="Expanded chat entry showing the original “comment cava?”, the English “How are you?”, and the French “Comment ça va ?”." />
     <figcaption>The chat history could replay audio and show the originally sent text, preferred translation, and target translation.</figcaption>
 </figure>
 
@@ -167,7 +167,7 @@ I am trying a different approach now. I would like to redo this whole thing by v
 Either way, baby steps. Welcome back to life, _Netspeak_.
 
 <figure class="evidence-figure">
-    <img src="{{< asset "assets/ai-language-learning/netspeak.png" >}}" alt="Netspeak settings with English selected as the user's language and French as the language to learn." />
+    <img loading="lazy" src="{{< asset "assets/ai-language-learning/netspeak.png" >}}" alt="Netspeak settings with English selected as the user's language and French as the language to learn." />
     <figcaption>The first screenshot of Netspeak (2).</figcaption>
 </figure>
 

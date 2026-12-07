@@ -214,6 +214,7 @@
         },
         "back": "Tous les projets",
         "all": "Tous les projets",
+        "playVideo": "Lire la vidéo « {{title}} »",
         "watchVideo": "Regarder sur YouTube",
         "carousel": "Carrousel d’images",
         "previousImage": "Image précédente",
@@ -221,9 +222,8 @@
         "showImage": "Afficher l’image {{number}}",
         "imagePosition": "Image {{number}} sur {{total}}",
         "chooseImage": "Choisir une image",
-        "learnMoreAbout": "En savoir plus sur {{name}}",
+        "learnMoreAbout": "À propos de {{name}}",
         "visitProject": "Visiter {{name}}",
-        "learnMore": "En savoir plus",
         "viewImage": "Agrandir l’image {{number}}",
         "closeImage": "Fermer la visionneuse"
     },

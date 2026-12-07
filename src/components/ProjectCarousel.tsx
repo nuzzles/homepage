@@ -176,13 +176,7 @@ export const ProjectCarousel = ({ images, labelKey, imageFit = "cover" }: Projec
                                     setViewerIndex(index)
                                 }}
                             >
-                                <img
-                                    src={slide.src}
-                                    alt=""
-                                    loading={visible ? "eager" : "lazy"}
-                                    width={1600}
-                                    height={900}
-                                />
+                                <img src={slide.src} alt="" loading="lazy" width={1600} height={900} />
                             </Button>
                         </div>
                     )

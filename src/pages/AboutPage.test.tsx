@@ -34,6 +34,7 @@ const render = async (site: string, path: string) => {
     document.documentElement.dataset.site = site
     window.history.replaceState({}, "", path)
     await act(async () => root.render(<App />))
+    await act(() => vi.dynamicImportSettled())
 }
 const languages = ["en", "fr", "fa"] as const
 
@@ -162,12 +163,18 @@ describe("About and portfolio routes", () => {
         media.matches = true
         await act(async () => arrows[1].click())
         expect(activeImage().getAttribute("src")).toBe("/projects/blue-origin-telemetry-3.webp")
+        await act(async () => article.querySelector<HTMLButtonElement>("#broadcast .video-preview")!.click())
         const ns35 = article.querySelector("#broadcast iframe")!
-        expect(ns35.getAttribute("src")).toBe("https://www.youtube.com/embed/uTsgDDolXOA?start=1291")
+        expect(ns35.getAttribute("src")).toBe(
+            "https://www.youtube-nocookie.com/embed/uTsgDDolXOA?autoplay=1&start=1291"
+        )
         expect(ns35.getAttribute("title")).toBe(translations[lang].projects.blueOrigin.ns35VideoTitle)
         expect(article.querySelector('a[href="https://www.youtube.com/watch?v=uTsgDDolXOA&t=1291s"]')).not.toBeNull()
+        await act(async () => article.querySelector<HTMLButtonElement>("#graphics .video-preview")!.click())
         const video = article.querySelector("#graphics iframe")!
-        expect(video.getAttribute("src")).toBe("https://www.youtube.com/embed/KXysNxbGdCg?start=7228")
+        expect(video.getAttribute("src")).toBe(
+            "https://www.youtube-nocookie.com/embed/KXysNxbGdCg?autoplay=1&start=7228"
+        )
         expect(video.getAttribute("title")).toBe(translations[lang].projects.blueOrigin.videoTitle)
         expect(article.querySelector('a[href="https://www.youtube.com/watch?v=KXysNxbGdCg&t=7228s"]')).not.toBeNull()
         const teamCarousel = article.querySelector("#credits .image-carousel")!
@@ -196,8 +203,9 @@ describe("About and portfolio routes", () => {
         )
         expect(article.textContent).toContain("Adobe Flash")
         expect(article.textContent).not.toContain("::video")
+        await act(async () => article.querySelector<HTMLButtonElement>("#community .video-preview")!.click())
         const video = article.querySelector("#community iframe")!
-        expect(video.getAttribute("src")).toBe("https://www.youtube.com/embed/VQGQhotekvY")
+        expect(video.getAttribute("src")).toBe("https://www.youtube-nocookie.com/embed/VQGQhotekvY?autoplay=1")
         expect(video.getAttribute("title")).toBe(translations[lang].projects.bevyVello.talkTitle)
         expect(article.querySelector('a[href="https://www.youtube.com/watch?v=VQGQhotekvY"]')).not.toBeNull()
     })

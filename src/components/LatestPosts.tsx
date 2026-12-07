@@ -16,9 +16,13 @@ export const LatestPosts = () => {
     const { t, language } = useLanguage()
     const site = getConfiguredSite()
     const blog = getSpencerBlogPath(window.location.hostname, isProfileId(site) ? site : null)
-    const [posts, setPosts] = useState<Post[]>([])
+    const [initialPosts] = useState<Post[] | null>(() => {
+        const feed = document.getElementById("initial-posts")?.textContent
+        return feed ? JSON.parse(feed) : null
+    })
+    const [posts, setPosts] = useState<Post[]>(initialPosts ?? [])
     useEffect(() => {
-        if (!blog) return
+        if (!blog || initialPosts) return
         const controller = new AbortController()
         fetch(`${blog}latest.json`, { signal: controller.signal })
             .then(async (response) => {
@@ -41,7 +45,7 @@ export const LatestPosts = () => {
                 /* The blog link remains available if the feed cannot load. */
             })
         return () => controller.abort()
-    }, [blog])
+    }, [blog, initialPosts])
     if (!blog) return null
     return (
         <section className="latest-section" aria-labelledby="latest-title">

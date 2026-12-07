@@ -1,1 +1,5 @@
-<iframe class="video-embed" width="560" height="315" src="https://www.youtube.com/embed/{{ .Get "id" }}" title="YouTube video" loading="lazy" allowfullscreen></iframe>
+{{- $id := .Get "id" -}}
+<a class="video-preview" href="https://www.youtube.com/watch?v={{ $id }}" data-youtube-video="{{ $id }}">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l12-7z"/></svg>
+    <span>Play {{ .Get "title" | default .Page.Title }}</span>
+</a>

@@ -214,6 +214,7 @@
         },
         "back": "همهٔ پروژه‌ها",
         "all": "همهٔ پروژه‌ها",
+        "playVideo": "پخش {{title}}",
         "watchVideo": "تماشا در YouTube",
         "carousel": "چرخ‌نمای تصاویر",
         "previousImage": "تصویر قبلی",
@@ -221,9 +222,8 @@
         "showImage": "نمایش تصویر {{number}}",
         "imagePosition": "تصویر {{number}} از {{total}}",
         "chooseImage": "انتخاب تصویر",
-        "learnMoreAbout": "دربارهٔ {{name}} بیشتر بدانید",
+        "learnMoreAbout": "دربارهٔ {{name}}",
         "visitProject": "بازدید از {{name}}",
-        "learnMore": "بیشتر بدانید",
         "viewImage": "نمایش تصویر {{number}}",
         "closeImage": "بستن نمایشگر تصویر"
     },

@@ -1,4 +1,6 @@
-import { ExternalLink } from "lucide-react"
+import { useState } from "react"
+import { Button } from "@/components/ui/button"
+import { ExternalLink, Play } from "lucide-react"
 import { useLanguage } from "@/hooks/useLanguage"
 
 export const ProjectVideo = ({
@@ -10,20 +12,29 @@ export const ProjectVideo = ({
     titleKey: string
     startSeconds?: number
 }) => {
+    const [playing, setPlaying] = useState(false)
     const { t } = useLanguage()
     return (
         <figure className="project-video">
-            <iframe
-                className="video-embed"
-                src={`https://www.youtube.com/embed/${youtubeId}${startSeconds ? `?start=${startSeconds}` : ""}`}
-                title={t(titleKey)}
-                width="560"
-                height="315"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-            />
+            {playing ? (
+                <iframe
+                    ref={(frame) => frame?.focus()}
+                    className="video-embed"
+                    src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1${startSeconds ? `&start=${startSeconds}` : ""}`}
+                    title={t(titleKey)}
+                    width="560"
+                    height="315"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                />
+            ) : (
+                <Button type="button" className="video-preview" onClick={() => setPlaying(true)}>
+                    <Play aria-hidden="true" />
+                    <span>{t("projectsPage.playVideo", { title: t(titleKey) })}</span>
+                </Button>
+            )}
             <figcaption>
                 <a
                     className="project-link"
