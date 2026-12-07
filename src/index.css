@@ -832,6 +832,15 @@ html[data-navigating]::before {
     line-height: 1.65;
     color: var(--color-muted-foreground);
 }
+.project-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-top: var(--space-2);
+    color: var(--color-muted-foreground);
+    font-size: var(--type-sm);
+    font-variant-numeric: tabular-nums;
+}
 .project-card-link {
     display: block;
 }

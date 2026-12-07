@@ -26,7 +26,7 @@ locals {
     )))
   }
   # The preview iframe and the PDF's HEAD/download requests use separate CSP directives.
-  web_connect_sources = concat(["'self'"], distinct(compact([
+  web_connect_sources = concat(["'self'", "https://api.github.com/repos/"], distinct(compact([
     for profile in values(local.profile_config) : try(profile.resume.pdfUrl, "")
   ])))
 }
