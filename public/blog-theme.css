@@ -552,10 +552,4 @@ table td {
     overflow-wrap: anywhere;
     text-decoration: none;
 }
-/* The count shares the hit target. Only the tag name carries the link underline. */
-.tag-directory .tag-name {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
-}
 .tag-directory .tag-count { color: var(--muted-foreground); font-variant-numeric: tabular-nums; font-weight: 400; }
