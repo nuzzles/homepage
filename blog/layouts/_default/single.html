@@ -25,12 +25,15 @@
             </div>
         </aside>
         <div class="post-reading-column">
-            {{ if eq .Section "posts" }}<div data-narration-launcher></div>{{ end }}
+            {{ if eq .Section "posts" }}{{ partial "narration.html" . }}{{ end }}
             <div class="post-content e-content" data-reading-content>{{ .Content }}</div>
         </div>
     </div>
     {{ if eq .Section "posts" }}
-        {{ partial "narration.html" . }}
+        <section class="post-narration" aria-labelledby="narration-label">
+            <span id="narration-label">Listen to this post</span>
+            <div data-narration-player></div>
+        </section>
         {{ partial "timeline.html" . }}
     {{ end }}
     <script type="module" src="/reading-navigation.js"></script>

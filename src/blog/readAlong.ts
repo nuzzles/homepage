@@ -52,7 +52,7 @@ export function locateWords(article: Element, timings: WordTiming[]): Cue[] {
 
 export function followNarration(audio: HTMLAudioElement) {
     const article = audio.closest("article")
-    const bar = audio.closest(".post-narration")
+    const bar = article?.querySelector(".post-narration")
     if (!article || !bar || !globalThis.CSS?.highlights) return
     const opinion = article.querySelector(".opinion-notice")
     const controller = new AbortController()

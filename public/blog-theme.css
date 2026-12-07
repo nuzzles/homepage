@@ -323,11 +323,13 @@ table td {
     color: var(--primary-foreground);
     font-weight: 600;
 }
-html:has(.post-narration):not(:has(.narration-listen)) { scroll-padding-bottom: calc(var(--space-20) + env(safe-area-inset-bottom)); }
+html:has(.narration-controls) { scroll-padding-bottom: calc(var(--space-20) + env(safe-area-inset-bottom)); }
 ::highlight(narrated-word) { background-color: var(--accent-yellow); color: var(--foreground); }
 .narrated-image { outline: 3px solid var(--accent-yellow); outline-offset: -3px; }
-.post-narration audio { color-scheme: dark; min-width: 0; width: 100%; max-width: 100%; min-height: 44px; }
-.post-narration audio:has(+ [data-narration-player]:not(:empty)) { display: none; }
+.narration-fallback audio { display: block; min-width: 0; width: 100%; max-width: 100%; min-height: 44px; }
+.narration-fallback { margin-bottom: var(--space-5); }
+.narration-fallback summary { width: fit-content; min-height: var(--control-height); align-content: center; cursor: pointer; }
+.reading-post:has(.narration-controls, .narration-listen) .narration-fallback { display: none; }
 .post-byline { display: inline-flex; align-items: center; gap: 0; color: var(--foreground); }
 .post-byline a { display: inline-grid; place-items: center start; box-sizing: border-box; margin-inline-start: calc(-1 * var(--space-3)); padding-inline-start: var(--space-3); --focus-outline-offset: -2px; width: 44px; height: 44px; }
 .post-byline img { width: 24px; height: 28px; object-fit: contain; }
@@ -346,7 +348,7 @@ html:has(.post-narration):not(:has(.narration-listen)) { scroll-padding-bottom: 
 .narration-controls button { border-radius: 999px; color: inherit; background: transparent; }
 .narration-controls button:hover, .narration-controls button[data-state=open] { background: color-mix(in srgb, currentColor 14%, transparent); }
 .narration-controls .narration-visibility { min-width: var(--control-height); padding-inline: var(--space-2); flex: none; }
-.reading-post:has(.narration-listen) .post-narration { display: none; }
+.post-narration:not(:has(.narration-controls)) { display: none; }
 .narration-listen { min-height: var(--control-height); margin-bottom: var(--space-5); }
 .narration-play { flex: none; --focus-outline-offset: calc(-1 * var(--space-2)); }
 .narration-controls .narration-play:focus-visible { background: transparent; }

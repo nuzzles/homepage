@@ -1,8 +1,8 @@
 {{- $input := dict "title" .Title "html" (string .Content) "generator" site.Params.narrationVersion | jsonify -}}
 {{- $key := crypto.SHA256 $input -}}
 {{- $source := resources.FromString (printf "narration/%s.json" $key) $input -}}
-<section class="post-narration" aria-labelledby="narration-label">
-    <span id="narration-label">Listen to this post</span>
-    <audio controls preload="none" aria-labelledby="narration-label" src="{{ strings.TrimSuffix ".json" $source.RelPermalink }}.mp3"></audio>
-    <div data-narration-player></div>
-</section>
+<details class="narration-fallback">
+    <summary>Listen to this post</summary>
+    <audio controls preload="none" aria-label="Listen to this post" src="{{ strings.TrimSuffix ".json" $source.RelPermalink }}.mp3"></audio>
+</details>
+<div data-narration-launcher></div>

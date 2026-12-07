@@ -340,7 +340,7 @@ describe("Hugo migration", () => {
         expect(readFileSync(join(output, "sitemap.xml"), "utf8")).toContain("/blog/stats/")
     })
     it("changes the narration URL when the published prose changes", () => {
-        const audio = () => html(legacyPaths[0]).querySelector(".post-narration audio")
+        const audio = () => html(legacyPaths[0]).querySelector(".narration-fallback audio")
         const original = audio().getAttribute("src")
         expect(original).toMatch(/^\/blog\/narration\/[a-f0-9]{64}\.mp3$/)
         expect(audio().controls).toBe(true)
