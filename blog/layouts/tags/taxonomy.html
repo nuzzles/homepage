@@ -4,7 +4,7 @@
 <ul class="tag-directory">
     {{ range . }}
     <li><a id="tag-{{ .Name | anchorize }}" href="{{ .Page.RelPermalink }}">
-        <span><span class="tag-hash">#</span>{{ .Name }}</span>
+        <span class="tag-name">#{{ .Name }}</span>
         <span class="tag-count">{{ .Count }}<span class="sr-only"> {{ if eq .Count 1 }}post{{ else }}posts{{ end }}</span></span>
     </a></li>
     {{ end }}

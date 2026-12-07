@@ -541,7 +541,7 @@ table td {
     list-style: none;
 }
 .tag-directory li { min-width: 0; border-bottom: 1px solid var(--border-color); }
-.tag-directory a {
+.page-content .tag-directory a {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
@@ -550,6 +550,12 @@ table td {
     padding-block: var(--space-3);
     font-weight: 600;
     overflow-wrap: anywhere;
+    text-decoration: none;
 }
-.tag-directory .tag-hash, .tag-directory .tag-count { color: var(--muted-foreground); }
-.tag-directory .tag-count { font-variant-numeric: tabular-nums; font-weight: 400; }
+/* The count shares the hit target. Only the tag name carries the link underline. */
+.tag-directory .tag-name {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+}
+.tag-directory .tag-count { color: var(--muted-foreground); font-variant-numeric: tabular-nums; font-weight: 400; }
