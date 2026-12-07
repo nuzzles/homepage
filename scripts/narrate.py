@@ -14,8 +14,8 @@ from bs4 import BeautifulSoup
 import lameenc
 from piper_tts import PiperVoice
 
-VOICE = "en_US-ljspeech-medium.onnx"
-BASE_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/7e394cbe8861b97c4b4bccbae60f2ce57dcd916f/en/en_US/ljspeech/medium/"
+VOICE = "en_US-john-medium.onnx"
+BASE_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/7e394cbe8861b97c4b4bccbae60f2ce57dcd916f/en/en_US/john/medium/"
 
 
 def model_file(directory, name, digest):
@@ -36,7 +36,6 @@ def model_file(directory, name, digest):
 
 def paragraphs(post):
     yield post["title"]
-    yield post["description"]
     body = BeautifulSoup(post["html"], "html.parser")
     for node in body.select(
         "pre, .highlight, script, style, template, noscript, svg, iframe, audio, video, "
@@ -57,8 +56,8 @@ def paragraphs(post):
 def main():
     directory, output = map(Path, sys.argv[1:])
     voice = PiperVoice.load(
-        model_file(directory, VOICE, "6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22"),
-        model_file(directory, VOICE + ".json", "141d612cc0a95ed7efc1ca936b845c2364967f2e9217c5dbfcf69fc4d6c65860"),
+        model_file(directory, VOICE, "789c6c875726e627ddee93d51d8727859abe9c091c3d141591f4b83c2072e988"),
+        model_file(directory, VOICE + ".json", "af60f177b6b550f3d7a302720c0fb89e7f94a82b5dca464775ef63b1c69ba09a"),
     )
     encoder = lameenc.Encoder()
     encoder.set_channels(1)

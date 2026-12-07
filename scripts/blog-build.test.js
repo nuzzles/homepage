@@ -353,7 +353,11 @@ describe("Hugo migration", () => {
             const updated = audio().getAttribute("src")
             expect(updated).not.toBe(original)
             const input = join(output, updated.replace("/blog/", "").replace(".mp3", ".json"))
-            expect(JSON.parse(readFileSync(input, "utf8")).html).toContain("A newly added paragraph.")
+            const narration = JSON.parse(readFileSync(input, "utf8"))
+            expect(narration.title).toBe("Hello world")
+            expect(narration.html).toContain("A newly added paragraph.")
+            expect(narration).not.toHaveProperty("description")
+            expect(narration.html).not.toContain("O brave new world")
         } finally {
             writeFileSync(post, markdown)
             build()

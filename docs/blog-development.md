@@ -66,11 +66,11 @@ draft: true
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) for local playback
 and Spencer profile builds. Run `HOMEPAGE_SITE=spencer pnpm build` to generate the MP3s
 under `dist/blog/narration/`. The first run downloads the pinned Python dependencies and
-the 61 MiB [Piper US English LJ Speech voice](https://huggingface.co/rhasspy/piper-voices/blob/7e394cbe8861b97c4b4bccbae60f2ce57dcd916f/en/en_US/ljspeech/medium/MODEL_CARD).
+the 61 MiB [Piper US English male voice, John](https://huggingface.co/rhasspy/piper-voices/blob/7e394cbe8861b97c4b4bccbae60f2ce57dcd916f/en/en_US/john/medium/MODEL_CARD).
 Synthesis runs locally. All listeners hear the same recording. The player loads audio on demand.
 
-Hugo identifies each recording by a hash of the title, description, rendered article HTML,
-and generator version. The generator reads headings, prose, image descriptions, and captions,
+Hugo identifies each recording by a hash of the title, rendered article HTML,
+and generator version. Playback starts with the title, then reads the article’s headings, prose, image descriptions, and captions,
 skipping code blocks, interactive controls, and footnotes. The Spencer build generates
 every recording required for that environment and fails if synthesis fails. In `pnpm dev`,
 press Play to generate the current revision on demand. Unchanged recordings and verified

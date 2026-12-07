@@ -1,4 +1,4 @@
-{{- $input := dict "title" .Title "description" .Description "html" (string .Content) "generator" site.Params.narrationVersion | jsonify -}}
+{{- $input := dict "title" .Title "html" (string .Content) "generator" site.Params.narrationVersion | jsonify -}}
 {{- $key := crypto.SHA256 $input -}}
 {{- $source := resources.FromString (printf "narration/%s.json" $key) $input -}}
 <div class="post-narration">
