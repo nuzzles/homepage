@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11,<3.13"
-# dependencies = ["beautifulsoup4==4.14.3", "lameenc==1.9.0", "piper-tts==1.9.0"]
+# dependencies = ["beautifulsoup4==4.14.3", "lameenc==1.9.0", "kokoro-onnx==0.6.1", "onnx==1.19.1"]
 # ///
 """Synthesize one rendered Hugo post from stdin into an MP3."""
 import hashlib
@@ -12,10 +12,13 @@ from urllib.request import urlopen
 
 from bs4 import BeautifulSoup
 import lameenc
-from piper_tts import PiperVoice
+import numpy as np
+import onnx
+import phonemizer
+from kokoro_onnx import Kokoro
 
-VOICE = "en_US-john-medium.onnx"
-BASE_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/7e394cbe8861b97c4b4bccbae60f2ce57dcd916f/en/en_US/john/medium/"
+VOICE = "am_puck"
+BASE_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 
 
 def model_file(directory, name, digest):
@@ -53,28 +56,78 @@ def paragraphs(post):
             yield text
 
 
+def timed_model(source, directory):
+    # This pinned export uses the per-token frame counts internally to expand
+    # the encoder output. Expose the same counts to Kokoro.create_timed().
+    model = onnx.load(source)
+    model.graph.node.append(onnx.helper.make_node("Identity", ["/encoder/Gather_output_0"], ["duration"]))
+    model.graph.output.append(onnx.helper.make_tensor_value_info("duration", onnx.TensorProto.INT64, [None]))
+    path = directory / "timed.onnx"
+    onnx.save(model, path)
+    return path
+
+
+def timed_paragraph(narrator, paragraph):
+    words = paragraph.split()
+    # Keep the written word associated with its phonemes, including expansions
+    # such as numbers. Synthesize the complete phrase in one pass.
+    pronunciations = phonemizer.phonemize(words, "en-us", preserve_punctuation=True,
+                                          with_stress=True, strip=True, preserve_empty_lines=True)
+    parts = [narrator.tokenizer.known(p).strip() for p in pronunciations]
+    phrase = " ".join(filter(None, parts))
+    if not phrase:
+        return None
+    audio, rate, timings = narrator.create_timed(phrase, VOICE, is_phonemes=True)
+    sounds = [t for t in timings if not t.phoneme.isspace()]
+    cues, index = [], 0
+    for word, part in zip(words, parts, strict=True):
+        count = len("".join(part.split()))
+        if count:
+            segment = sounds[index:index + count]
+            if "".join(t.phoneme for t in segment) != "".join(part.split()):
+                raise ValueError(f"Word timing mismatch at {word!r}")
+            cues.append((word, segment[0].start, segment[-1].end))
+            index += count
+    return audio, rate, cues
+
+
 def main():
     directory, output = map(Path, sys.argv[1:])
-    voice = PiperVoice.load(
-        model_file(directory, VOICE, "789c6c875726e627ddee93d51d8727859abe9c091c3d141591f4b83c2072e988"),
-        model_file(directory, VOICE + ".json", "af60f177b6b550f3d7a302720c0fb89e7f94a82b5dca464775ef63b1c69ba09a"),
+    narrator = Kokoro(
+        str(timed_model(model_file(directory, "kokoro-v1.0.int8.onnx", "6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb"), output.parent)),
+        str(model_file(directory, "voices-v1.0.bin", "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d")),
     )
+    (output.parent / "timed.onnx").unlink()
+    words = []
     encoder = lameenc.Encoder()
     encoder.set_channels(1)
-    encoder.set_in_sample_rate(voice.config.sample_rate)
     encoder.set_bit_rate(64)
     encoder.set_quality(2)
-    silence = bytes(voice.config.sample_rate // 4 * 2)
     samples = 0
     with output.open("wb") as file:
-        for paragraph in filter(None, paragraphs(json.load(sys.stdin))):
-            for chunk in voice.synthesize(paragraph):
-                samples += len(chunk.audio_int16_bytes)
-                file.write(encoder.encode(chunk.audio_int16_bytes))
-                file.write(encoder.encode(silence))
+        for index, paragraph in enumerate(filter(None, paragraphs(json.load(sys.stdin)))):
+            result = timed_paragraph(narrator, paragraph)
+            if result is None:
+                continue
+            audio, sample_rate, cues = result
+            if not samples:
+                encoder.set_in_sample_rate(sample_rate)
+            else:
+                pause_seconds = 1.0 if index == 1 else 0.25
+                pause = round(sample_rate * pause_seconds)
+                file.write(encoder.encode(bytes(pause * 2)))
+                samples += pause
+            # Raw LAME MP3 has 576 encoder + 529 decoder samples of delay.
+            offset = (samples + 1105) / sample_rate
+            words.extend([word, round(1000 * (offset + start)), round(1000 * (offset + end))]
+                         for word, start, end in cues)
+            pcm = (np.clip(audio, -1, 1) * 32767).astype("<i2")
+            file.write(encoder.encode(pcm.tobytes()))
+            samples += len(pcm)
         if not samples:
             raise ValueError("The narrator produced no speech")
         file.write(encoder.flush())
+    output.with_suffix(".words.json").write_text(json.dumps(words, separators=(",", ":")))
 
 
 if __name__ == "__main__":

@@ -66,14 +66,15 @@ draft: true
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) for local playback
 and Spencer profile builds. Run `HOMEPAGE_SITE=spencer pnpm build` to generate the MP3s
 under `dist/blog/narration/`. The first run downloads the pinned Python dependencies and
-the 61 MiB [Piper US English male voice, John](https://huggingface.co/rhasspy/piper-voices/blob/7e394cbe8861b97c4b4bccbae60f2ce57dcd916f/en/en_US/john/medium/MODEL_CARD).
-Synthesis runs locally. All listeners hear the same recording. The player loads audio on demand.
+the 115 MiB [Kokoro model and voice data](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0).
+The narrator uses the US English male voice Puck and pauses for one second after the title.
+Synthesis runs locally. All listeners hear the same recording. Each MP3 has a waveform derived from its audio samples and a word timing file derived from the model’s phoneme durations. The player uses the audio clock to highlight the current word and scroll it into view. The expanded player loads the waveform on page view and streams the recording on Play. The bottom bar stops at the end of the post. Hide pauses playback and remembers the preference across posts. Show player restores the controls.
 
 Hugo identifies each recording by a hash of the title, rendered article HTML,
 and generator version. Playback starts with the title, then reads the article’s headings, prose, image descriptions, and captions,
 skipping code blocks, interactive controls, and footnotes. The Spencer build generates
 every recording required for that environment and fails if synthesis fails. In `pnpm dev`,
-press Play to generate the current revision on demand. Unchanged recordings and verified
+opening a post prepares the current revision on demand. Unchanged recordings and verified
 model files are cached in `node_modules/.cache/narration/`. Delete it to force regeneration.
 When changing the Python dependencies in `scripts/narrate.py`, run
 `uv lock --script scripts/narrate.py` and commit the updated lockfile.
