@@ -339,6 +339,26 @@ describe("Hugo migration", () => {
         expect(stats.querySelector('a[href="https://spencer.imbleau.com/books"]')).not.toBeNull()
         expect(readFileSync(join(output, "sitemap.xml"), "utf8")).toContain("/blog/stats/")
     })
+    it("changes the narration URL when the published prose changes", () => {
+        const audio = () => html(legacyPaths[0]).querySelector(".post-narration audio")
+        const original = audio().getAttribute("src")
+        expect(original).toMatch(/^\/blog\/narration\/[a-f0-9]{64}\.mp3$/)
+        expect(audio().controls).toBe(true)
+        expect(html("index.html").querySelector(".post-narration")).toBeNull()
+        const post = join(temp, "content/posts/2021-05-30-hello-world.md")
+        const markdown = readFileSync(post, "utf8")
+        try {
+            writeFileSync(post, markdown + "\nA newly added paragraph.\n")
+            build()
+            const updated = audio().getAttribute("src")
+            expect(updated).not.toBe(original)
+            const input = join(output, updated.replace("/blog/", "").replace(".mp3", ".json"))
+            expect(JSON.parse(readFileSync(input, "utf8")).html).toContain("A newly added paragraph.")
+        } finally {
+            writeFileSync(post, markdown)
+            build()
+        }
+    })
     it("includes eligible drafts in preview Latest and stats and excludes drafts from published output", () => {
         expect(existsSync(join(output, "unpublished/index.html"))).toBe(false)
         expect(existsSync(join(output, "scheduled/index.html"))).toBe(false)

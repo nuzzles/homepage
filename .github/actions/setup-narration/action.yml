@@ -1,0 +1,19 @@
+name: Setup blog narration
+description: Install the Python script runner and reuse generated blog audio.
+inputs:
+  environment:
+    description: Build environment whose eligible posts should be cached.
+    default: prod
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@v10
+      with:
+        version: "0.11.28"
+        enable-cache: false
+    - uses: actions/cache@v5
+      with:
+        path: node_modules/.cache/narration
+        key: narration-${{ runner.os }}-${{ hashFiles('scripts/narrate.py', 'scripts/narrate.py.lock') }}-${{ hashFiles('blog/content/**', 'blog/layouts/**', 'blog/data/**') }}-${{ inputs.environment }}
+        restore-keys: |
+          narration-${{ runner.os }}-${{ hashFiles('scripts/narrate.py', 'scripts/narrate.py.lock') }}-

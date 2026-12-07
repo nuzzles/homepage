@@ -309,6 +309,8 @@ table td {
 .post-content { overflow-wrap: anywhere; }
 .post-meta, .rss-subscribe { font-family: var(--font-body); letter-spacing: 0; }
 .post-header .post-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin: 32px 0 0; font-size: var(--type-sm); font-weight: 500; }
+.post-narration { display: grid; gap: var(--space-2); margin-block-start: var(--space-6); font-weight: 600; }
+.post-narration audio { width: min(100%, 24rem); min-height: 44px; }
 .post-meta time { color: var(--foreground); }
 .post-meta-item { display: inline-flex; align-items: baseline; gap: 16px; white-space: nowrap; }
 .meta-separator { color: var(--link-color); }

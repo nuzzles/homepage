@@ -5,6 +5,7 @@ import { tmpdir } from "node:os"
 import { dirname, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { hugoBinary, setupHugo } from "./setup-hugo.mjs"
+import { buildNarration, narrationVersion } from "./narration.ts"
 import { compactReplayData } from "./replay-assets.mjs"
 import { notFoundDocument } from "../src/notFoundDocument.ts"
 
@@ -129,6 +130,7 @@ const getHugoConfig = (websiteUrl, homepageUrl, basePath) => {
             baseURL: `${websiteUrl}${basePath}/`,
             layoutDir: join(root, "blog/layouts"),
             params: {
+                narrationVersion,
                 notFoundHTML,
                 contentsHeader: renderBlogContentsHeader(),
                 homepageURL: homepageUrl,
@@ -210,6 +212,7 @@ if (command === "build") {
         process.exitCode = signal ? 1 : (code ?? 1)
         if (process.exitCode !== 0) return
         try {
+            await buildNarration(output)
             const { buildSearch } = await import("./search.ts")
             const searchFiles = await buildSearch(JSON.parse(readFileSync(join(output, "search.json"), "utf8")))
             for (const [name, contents] of searchFiles) {
