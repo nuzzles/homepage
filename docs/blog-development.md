@@ -105,6 +105,8 @@ when changing the static artwork. The TrueType fonts are medium-weight instances
 file in sync when changing the title font. Their licenses are in `public/fonts/source-serif-4-OFL.txt`
 and `public/fonts/dm-sans-OFL.txt`. Generation uses Hugo's built-in image filters without new dependencies.
 
+For an MP4 loop, the narrator reads the caption by default. Set `narration="In the demo, …"` on the shortcode to supply a spoken description, or `narration="skip"` when nearby prose already covers it. Keep the visible caption useful for readers watching with sound off. Raw HTML figures and tables accept `data-narration="…"` for a spoken alternative or `data-narration=""` to skip them. The read-along highlights the whole element while its alternative is spoken.
+
 ## Content shortcodes
 
 Use Hugo shortcodes for assets and demos:

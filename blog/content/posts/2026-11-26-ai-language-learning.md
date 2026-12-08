@@ -18,8 +18,8 @@ A RuneScape client called _[RuneLite](https://runelite.net)_ supported plugins, 
 - Right-click my chat bar to translate what I'd typed into Danish
 - Get help typing in Danish
 
-{{< mp4-loop src="assets/ai-language-learning/chat-translator.mp4" width="426" >}}
-Chat Translator turns the English greeting “Good day!” into the Danish greeting “God dag!”
+{{< mp4-loop src="assets/ai-language-learning/chat-translator.mp4" width="426" narration="In the demo, Chat Translator turns the English greeting “Good day!” into the Danish greeting “God dag!”" >}}
+Chat Translator turns the English greeting “Good day!” into the Danish greeting <span lang="da">“God dag!”</span>
 {{< /mp4-loop >}}
 
 This allowed me to talk to people who only spoke Danish and pick up a little bit of Danish. [I posted a Reddit announcement](https://www.reddit.com/r/2007scape/comments/l9935w/i_released_the_chat_translator_plugin_on_the_rl/) and the response was overwhelmingly positive, and encouraged me to tinker further with language learning.
@@ -50,7 +50,7 @@ Obviously I have tried to build more. After building the RuneScape plugin and tr
 
 For a slice of my childhood, Club Penguin was _it!_ It was a simple, enjoyable game where we could walk around and talk. You could also play small games like mancala to earn coins and dress up your character. It was very similar to [Habbo](https://www.habbo.com/) and to another favorite of mine, [Puzzle Pirates](https://www.puzzlepirates.com/).
 
-![alt text]({{< asset "assets/ai-language-learning/image.png" >}})
+![Penguins gather in a café in Club Penguin, with chat messages floating above their heads.]({{< asset "assets/ai-language-learning/image.png" >}})
 
 At its core, it was [IRC](https://en.wikipedia.org/wiki/IRC) with tiny penguins.
 
@@ -69,16 +69,16 @@ And do, try and avoid your natural biases: these models are _good_ now if you te
 
 For fun, here is an early vision I had of chat bubbles.
 
-![bilingual chat bubbles]({{< asset "assets/ai-language-learning/chat.png" >}})
+![One speech bubble says “Hey!” and another pairs it with the French “Salut!” Both have a speaker icon.]({{< asset "assets/ai-language-learning/chat.png" >}})
 
 And here is an early vision I had of how the chat bar could teach you to type a new phrase.
 
-![bilingual chat bar]({{< asset "assets/ai-language-learning/chatbar.png" >}})
+![The chat bar suggests formal and informal ways to finish a French greeting.]({{< asset "assets/ai-language-learning/chatbar.png" >}})
 
 Club Penguin's room-based model fit perfectly. Each room could inspire conversation around an activity like ordering pizza, fishing, or celebrating a birthday.
 
-![Birthday]({{< asset "assets/ai-language-learning/birthday.png" >}})
-![Fishing]({{< asset "assets/ai-language-learning/fishing.png" >}})
+![Two players stand beside a birthday cake and a game of Connect Four.]({{< asset "assets/ai-language-learning/birthday.png" >}})
+![Two players fish together from the bank.]({{< asset "assets/ai-language-learning/fishing.png" >}})
 
 ## Learning everything except French
 
@@ -101,7 +101,7 @@ Over the next few years, I think I learned everything _except a language_ buildi
 
 The list goes on. I spent so much time in these communities that I'm now a member of Rust, Bevy, Model Context Protocol, and Trunk, and maintainer of Linebender projects. I'm probably proudest of [bevy_vello](https://github.com/linebender/bevy_vello), an open-source integration I wrote for rendering vector graphics in Bevy, and my prototype of _Lottify_, a tool for converting 3D game animations to 2D Lottie files.
 
-<table style="table-layout: fixed" aria-label="Converting a 3D game character to Lottie">
+<table style="table-layout: fixed" aria-label="Converting a 3D game character to Lottie" data-narration="Before conversion, the dark blue 3D character stands with its arms outstretched. The 2D Lottie version keeps the same pose.">
     <thead>
         <tr>
             <th scope="col">Before (3D model)</th>
@@ -117,18 +117,18 @@ The list goes on. I spent so much time in these communities that I'm now a membe
 </table>
 
 {{< mp4-loop src="assets/ai-language-learning/lottify.mp4" width="960" >}}
-An old video of _Lottify_, a tool that flattened 3D animations into 2D Lottie files.
+In the Lottify demo, the 3D character and its 2D animation turn and tilt their heads together.
 {{< /mp4-loop >}}
 
 Eventually, I ended up with a working multiplayer game that looked like this.
 
 <figure class="evidence-figure">
-    <img src="{{< asset "assets/ai-language-learning/finished-website.png" >}}" alt="The finished room." />
-    <figcaption>A room with your player in it.</figcaption>
+    <img src="{{< asset "assets/ai-language-learning/finished-website.png" >}}" alt="A blue avatar stands outside a café beside a pond and lounge chairs." />
+    <figcaption data-narration="">A room with your player in it.</figcaption>
 </figure>
 
 {{< mp4-loop src="assets/ai-language-learning/chat-feedback.mp4" width="960" >}}
-The chat bar helps you say “I would like a coffee.”
+The chat bar shows the French for “I would like a coffee.” The player types <span lang="fr">“Je voudrais un café”</span> and sends it.
 {{< /mp4-loop >}}
 
 {{< mp4-loop src="assets/ai-language-learning/typing-indicator.mp4" width="420" >}}
@@ -136,7 +136,7 @@ While you type, other players see your typing intent.
 {{< /mp4-loop >}}
 
 <figure class="evidence-figure">
-    <img src="{{< asset "assets/ai-language-learning/french-chat-bubble.png" >}}" alt="A multiplayer greeting." />
+    <img src="{{< asset "assets/ai-language-learning/french-chat-bubble.png" >}}" alt="Two green characters meet at a counter. One asks, “Comment ça va ?”" />
     <figcaption>A character greets you in French (the language you are learning).</figcaption>
 </figure>
 

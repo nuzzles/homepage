@@ -236,11 +236,11 @@ describe("Hugo migration", () => {
         const opinion = html(legacyPaths[4])
         expect(opinion.querySelector(".opinion-notice").textContent).toBe("OPINION")
         expect(opinion.querySelector(".post-meta").textContent).toMatch(/September 7, 2026\/\d+ minute read\/Opinion/)
-        expect(opinion.querySelectorAll(".meta-separator")).toHaveLength(3)
+        expect(opinion.querySelectorAll(".meta-separator")).toHaveLength(2)
         const regular = html(legacyPaths[0])
         expect(regular.querySelector(".opinion-notice")).toBeNull()
         expect(regular.querySelector(".post-meta").textContent).not.toContain("Opinion")
-        expect(regular.querySelectorAll(".meta-separator")).toHaveLength(2)
+        expect(regular.querySelectorAll(".meta-separator")).toHaveLength(1)
     })
     it("badges Opinion titles in archives and exposes the label to homepage listings", () => {
         const archive = html("index.html")

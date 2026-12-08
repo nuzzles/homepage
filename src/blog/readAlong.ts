@@ -1,31 +1,34 @@
 type WordTiming = [word: string, startMs: number, endMs: number]
-type Cue = { start: number; end: number; target?: Range[] | HTMLImageElement }
+type Cue = { start: number; end: number; target?: Range[] | HTMLElement }
 
 // Match the narrator's rendered prose, including words split by inline links or emphasis.
 export function locateWords(article: Element, timings: WordTiming[]): Cue[] {
-    const chunks: { node: Text | HTMLImageElement; start: number }[] = []
+    const chunks: { node: Text | HTMLElement; start: number }[] = []
     let text = ""
-    for (const root of article.querySelectorAll(".post-title, [data-reading-content]")) {
-        const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
-            acceptNode(node) {
-                if (node instanceof Text) return NodeFilter.FILTER_ACCEPT
-                return (node as Element).matches(
-                    "pre,.highlight,script,style,template,noscript,svg,iframe,audio,video,button,.heading-anchor,.footnotes,.footnote-ref,.mermaid-controls,.motion-replay-download,[hidden],[aria-hidden=true]"
+    function visit(node: Node) {
+        let value: string
+        if (node instanceof Text) {
+            value = node.data
+        } else if (node instanceof HTMLElement) {
+            if (
+                node.matches(
+                    "pre,.highlight,script,style,template,noscript,iframe,audio,video,button,.heading-anchor,.footnotes,.footnote-ref,.mermaid-controls,.motion-replay-download,[hidden],[aria-hidden=true]"
                 )
-                    ? NodeFilter.FILTER_REJECT
-                    : node instanceof HTMLImageElement
-                      ? NodeFilter.FILTER_ACCEPT
-                      : NodeFilter.FILTER_SKIP
-            },
-        })
-        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-            const source = node as Text | HTMLImageElement
-            const value = source instanceof Text ? source.data : source.alt
-            if (!value) continue
-            chunks.push({ node: source, start: text.length })
+            )
+                return
+            if (node.hasAttribute("data-narration")) value = node.dataset.narration ?? ""
+            else if (node instanceof HTMLImageElement) value = node.alt
+            else {
+                node.childNodes.forEach(visit)
+                return
+            }
+        } else return
+        if (value) {
+            chunks.push({ node, start: text.length })
             text += value
         }
     }
+    article.querySelectorAll(".post-title, [data-reading-content]").forEach(visit)
 
     let offset = 0
     let chunk = 0
@@ -40,7 +43,7 @@ export function locateWords(article: Element, timings: WordTiming[]): Cue[] {
         const target: Range[] = []
         for (let i = first; i <= chunk; i++) {
             const { node, start: base } = chunks[i]
-            if (node instanceof HTMLImageElement) return { start, end, target: node }
+            if (node instanceof HTMLElement) return { start, end, target: node }
             const range = new Range()
             range.setStart(node, Math.max(0, at - base))
             range.setEnd(node, Math.min(node.length, offset - base))
@@ -66,11 +69,11 @@ export function followNarration(audio: HTMLAudioElement) {
     function show(target?: Cue["target"]) {
         if (target === active) return
         highlight.clear()
-        if (active instanceof HTMLImageElement) active.classList.remove("narrated-image")
+        if (active instanceof HTMLElement) active.classList.remove("narrated-media")
         active = target
         if (!target) return
         if (Array.isArray(target)) target.forEach((range) => highlight.add(range))
-        else target.classList.add("narrated-image")
+        else target.classList.add("narrated-media")
         const rect = (Array.isArray(target) ? target[0] : target).getBoundingClientRect()
         const banner = opinion?.getBoundingClientRect()
         const top = banner && banner.top <= 0 ? Math.max(0, banner.bottom) : 0

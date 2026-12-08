@@ -46,6 +46,10 @@ def paragraphs(post):
         ".motion-replay-download, [hidden], [aria-hidden=true]"
     ):
         node.decompose()
+    # An author's spoken alternative replaces the whole figure or table.
+    # An empty alternative omits it from the recording only.
+    for node in reversed(body.select("[data-narration]")):
+        node.replace_with("\n\n" + node["data-narration"] + "\n\n")
     for image in body.find_all("img"):
         image.replace_with(image.get("alt", ""))
     for node in body.select("p, h1, h2, h3, h4, h5, h6, li, figcaption, br, tr, div"):
