@@ -14,6 +14,6 @@ runs:
     - uses: actions/cache@v5
       with:
         path: node_modules/.cache/narration
-        key: narration-${{ runner.os }}-${{ hashFiles('scripts/narrate.py', 'scripts/narrate.py.lock') }}-${{ hashFiles('blog/content/**', 'blog/layouts/**', 'blog/data/**') }}-${{ inputs.environment }}
+        key: narration-v2-${{ runner.os }}-${{ hashFiles('scripts/narrate.py', 'scripts/narrate.py.lock') }}-${{ hashFiles('blog/content/**', 'blog/layouts/**', 'blog/data/**') }}-${{ inputs.environment }}
         restore-keys: |
-          narration-${{ runner.os }}-${{ hashFiles('scripts/narrate.py', 'scripts/narrate.py.lock') }}-
+          narration-v2-${{ runner.os }}-${{ hashFiles('scripts/narrate.py', 'scripts/narrate.py.lock') }}-

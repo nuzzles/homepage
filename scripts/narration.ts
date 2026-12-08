@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process"
 import { createHash } from "node:crypto"
 import { existsSync, readFileSync } from "node:fs"
-import { copyFile, mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from "node:fs/promises"
+import { copyFile, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { MPEGDecoder } from "mpg123-decoder"
 import sirv from "sirv"
@@ -9,18 +9,25 @@ import type { Plugin } from "vite"
 
 const script = join(process.cwd(), "scripts/narrate.py")
 const cache = join(process.cwd(), "node_modules/.cache/narration")
+const recordings = join(cache, "recordings")
 export const narrationVersion = createHash("sha256")
     .update(readFileSync(script))
     .update(readFileSync(script + ".lock"))
     .digest("hex")
 
+async function fileChecksum(path: string) {
+    return createHash("sha256")
+        .update(await readFile(path))
+        .digest("hex")
+}
+
 async function synthesize(key: string, input: Buffer) {
     if (createHash("sha256").update(input).digest("hex") !== key) throw new Error("Narration input checksum mismatch")
-    const bundle = join(cache, key)
+    const bundle = join(recordings, key)
     const mp3 = join(bundle, "audio.mp3")
     if (existsSync(mp3)) return mp3
-    await mkdir(cache, { recursive: true })
-    const temp = await mkdtemp(join(cache, "build-"))
+    await mkdir(recordings, { recursive: true })
+    const temp = await mkdtemp(join(recordings, "build-"))
     const output = join(temp, "audio.mp3")
     try {
         console.log(`Generating narration for ${JSON.parse(input.toString()).title}`)
@@ -35,6 +42,10 @@ async function synthesize(key: string, input: Buffer) {
                 code === 0 ? resolve() : reject(new Error(`Narration generation failed (${code})`))
             )
         })
+        const checksum = createHash("sha256")
+            .update(await readFile(output))
+            .digest("hex")
+        await writeFile(join(temp, "receipt.json"), JSON.stringify({ key, checksum }))
         try {
             await rename(temp, bundle)
         } catch (error) {
@@ -74,16 +85,40 @@ async function waveform(mp3: string) {
 
 export async function buildNarration(blogOutput: string) {
     const dir = join(blogOutput, "narration")
-    if (!existsSync(dir)) return
-    for (const filename of await readdir(dir)) {
-        if (!/^[a-f0-9]{64}\.json$/.test(filename)) continue
-        const key = filename.slice(0, -5)
-        const source = join(dir, filename)
-        const mp3 = await synthesize(key, await readFile(source))
-        await copyFile(mp3, join(dir, key + ".mp3"))
-        await copyFile(join(cache, key, "audio.words.json"), join(dir, key + ".words.json"))
-        await writeFile(join(dir, key + ".wave.json"), await waveform(mp3))
-        await rm(source)
+    const manifest = join(dir, "posts.json")
+    let post = "the Hugo post list"
+    let key: string | undefined
+    try {
+        const posts: { post: string; key: string }[] = JSON.parse(await readFile(manifest, "utf8"))
+        for (const entry of posts) {
+            post = entry.post
+            key = entry.key
+            if (!/^[a-f0-9]{64}$/.test(key)) throw new Error("Invalid narration input hash")
+            const source = join(dir, key + ".json")
+            const mp3 = await synthesize(key, await readFile(source))
+            const bundle = join(recordings, key)
+            const published = join(dir, key + ".mp3")
+            await copyFile(mp3, published)
+            const receipt = JSON.parse(await readFile(join(bundle, "receipt.json"), "utf8"))
+            if (receipt.key !== key || receipt.checksum !== (await fileChecksum(published)))
+                throw new Error("The MP3 does not match the recording generated for this article revision")
+            await copyFile(join(bundle, "audio.words.json"), join(dir, key + ".words.json"))
+            await writeFile(join(dir, key + ".wave.json"), await waveform(published))
+        }
+        for (const { key } of posts) await rm(join(dir, key + ".json"), { force: true })
+        await rm(manifest)
+    } catch (error) {
+        const cacheHint =
+            key && /^[a-f0-9]{64}$/.test(key)
+                ? ` If the recording cache is damaged, remove node_modules/.cache/narration/recordings/${key} locally, or delete the restored narration cache under GitHub Actions → Caches and rerun the failed job.`
+                : ""
+        const message = `Could not refresh or verify blog narration for ${post}. ${error instanceof Error ? error.message : error}. With uv installed, run HOMEPAGE_SITE=spencer pnpm build to regenerate the MP3. Fix any generator error reported above and rerun CI.${cacheHint}`
+        if (process.env.GITHUB_ACTIONS === "true")
+            console.error(
+                "::error title=Blog narration refresh failed::" +
+                    message.replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A")
+            )
+        throw new Error(message, { cause: error })
     }
 }
 
@@ -91,7 +126,7 @@ export function narrationDev(blogPath: string, target: string): Plugin {
     return {
         name: "blog-narration",
         configureServer(server) {
-            const serveAudio = sirv(cache, { dev: true })
+            const serveAudio = sirv(recordings, { dev: true })
             const pending = new Map<string, Promise<string>>()
             const waves = new Map<string, Promise<string>>()
             server.middlewares.use(blogPath + "/narration", async (req, res, next) => {

@@ -76,6 +76,12 @@ skipping code blocks, interactive controls, and footnotes. The Spencer build gen
 every recording required for that environment and fails if synthesis fails. In `pnpm dev`,
 opening a post prepares the current revision on demand. Unchanged recordings and verified
 model files are cached in `node_modules/.cache/narration/`. Delete it to force regeneration.
+CI checks the MP3 for each post against the SHA-256 checksum saved when that revision was synthesized.
+A “Blog narration refresh failed” annotation names the affected post and includes the underlying error.
+Fix the reported cause, then run `HOMEPAGE_SITE=spencer pnpm build` and rerun CI.
+For a damaged cache, remove the individual recording directory named in the error locally.
+In GitHub Actions, delete the restored narration cache under **Caches** and rerun the job.
+
 When changing the Python dependencies in `scripts/narrate.py`, run
 `uv lock --script scripts/narrate.py` and commit the updated lockfile.
 

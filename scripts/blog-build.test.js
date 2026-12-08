@@ -352,6 +352,10 @@ describe("Hugo migration", () => {
             build()
             const updated = audio().getAttribute("src")
             expect(updated).not.toBe(original)
+            const manifest = JSON.parse(readFileSync(join(output, "narration/posts.json"), "utf8"))
+            expect(manifest.find(({ post }) => post === "/blog/" + legacyPaths[0])?.key).toBe(
+                updated.split("/").pop().replace(".mp3", "")
+            )
             const input = join(output, updated.replace("/blog/", "").replace(".mp3", ".json"))
             const narration = JSON.parse(readFileSync(input, "utf8"))
             expect(narration.title).toBe("Hello world")
