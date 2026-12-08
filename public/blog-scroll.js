@@ -9,6 +9,6 @@ export function lockScroll() {
     return () => {
         if (style === null) document.body.removeAttribute("style")
         else document.body.setAttribute("style", style)
-        window.scrollTo(scrollX, scrollY)
+        window.scrollTo({ left: scrollX, top: scrollY, behavior: "instant" })
     }
 }
