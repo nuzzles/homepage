@@ -75,11 +75,8 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
 
-      - name: Setup | Node and pnpm
+      - name: Setup | Node and dependencies
         uses: ./.github/actions/setup-node
-
-      - name: Install | Dependencies
-        run: pnpm install --frozen-lockfile
 
       - name: Setup | Hugo
         if: matrix.site == 'spencer'
