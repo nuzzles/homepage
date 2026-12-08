@@ -67,11 +67,21 @@ jobs:
       - name: Check | Web
         run: pnpm check
 
-      - name: Check | Narration for all posts including drafts
-        run: pnpm narration:check
-
       - name: Build | Profile sites
         run: |
           for site in $(jq -r 'keys[]' profiles.json); do
             HOMEPAGE_SITE="$site" pnpm build
           done
+
+  features:
+    name: ${{ matrix.feature }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        feature: [narration, search]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup-node
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm ${{ matrix.feature }}:check

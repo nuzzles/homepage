@@ -1,5 +1,5 @@
 import { expect, it } from "vitest"
-import { profileRecords } from "./search"
+import { buildSearch, profileRecords } from "../../scripts/search"
 
 it.each(["en", "fr", "fa"])("indexes public About accounts and the biography in %s", async (language) => {
     const records = await profileRecords(language, "")
@@ -15,4 +15,13 @@ it("indexes project Markdown as readable text, including image descriptions", as
     expect(project?.content).toContain("Lottie animations through velato.")
     expect(project?.content).toContain("The Ghostscript tiger rendered with bevy_vello.")
     expect(project?.content).not.toMatch(/\*\*|!The Ghostscript|::carousel|\{#/)
+})
+
+it("builds separate Pagefind indexes for localized pages and English blog posts", async () => {
+    const files = await buildSearch([{ url: "/blog/example/", title: "Example", text: "An indexed post." }])
+    function languages(index: string) {
+        return JSON.parse(new TextDecoder().decode(files.get(`${index}/pagefind-entry.json`))).languages
+    }
+    expect(Object.keys(languages("site")).sort()).toEqual(["en", "fa", "fr"])
+    expect(languages("blog")).toEqual({ en: expect.objectContaining({ page_count: 1 }) })
 })

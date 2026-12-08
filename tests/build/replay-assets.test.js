@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import { runInNewContext } from "node:vm"
 import { describe, expect, it } from "vitest"
-import { compactReplayData } from "./replay-assets.mjs"
+import { compactReplayData } from "../../scripts/replay-assets.mjs"
 
 describe("deployed replay data", () => {
     it("preserves the complete Octagon data and all surrounding HTML while reducing the deployment size", async () => {

@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { expect, it, vi } from "vitest"
-import { buildNarration } from "./narration.ts"
+import { buildNarration } from "../../scripts/narration.ts"
 
 it("checks recorded assets against the current post without running a synthesizer", async () => {
     const root = await mkdtemp(join(tmpdir(), "homepage-narration-test-"))
