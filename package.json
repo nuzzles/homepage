@@ -23,7 +23,7 @@
         "preview": "vite preview",
         "narration:generate": "node scripts/narration-command.mjs generate",
         "narration:check": "node scripts/narration-command.mjs check",
-        "search:check": "pnpm test scripts/search.test.ts",
+        "search:check": "pnpm test tests/build/search.test.ts",
         "setup:hugo": "node scripts/setup-hugo.mjs"
     },
     "dependencies": {

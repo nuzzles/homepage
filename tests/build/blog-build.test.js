@@ -4,10 +4,10 @@ import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
 import { JSDOM } from "jsdom"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { renderBlogChrome, renderBlogContentsHeader } from "../src/blog/chrome-server"
-import { hugoBinary } from "./setup-hugo.mjs"
+import { renderBlogChrome, renderBlogContentsHeader } from "../../src/blog/chrome-server"
+import { hugoBinary } from "../../scripts/setup-hugo.mjs"
 
-const root = resolve(import.meta.dirname, "..")
+const root = resolve(import.meta.dirname, "../..")
 const temp = mkdtempSync(join(tmpdir(), "homepage-hugo-test-"))
 const output = join(temp, "public")
 const legacyPaths = [
