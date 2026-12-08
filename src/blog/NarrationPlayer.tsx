@@ -21,6 +21,7 @@ function timestamp(seconds: number) {
 /* eslint-disable react-hooks/immutability -- The native audio element is owned by Hugo. Its media properties are the browser playback API. */
 export function NarrationPlayer({ audio, launcher }: { audio: HTMLAudioElement; launcher: HTMLElement }) {
     const [playing, setPlaying] = useState(false)
+    const [opening, setOpening] = useState(false)
     const [loading, setLoading] = useState(false)
     const [position, setPosition] = useState(0)
     const [duration, setDuration] = useState(0)
@@ -41,6 +42,7 @@ export function NarrationPlayer({ audio, launcher }: { audio: HTMLAudioElement; 
     const nextFocus = useRef<HTMLButtonElement>(null)
     const toggled = useRef(false)
     useLayoutEffect(() => {
+        delete document.documentElement.dataset.narrationPending
         if (toggled.current) nextFocus.current?.focus({ preventScroll: true })
     }, [collapsed])
 
@@ -85,30 +87,40 @@ export function NarrationPlayer({ audio, launcher }: { audio: HTMLAudioElement; 
         }
     }, [audio])
 
-    function togglePlayback() {
+    async function togglePlayback() {
         if (!audio.paused) {
             audio.pause()
             return
         }
         if (audio.error) audio.load()
         setFailed(false)
-        void audio.play().catch((error: Error) => {
-            if (error.name !== "AbortError") setFailed(true)
-        })
+        if (collapsed) setOpening(true)
+        try {
+            await audio.play()
+            if (collapsed) toggleBar()
+        } catch (error) {
+            if (!(error instanceof DOMException && error.name === "AbortError")) setFailed(true)
+        } finally {
+            if (collapsed) setOpening(false)
+        }
     }
 
     if (collapsed) {
         return createPortal(
-            <Button
-                ref={nextFocus}
-                className="narration-listen border border-primary"
-                onClick={() => {
-                    toggleBar()
-                    togglePlayback()
-                }}
-            >
-                <Headphones /> Listen to this post
-            </Button>,
+            <>
+                <Button
+                    ref={nextFocus}
+                    className="narration-listen border border-primary"
+                    aria-label={opening ? "Cancel loading narration" : undefined}
+                    onClick={togglePlayback}
+                >
+                    {opening ? <span aria-hidden="true" className="narration-spinner" /> : <Headphones />}
+                    Listen to this post
+                </Button>
+                <span role="status" className={failed ? undefined : "sr-only"}>
+                    {failed ? "Audio could not load. Select Listen to retry." : opening ? "Loading audio…" : ""}
+                </span>
+            </>,
             launcher
         )
     }
@@ -125,7 +137,13 @@ export function NarrationPlayer({ audio, launcher }: { audio: HTMLAudioElement; 
                         aria-label={playing ? "Pause narration" : "Play narration"}
                         onClick={togglePlayback}
                     >
-                        {playing ? <Pause /> : <Play />}
+                        {loading ? (
+                            <span aria-hidden="true" className="narration-spinner" />
+                        ) : playing ? (
+                            <Pause />
+                        ) : (
+                            <Play />
+                        )}
                     </Button>
                     <Waveform
                         audio={audio}
@@ -226,7 +244,7 @@ export function NarrationPlayer({ audio, launcher }: { audio: HTMLAudioElement; 
                     <X />
                 </Button>
             </div>
-            <span role="status">
+            <span role="status" className={failed ? undefined : "sr-only"}>
                 {failed ? "Audio could not load. Press play to retry." : loading ? "Loading audio…" : ""}
             </span>
         </>
