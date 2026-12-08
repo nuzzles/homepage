@@ -86,7 +86,8 @@ the source hash with the receipt and verifies the bytes of the MP3, timing data,
 The source hash covers the title, rendered body, generator script, Python lockfile, and voice
 reference. Production builds verify the assets Hugo publishes for that environment.
 A failed check names the affected post. Run `pnpm narration:generate` and commit the refreshed
-bundle before pushing again.
+bundle before pushing again. If a new recording returns 404 in an already-running preview, restart
+`pnpm dev` so Hugo picks up the new media files.
 
 When changing the Python dependencies in `scripts/narrate.py`, run
 `uv lock --script scripts/narrate.py` and commit the updated lockfile.
