@@ -13,6 +13,7 @@ const recordings = join(cache, "recordings")
 export const narrationVersion = createHash("sha256")
     .update(readFileSync(script))
     .update(readFileSync(script + ".lock"))
+    .update(readFileSync(join(process.cwd(), "scripts/narrator-reference.wav")))
     .digest("hex")
 
 async function fileChecksum(path: string) {

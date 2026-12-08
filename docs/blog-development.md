@@ -66,9 +66,18 @@ draft: true
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) for local playback
 and Spencer profile builds. Run `HOMEPAGE_SITE=spencer pnpm build` to generate the MP3s
 under `dist/blog/narration/`. The first run downloads the pinned Python dependencies and
-the 115 MiB [Kokoro model and voice data](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0).
-The narrator uses the US English male voice Puck and pauses for one second after the title.
-Synthesis runs locally. All listeners hear the same recording. Each MP3 has a waveform derived from its audio samples and a word timing file derived from the model’s phoneme durations. The player uses the audio clock to highlight the current word and scroll it into view. The expanded player loads the waveform on page view and streams the recording on Play. The bottom bar stops at the end of the post. Closing the player pauses playback and remembers the preference across posts. “Listen to this post” above the article text reopens the bar and resumes playback.
+the pinned Qwen3-TTS 1.7B Base and Qwen3 ForcedAligner 0.6B weights. Synthesis runs locally
+using MLX on Apple silicon or Linux CPU. The first build synthesizes the whole blog.
+Subsequent builds reuse recordings for unchanged posts.
+
+Every post uses the same British English male narrator. The voice reference in
+`scripts/narrator-reference.wav` was made with Qwen3-TTS VoiceDesign and this direction:
+
+> A British man with a warm mid-range voice and a contemporary southern English accent. Read this first-person essay aloud as you would an audiobook for one listener. Let the punctuation set the pace.
+
+Qwen3-TTS Base reads each passage using that recording and its transcript as the reference.
+There is a one-second pause after the title. The forced aligner maps the article's words
+to the generated speech, and the waveform comes from decoding the finished MP3. The player uses the audio clock to highlight the current word and scroll it into view. The expanded player loads the waveform on page view and streams the recording on Play. The bottom bar stops at the end of the post. Closing the player pauses playback and remembers the preference across posts. “Listen to this post” above the article text reopens the bar and resumes playback.
 
 Hugo identifies each recording by a hash of the title, rendered article HTML,
 and generator version. Playback starts with the title, then reads the article’s headings, prose, image descriptions, and captions,
