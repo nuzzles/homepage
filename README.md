@@ -5,56 +5,44 @@
 [![License](https://img.shields.io/badge/license-Apache--2.0%2FMIT-blue.svg)](LICENSE-APACHE)
 
 This is the source code for the joint homepage of Spencer and Sara Imbleau, built with React,
-TypeScript, and Vite. Profile blogs are built with Jekyll and served from each profile's `/blog` path.
+TypeScript, and Vite. Spencer's profile site serves his Hugo blog at `/blog/`.
 
-## Development Setup
+## Development setup
 
-**Required Tools:**
-
-- [Node.js](https://nodejs.org/) v24.20.0 (latest LTS)
-- [pnpm](https://pnpm.io/) v11.25.0+
-- [Ruby](https://www.ruby-lang.org/) v4.0.6 and Bundler
-- [resvg](https://github.com/niclas-AKA-Ansen/resvg) (`cargo install resvg`)
-
-**Installation:**
+Use the Node.js version in `.nvmrc` and the pnpm version in `package.json`. Install
+dependencies and start the joint homepage with:
 
 ```sh
 pnpm install
-BUNDLE_PATH=blogs/vendor/bundle bundle install --gemfile blogs/Gemfile
-```
-
-**Local Development:**
-
-```sh
 pnpm dev
 ```
 
-This starts the joint homepage at `/` and includes Jekyll blog drafts, using the saved or browser-preferred language
-without changing the URL. The explicit English, French, and Farsi selector routes are
-`/en`, `/fr`, and `/fa`. Profile routes use the same prefixes, such as `/en/spencer`,
-`/fr/spencer`, and `/fa/sara`. It also starts each configured Jekyll blog at its local profile path,
-such as `/spencer/blog/` and `/sara/blog/`.
+The joint homepage opens at `/` and uses the saved or browser-preferred language.
+The English, French, and Persian selector routes are `/en`, `/fr`, and `/fa`.
+Profile routes use the same prefixes, such as `/en/spencer` and `/fa/sara`.
 
-To run the production-shaped Spencer site and its blog locally:
+In local development, Spencer's blog is available at `/spencer/blog/` on the joint site.
+To serve his profile at `/` and his blog at `/blog/`, run:
 
 ```sh
 HOMEPAGE_SITE=spencer pnpm dev
 ```
 
-Profiles without a configured blog run only the Vite development server.
+The development server downloads the pinned Hugo binary when needed on supported platforms.
+For other platforms and blog authoring instructions, see [Blog development](docs/blog-development.md).
 
-Profile identity, hostnames, images, contact links, résumé and blog settings, SEO, and translation
+Profile identity, hostnames, images, contact links, résumé settings, SEO, and translation
 keys are defined once in `profiles.json`. The UI, local routes, site builds, deployment
 matrix, sitemaps, and Terraform all derive from that registry.
 
 ## Available Commands
 
 ```sh
-pnpm dev      # Start Vite and the configured Jekyll blog
-pnpm build    # Build the selected profile and its configured blog
+pnpm dev      # Start the joint site and Spencer's blog
+pnpm build    # Build the selected site (includes the blog for Spencer)
 pnpm lint     # Run ESLint
 pnpm format   # Format project files
-pnpm check    # Run formatting, lint, type, and build checks
+pnpm check    # Run formatting, lint, type checks, tests, and a Vite build
 pnpm preview  # Preview production build locally
 ```
 
@@ -66,9 +54,7 @@ pnpm preview
 ```
 
 Valid site values come from `profiles.json`, plus `selector` for the joint homepage.
-Deployed `dev` and `stg` builds also include blog drafts; `prod` excludes them.
-
-For blog authoring, shared media, and interactive embeds, see [the profile blog documentation](blogs/README.md).
+Local development and deployed `dev` include blog drafts. Staging and production exclude them.
 
 ## Asset Generation
 
@@ -76,7 +62,7 @@ All three sites share the favicons, app icons, and Open Graph image generated
 from `public/logo.svg` and `public/og-banner.svg`. Vite emits the appropriate
 static metadata, `robots.txt`, and `sitemap.xml` for each independent site build.
 
-To regenerate the shared assets after editing the SVGs:
+To regenerate the assets after editing the SVGs, run the following on macOS with `resvg` and `sips` installed:
 
 ```sh
 ./generate-assets.sh
