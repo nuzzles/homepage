@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react"
 import { createPortal } from "react-dom"
-import { Check, ChevronDown, Headphones, Pause, Play, Volume2, VolumeX, X } from "lucide-react"
+import { Check, ChevronDown, CircleAlert, Headphones, Pause, Play, Volume2, VolumeX, X } from "lucide-react"
 import { followNarration } from "./readAlong"
 import { Waveform } from "./Waveform"
 import { Button } from "../components/ui/button"
@@ -70,14 +70,21 @@ export function NarrationPlayer({ audio, launcher }: { audio: HTMLAudioElement; 
             "ratechange",
         ]
         for (const event of events) audio.addEventListener(event, sync)
+        const onError = () => {
+            setFailed(true)
+            setPlaying(false)
+            setLoading(false)
+        }
+        audio.addEventListener("error", onError)
         sync()
         return () => {
+            audio.removeEventListener("error", onError)
             for (const event of events) audio.removeEventListener(event, sync)
         }
     }, [audio])
 
     async function togglePlayback() {
-        if (!audio.paused) {
+        if (!audio.paused && !audio.error) {
             audio.pause()
             return
         }
@@ -100,6 +107,7 @@ export function NarrationPlayer({ audio, launcher }: { audio: HTMLAudioElement; 
             <Button
                 ref={listenButton}
                 className="narration-listen border border-primary disabled:pointer-events-auto disabled:cursor-not-allowed disabled:hover:bg-primary"
+                aria-describedby={collapsed && failed ? "narration-listen-status" : undefined}
                 disabled={opening || !collapsed}
                 onClick={togglePlayback}
             >
@@ -111,9 +119,14 @@ export function NarrationPlayer({ audio, launcher }: { audio: HTMLAudioElement; 
                     <span className="[grid-area:1/1]">{label}</span>
                 </span>
             </Button>
-            <span role="status" className={collapsed && failed ? undefined : "sr-only"}>
+            <span
+                id="narration-listen-status"
+                role="status"
+                className={collapsed && failed ? "narration-error" : "sr-only"}
+            >
+                {collapsed && failed && <CircleAlert aria-hidden="true" />}
                 {collapsed && failed
-                    ? "Audio could not load. Select Listen to retry."
+                    ? "Audio couldn’t load. Select Listen to try again."
                     : opening
                       ? "Loading audio…"
                       : collapsed
@@ -136,6 +149,7 @@ export function NarrationPlayer({ audio, launcher }: { audio: HTMLAudioElement; 
                         className="narration-play"
                         variant="ghost"
                         size="icon"
+                        aria-describedby={failed ? "narration-play-status" : undefined}
                         aria-label={playing ? "Pause narration" : "Play narration"}
                         onClick={togglePlayback}
                     >
@@ -246,8 +260,9 @@ export function NarrationPlayer({ audio, launcher }: { audio: HTMLAudioElement; 
                     <X />
                 </Button>
             </div>
-            <span role="status" className={failed ? undefined : "sr-only"}>
-                {failed ? "Audio could not load. Press play to retry." : loading ? "Loading audio…" : ""}
+            <span id="narration-play-status" role="status" className={failed ? "narration-error" : "sr-only"}>
+                {failed && <CircleAlert aria-hidden="true" />}
+                {failed ? "Audio couldn’t load. Press Play to try again." : loading ? "Loading audio…" : ""}
             </span>
         </>
     )

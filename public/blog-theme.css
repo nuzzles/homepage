@@ -627,7 +627,22 @@ html:has(.narration-controls) { scroll-padding-bottom: calc(var(--space-20) + en
 .narration-controls button:hover, .narration-controls button[data-state=open] { background: color-mix(in srgb, currentColor 14%, transparent); }
 .narration-controls .narration-visibility { min-width: var(--control-height); padding-inline: var(--space-2); flex: none; }
 .post-narration:not(:has(.narration-controls)) { display: none; }
-.narration-listen { min-height: var(--control-height); margin-bottom: var(--space-5); }
+[data-narration-launcher]:has(.narration-listen) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: var(--space-5);
+}
+.narration-listen { min-height: var(--control-height); }
+.narration-error {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    font: 500 var(--type-sm) / 1.5 var(--font-body);
+}
+.narration-error svg { flex: none; width: 1em; height: 1em; margin-top: 0.25em; }
+[data-narration-launcher] .narration-error svg { color: var(--danger); }
 .narration-play { flex: none; --focus-outline-offset: calc(-1 * var(--space-2)); }
 .narration-controls .narration-play:focus-visible { background: transparent; }
 .narration-play svg { fill: currentColor; }
