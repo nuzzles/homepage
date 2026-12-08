@@ -73,7 +73,7 @@ Subsequent builds reuse recordings for unchanged posts.
 Every post uses the same British English male narrator. The voice reference in
 `scripts/narrator-reference.wav` was made with Qwen3-TTS VoiceDesign and this direction:
 
-> A British man with a warm mid-range voice and a contemporary southern English accent. Read this first-person essay aloud as you would an audiobook for one listener. Let the punctuation set the pace.
+> A British man with a warm mid-range voice and a contemporary southern English accent. Read this as if you wrote it and are explaining it to a colleague. Keep the pitch fairly steady, with small natural changes as each thought moves along. Use an easy, matter-of-fact pace.
 
 Qwen3-TTS Base reads each passage using that recording and its transcript as the reference.
 There is a one-second pause after the title. The forced aligner maps the article's words
