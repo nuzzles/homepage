@@ -4,84 +4,33 @@
 [![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/nuzzles/homepage/ci.yml?logo=github&label=CI)](https://github.com/nuzzles/homepage/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0%2FMIT-blue.svg)](LICENSE-APACHE)
 
-This is the source code for the joint homepage of Spencer and Sara Imbleau, built with React,
-TypeScript, and Vite. Spencer's profile site serves his Hugo blog at `/blog/`.
+Spencer and Sara Imbleau’s homepage uses React, TypeScript, and Vite. Hugo builds Spencer’s blog.
 
-## Development setup
+## Development
 
-Use the Node.js version in `.nvmrc` and the pnpm version in `package.json`. Install
-dependencies and start the joint homepage with:
+Use the Node.js version in `.nvmrc` and the pnpm version in `package.json`.
 
 ```sh
 pnpm install
-pnpm dev
+pnpm dev     # Joint homepage, with Spencer’s blog at /spencer/blog/
 ```
 
-The joint homepage opens at `/` and uses the saved or browser-preferred language.
-The English, French, and Persian selector routes are `/en`, `/fr`, and `/fa`.
-Profile routes use the same prefixes, such as `/en/spencer` and `/fa/sara`.
-
-In local development, Spencer's blog is available at `/spencer/blog/` on the joint site.
-To serve his profile at `/` and his blog at `/blog/`, run:
+Set `HOMEPAGE_SITE=spencer` or `HOMEPAGE_SITE=sara` to run or build an individual profile.
 
 ```sh
-HOMEPAGE_SITE=spencer pnpm dev
+pnpm check                        # Format check, lint, types, tests, and Vite build
+HOMEPAGE_SITE=spencer pnpm build  # Build Spencer’s site with the blog at /blog/
+pnpm preview                      # Serve the build locally
 ```
 
-The development server downloads the pinned Hugo binary when needed on supported platforms.
-For other platforms and blog authoring instructions, see [Blog development](docs/blog-development.md).
+Edit profile details in [profiles.json](profiles.json). For Hugo setup, drafts, and authoring, see [Blog development](docs/blog-development.md).
 
-Profile identity, hostnames, images, contact links, résumé settings, SEO, and translation
-keys are defined once in `profiles.json`. The UI, local routes, site builds, deployment
-matrix, sitemaps, and Terraform all derive from that registry.
+After editing `public/logo.svg` or `public/og-banner.svg`, regenerate shared assets with `./generate-assets.sh` on macOS (requires `resvg` and `sips`).
 
-## Available Commands
+## Contributing and license
 
-```sh
-pnpm dev      # Start the joint site and Spencer's blog
-pnpm build    # Build the selected site (includes the blog for Spencer)
-pnpm lint     # Run ESLint
-pnpm format   # Format project files
-pnpm check    # Run formatting, lint, type checks, tests, and a Vite build
-pnpm preview  # Preview production build locally
-```
-
-Production builds default to the selector. To build and preview a profile site:
-
-```sh
-HOMEPAGE_SITE=spencer pnpm build
-pnpm preview
-```
-
-Valid site values come from `profiles.json`, plus `selector` for the joint homepage.
-Local development and deployed `dev` include blog drafts. Staging and production exclude them.
-
-## Asset Generation
-
-All three sites share the favicons, app icons, and Open Graph image generated
-from `public/logo.svg` and `public/og-banner.svg`. Vite emits the appropriate
-static metadata, `robots.txt`, and `sitemap.xml` for each independent site build.
-
-To regenerate the assets after editing the SVGs, run the following on macOS with `resvg` and `sips` installed:
-
-```sh
-./generate-assets.sh
-```
-
-## License
-
-Licensed under either of
-
-- Apache License, Version 2.0
-  ([LICENSE-APACHE](LICENSE-APACHE) or <http://www.apache.org/licenses/LICENSE-2.0>)
-- MIT license
-  ([LICENSE-MIT](LICENSE-MIT) or <http://opensource.org/licenses/MIT>)
-
-at your option
-
-## Contribution
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for branch naming, PR title requirements, and validation.
+See the [contribution guide](CONTRIBUTING.md) for branch, PR, and validation conventions.
+Use this project under either [Apache 2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT), at your option.
 
 Unless you explicitly state otherwise, any contribution intentionally submitted
 for inclusion in the work by you, as defined in the Apache-2.0 license, shall be
