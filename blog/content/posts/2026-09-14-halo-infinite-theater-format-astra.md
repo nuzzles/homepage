@@ -100,7 +100,7 @@ This loop helped me decode movement and combat features from `ChunkType` `2`, th
         loading="lazy"
         decoding="async"
     />
-    <figcaption>The early packet inspector linked raw bytes to decoded fields and kept unknown regions visible.</figcaption>
+    <figcaption data-narration="">The early packet inspector linked raw bytes to decoded fields and kept unknown regions visible.</figcaption>
 </figure>
 
 The inspector also tracked how much of each film or packet had been parsed. That measured coverage, not whether every interpretation was correct; the controlled recordings and replay were still needed for that.

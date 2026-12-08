@@ -109,7 +109,7 @@ Controls:
 - `I`/`K`: Right bacon
 - `C`: Watch egg intensely
 
-You may find [the Vong source code](https://github.com/nuzzles/vong). You may also build and play this natively with `cargo run`.
+You may find the [source code here](https://github.com/nuzzles/vong). You may also build and play this natively with `cargo run`.
 
 ## What now?
 

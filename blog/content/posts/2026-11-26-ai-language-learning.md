@@ -137,12 +137,12 @@ While you type, other players see your typing intent.
 
 <figure class="evidence-figure">
     <img loading="lazy" src="{{< asset "assets/ai-language-learning/french-chat-bubble.png" >}}" alt="Two green characters meet at a counter. One asks, “Comment ça va ?”" />
-    <figcaption>A character greets you in French (the language you are learning).</figcaption>
+    <figcaption data-narration="">A character greets you in French (the language you are learning).</figcaption>
 </figure>
 
 <figure class="evidence-figure">
     <img loading="lazy" src="{{< asset "assets/ai-language-learning/expanded-chat-translation.png" >}}" alt="Expanded chat entry showing the original “comment cava?”, the English “How are you?”, and the French “Comment ça va ?”." />
-    <figcaption>The chat history could replay audio and show the originally sent text, preferred translation, and target translation.</figcaption>
+    <figcaption data-narration="">The chat history could replay audio and show the originally sent text, preferred translation, and target translation.</figcaption>
 </figure>
 
 To summarize the important technical bits, I used the (Rust) bevy game engine, a custom vector graphics integration (bevy_vello), WebTransport for server-authoritative networking (through lightyear). The game compiled to WebAssembly and was packaged as an npm package, served under 5MB to browsers.
