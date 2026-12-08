@@ -1,8 +1,8 @@
-# Desktop Lighthouse results for PR #46 at 400e232
+# Lighthouse results for PR #46 at 6eb0684
 
-Lighthouse 13.5.0, desktop preset in headless Chrome, local HTTP/2 production preview. The table records the first full sweep. The follow-up column includes any separate measurements taken on the same build.
+Lighthouse 13.5.0 desktop preset, headless Chrome, local HTTP/2 production build with the website CSP and gzip. Includes every URL in both Spencer sitemaps and their language alternates. Columns show the first complete sweep of this build.
 
-| URL path | Performance | Accessibility | Best practices | SEO | Agentic browsing | Follow-up in the same category order |
+| URL | Performance | Accessibility | Best practices | SEO | Agentic browsing | Follow-up (same order) |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | / | 100 | 100 | 100 | 100 | 100 |  |
 | /about | 100 | 100 | 100 | 100 | 100 |  |
@@ -31,13 +31,13 @@ Lighthouse 13.5.0, desktop preset in headless Chrome, local HTTP/2 production pr
 | /en/projects/blue-origin-broadcast | 100 | 100 | 100 | 100 | 100 |  |
 | /en/resume | 100 | 100 | 100 | 100 | 100 |  |
 | /fa/ | 100 | 100 | 100 | 100 | 100 |  |
-| /fa/about | 100 | 100 | 100 | 100 | 99 | 100 / 100 / 100 / 100 / 100 |
+| /fa/about | 100 | 100 | 100 | 100 | 100 |  |
 | /fa/books | 100 | 100 | 100 | 100 | 100 |  |
 | /fa/how-i-work | 100 | 100 | 100 | 100 | 100 |  |
 | /fa/projects | 100 | 100 | 100 | 100 | 100 |  |
 | /fa/projects/bevy-vello | 100 | 100 | 100 | 100 | 100 |  |
 | /fa/projects/blue-origin-broadcast | 100 | 100 | 100 | 100 | 100 |  |
-| /fa/resume | 99 | 100 | 100 | 100 | 100 | 100 / 100 / 100 / 100 / 100 |
+| /fa/resume | 100 | 100 | 100 | 100 | 100 |  |
 | /fr/ | 100 | 100 | 100 | 100 | 100 |  |
 | /fr/about | 100 | 100 | 100 | 100 | 100 |  |
 | /fr/books | 100 | 100 | 100 | 100 | 100 |  |
