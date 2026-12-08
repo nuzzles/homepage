@@ -70,7 +70,12 @@
     </script>
     <script type="module" src="/@vite/client"></script>
     {{ end }}
-    <script type="module" src="{{ site.Params.chromeScript }}"></script>
+    {{ if and .IsPage (eq .Section "posts") }}
+    <script>
+        document.documentElement.dataset.narrationPending = "button";
+    </script>
+    {{ end }}
+    <script type="module" src="{{ site.Params.chromeScript }}" onerror="delete document.documentElement.dataset.narrationPending"></script>
     <link rel="stylesheet" href="{{ site.Params.themeStylesheet }}" />
     <link rel="stylesheet" href="{{ site.Params.mediaStylesheet }}" />
     {{ range .Params.stylesheets }}<link rel="stylesheet" href="{{ index site.Params.postStylesheets . | default (strings.TrimPrefix "/" . | relURL) }}" />{{ end }}

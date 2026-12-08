@@ -1,0 +1,8 @@
+{{- /* Use the production asset paths for the narration input on the joint preview, too. */ -}}
+{{- $html := string .Content -}}
+{{- if site.Params.chromeDev -}}
+    {{- $html = replace $html (printf "=\"%s" (urls.Parse site.BaseURL).Path) "=\"/blog/" -}}
+    {{- $html = replace $html (printf "<script type=\"module\" src=\"%s\"></script>" site.Params.mermaidScript) "<script type=\"module\" src=\"/assets/mermaid/embed.js\"></script>" -}}
+{{- end -}}
+{{- $input := dict "title" .Title "html" $html "generator" site.Params.narrationVersion | jsonify -}}
+{{- return resources.FromString (printf "narration/%s.json" (crypto.SHA256 $input)) $input -}}

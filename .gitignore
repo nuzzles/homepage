@@ -44,3 +44,6 @@ blog/**/.jekyll-metadata
 blog/.hugo_build.lock
 blog/resources/
 blog/public/
+
+# In-progress local narration synthesis
+blog/post-assets/narration/*/.generate-*/

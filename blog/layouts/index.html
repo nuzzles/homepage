@@ -1,4 +1,10 @@
 {{ define "main" }}
+{{- $recordings := slice -}}
+{{- range where site.RegularPages "Section" "posts" -}}
+    {{- $source := partial "narration-source.html" . -}}
+    {{- $recordings = $recordings | append (dict "post" .RelPermalink "id" .File.ContentBaseName "key" (strings.TrimSuffix ".json" (path.Base $source.Name))) -}}
+{{- end -}}
+{{- (resources.FromString "narration/posts.json" ($recordings | jsonify)).Publish -}}
 <div class="blog-archive">
     <header class="blog-banner"><h1 class="page-heading">Blog</h1></header>
     {{ partial "archive-years.html" (where site.RegularPages "Section" "posts") }}

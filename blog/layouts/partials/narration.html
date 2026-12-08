@@ -1,0 +1,20 @@
+{{- $source := partial "narration-source.html" . -}}
+{{- if not site.Params.narrationSourcesOnly -}}
+{{- $key := strings.TrimSuffix ".json" (path.Base $source.Name) -}}
+{{- $dir := printf "assets/narration/%s" .File.ContentBaseName -}}
+{{- with resources.Get (printf "%s/receipt.json" $dir) -}}
+    {{- if eq (transform.Unmarshal .Content).source $key -}}
+        {{- range slice "mp3" "words.json" "wave.json" -}}
+            {{- $suffix := . -}}
+            {{- with resources.Get (printf "%s/audio.%s" $dir $suffix) -}}
+                {{- (resources.Copy (printf "narration/%s.%s" $key $suffix) .).Publish -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- end -}}
+<details class="narration-fallback">
+    <summary>Listen to this post</summary>
+    <audio controls preload="none" aria-label="Listen to this post" src="{{ strings.TrimSuffix ".json" $source.RelPermalink }}.mp3"></audio>
+</details>
+<div data-narration-launcher></div>

@@ -1,4 +1,5 @@
 /* One keyboard-focus treatment shared by React pages, owned UI, and Hugo. */
+:root audio[controls]:focus-visible,
 :root :is(a, button, input, select, textarea, summary, [tabindex], [contenteditable="true"]):focus-visible {
     outline: var(--focus-width) solid var(--focus-ring);
     outline-offset: var(--focus-outline-offset, var(--focus-offset));
@@ -6,6 +7,7 @@
 }
 
 /* Radix focuses tiles on hover; pointer movement must not show keyboard focus. */
+:root .narration-speed-menu[data-input-method="pointer"] [role="menuitemradio"]:focus-visible,
 :root .language-menu[data-input-method="pointer"] .language-option:focus-visible {
     outline: none;
     border-radius: var(--control-radius);

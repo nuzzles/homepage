@@ -61,6 +61,37 @@ draft: true
 ---
 ```
 
+## Post narration
+
+Run `pnpm narration:generate` after editing a post or changing the narrator. This authoring command
+requires [uv](https://docs.astral.sh/uv/getting-started/installation/) and downloads the pinned
+Qwen3-TTS 1.7B Base and Qwen3 ForcedAligner 0.6B models on first use. Synthesis runs on Apple
+silicon or Linux CPU. It regenerates only missing, stale, or damaged recordings. Commit the MP3,
+word timings, waveform, and SHA-256 receipt for each changed post under `blog/post-assets/narration/`.
+
+Every post uses the same British English male narrator. The voice reference in
+`scripts/narrator-reference.wav` was made with Qwen3-TTS VoiceDesign and this direction:
+
+> A British man with a warm mid-range voice and a contemporary southern English accent. Read this as if you wrote it and are explaining it to a colleague. Keep the pitch fairly steady, with small natural changes as each thought moves along. Use an easy, matter-of-fact pace.
+
+Qwen3-TTS Base reads each passage using that recording and its transcript as the reference.
+There is a one-second pause after the title. The forced aligner maps the article's words
+to the generated speech, and the waveform comes from decoding the finished MP3. The player uses the audio clock to highlight the current word and scroll it into view. Each post starts with a “Listen to this post” button above the article. Activating it starts playback and opens the waveform bar. The bar stops at the end of the post. Closing it pauses playback and returns focus to the button.
+
+Hugo identifies each recording by a hash of the title, rendered article HTML,
+and generator version. Playback starts with the title, then reads the article’s headings, prose, image descriptions, and captions,
+skipping code blocks, interactive controls, and footnotes. Local playback and profile builds serve the checked-in files. CI runs
+`pnpm narration:check` across every post, including drafts and scheduled posts. It compares
+the source hash with the receipt and verifies the bytes of the MP3, timing data, and waveform.
+The source hash covers the title, rendered body, generator script, Python lockfile, and voice
+reference. Production builds verify the assets Hugo publishes for that environment.
+A failed check names the affected post. Run `pnpm narration:generate` and commit the refreshed
+bundle before pushing again. If a new recording returns 404 in an already-running preview, restart
+`pnpm dev` so Hugo picks up the new media files.
+
+When changing the Python dependencies in `scripts/narrate.py`, run
+`uv lock --script scripts/narrate.py` and commit the updated lockfile.
+
 ## Blog sharing images
 
 Hugo generates a 1200×630 PNG for each post from its title, tags (or Opinion tag), and
@@ -86,6 +117,8 @@ when changing the static artwork. The TrueType fonts are medium-weight instances
 `@fontsource-variable` families; `serif-widths.json` stores their title-font advances in ems. Keep that
 file in sync when changing the title font. Their licenses are in `public/fonts/source-serif-4-OFL.txt`
 and `public/fonts/dm-sans-OFL.txt`. Generation uses Hugo's built-in image filters without new dependencies.
+
+For an MP4 loop, the narrator reads the caption by default. Set `narration="In the demo, …"` on the shortcode to supply a spoken description, or `narration="skip"` when nearby prose already covers it. Keep the visible caption useful for readers watching with sound off. Raw HTML figures and tables accept `data-narration="…"` for a spoken alternative or `data-narration=""` to skip them. The read-along highlights the whole element while its alternative is spoken.
 
 ## Content shortcodes
 

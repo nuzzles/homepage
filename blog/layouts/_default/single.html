@@ -24,9 +24,17 @@
             {{ end }}
             </div>
         </aside>
-        <div class="post-content e-content" data-reading-content>{{ .Content }}</div>
+        <div class="post-reading-column">
+            {{ if eq .Section "posts" }}{{ partial "narration.html" . }}{{ end }}
+            <div class="post-content e-content" data-reading-content>{{ .Content }}</div>
+        </div>
     </div>
-    {{ if eq .Section "posts" }}{{ partial "timeline.html" . }}{{ end }}
+    {{ if eq .Section "posts" }}
+        <section class="post-narration" aria-label="Article audio player">
+            <div data-narration-player></div>
+        </section>
+        {{ partial "timeline.html" . }}
+    {{ end }}
     <script type="module" src="/reading-navigation.js"></script>
 </article>
 {{ end }}
