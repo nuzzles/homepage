@@ -1,5 +1,5 @@
 import { BlogChromeContext } from "@/blog/chrome-context"
-import { useCallback, useContext, useEffect } from "react"
+import { useCallback, useContext, useLayoutEffect } from "react"
 import { useTranslation } from "react-i18next"
 import { useLocation } from "react-router-dom"
 import { getDir, getExplicitLanguagePrefix, getHtmlLang, getLanguageSwitchPath, getLocalizedPath } from "@/i18n/i18n"
@@ -18,7 +18,7 @@ export function useLanguage() {
     )
 
     // Sync document attributes whenever language changes
-    useEffect(() => {
+    useLayoutEffect(() => {
         document.documentElement.setAttribute("lang", getHtmlLang(language))
         document.documentElement.setAttribute("dir", getDir(language))
     }, [language])

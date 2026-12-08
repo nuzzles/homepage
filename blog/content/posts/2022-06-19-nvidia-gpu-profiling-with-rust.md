@@ -23,11 +23,11 @@ Thankfully, one of Rust's promises is its ability to interoperate with C APIs th
 
 NSight Systems is a feature-ruch CLI and GUI profiler which executes a command and samples certain opt-in measurements you subscribe to. For example, if I instruct NVIDIA Nsight Systems to run a binary, Nsight Systems will launch the binary on my behalf, collect measurements while waiting for termination, and deliver a report file. In that order.
 
-![NSight Systems]({{< asset "assets/NSight_Systems_Example.png" >}})
+![NSight Systems]({{% asset "assets/NSight_Systems_Example.png" %}})
 
 These reports can be better understood with annotations from my [nvtx crate](https://crates.io/crates/nvtx). With it, you may name your threads, add markers, and annotate timespans. Tracers emitted during program runtime appear on the NVTX layer of a report file when capturing NVTX annotations. The following image shows an example of some tracers, with nothing else captured.
 
-![NSight Annotations]({{< asset "assets/NVTX_Example.png" >}})
+![NSight Annotations]({{% asset "assets/NVTX_Example.png" %}})
 
 ## Code
 
@@ -53,7 +53,7 @@ fn main() {
 }
 ```
 
-![NSight Marker]({{< asset "assets/Marker_Example.png" >}})
+![NSight Marker]({{% asset "assets/Marker_Example.png" %}})
 
 ### Thread ranges
 
@@ -74,7 +74,7 @@ fn main() {
 }
 ```
 
-![NVTX Thread Range]({{< asset "assets/Range_Example.png" >}})
+![NVTX Thread Range]({{% asset "assets/Range_Example.png" %}})
 
 ### Thread naming
 
@@ -102,7 +102,7 @@ fn main() {
 }
 ```
 
-![NVTX Thread Naming]({{< asset "assets/Thread_Example.png" >}})
+![NVTX Thread Naming]({{% asset "assets/Thread_Example.png" %}})
 
 ## Show me
 
@@ -112,23 +112,23 @@ To demonstrate NSight Systems, NVTX, and Rust, I will present a finding I organi
 
 My task was assessing if tessellation could have any usefulness in optimizing vector graphics. Vector graphic renderers solve a very complicated problem; they don't simply read rows of pixels like in raster graphics. You may imagine an SVG file as a composition of overlapping paths and lines, and a renderer must decide on varyings (scale, viewbox, etc.) to calculate the image.
 
-![Sample Images]({{< asset "assets/renderkit.svg" >}})
+![Sample Images]({{% asset "assets/renderkit.svg" %}})
 
 Vector tessellation makes this easier. The idea is to transmute mathematical paths, curves, and lines into discrete triangles, a friendlier format for GPUs. My renderer would cache the triangle geometry in a storage buffer and re-use the work to inexpensively redraw the SVG.
 
 I chose some sample images as an organic range with varying complexity, and proceeded to benchmark the frametimes.
 
-![Sample Images]({{< asset "assets/all_images.svg" >}})
+![Sample Images]({{% asset "assets/all_images.svg" %}})
 
 ### Results
 
 The benchmark was simple: render 50 frames and record how long each frame took. The results are plotted below.
 
-![My Results]({{< asset "assets/all_renderkit.svg" >}})
+![My Results]({{% asset "assets/all_renderkit.svg" %}})
 
 Tessellation-time was not plotted here, and no frame was rendered any differently. So to my surprise, why was the first frame taking longer? Using the power of NVTX annotations, I dropped some tracers to understand the instructions temporally. I annotated the first frame as "_Strange Behavior_".
 
-![NVTX Tracers]({{< asset "assets/NVTX_Trace.png" >}})
+![NVTX Tracers]({{% asset "assets/NVTX_Trace.png" %}})
 
 To my surprise, it seemed like the GPU wasn't working hard until the 2nd frame. The reasoning would be that wgpu (the graphics library I used) submitted the queue of geometry in the first frame. What we are witnessing is gpu latency, specifically, the time to transfer the geometry to the GPU storage buffers and return. This became an obvious que when able to inspect and see a timeline with ques: blocked state, PCIe bandwidth, and GPU occupancy.
 

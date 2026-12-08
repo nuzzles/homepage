@@ -30,6 +30,7 @@ afterEach(async () => {
 const render = async (path: string) => {
     window.history.replaceState({}, "", path)
     await act(async () => root.render(<App />))
+    await act(() => vi.dynamicImportSettled())
 }
 
 describe("rendered search metadata", () => {

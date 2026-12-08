@@ -29,6 +29,9 @@ export const FeaturedProjectImage = ({
         <img
             className="featured-project-image"
             src={feature.image}
+            srcSet={feature.imageSrcSet}
+            sizes="(min-width: 768px) 44vw, 88vw"
+            fetchPriority={eager ? "high" : undefined}
             alt={t(feature.imageAltKey)}
             width="1280"
             height="720"
@@ -37,7 +40,15 @@ export const FeaturedProjectImage = ({
     )
 }
 
-export const FeaturedProjectCard = ({ project, to }: { project: ProjectConfig; to: string }) => {
+export const FeaturedProjectCard = ({
+    project,
+    to,
+    eager,
+}: {
+    project: ProjectConfig
+    to: string
+    eager?: boolean
+}) => {
     const { t } = useLanguage()
     const [twinkling, setTwinkling] = useState(false)
     const startTwinkle = () => {
@@ -69,7 +80,7 @@ export const FeaturedProjectCard = ({ project, to }: { project: ProjectConfig; t
                 </div>
                 <p className="portfolio-deck">{t(project.descriptionKey)}</p>
             </div>
-            <FeaturedProjectImage feature={project.feature} />
+            <FeaturedProjectImage feature={project.feature} eager={eager} />
         </Link>
     )
 }

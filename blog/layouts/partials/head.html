@@ -59,6 +59,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#141413" />
     <link rel="manifest" href="/site.webmanifest" />
+    {{ range site.Params.readingFonts }}<link rel="preload" as="font" type="font/woff2" href="{{ . }}" crossorigin />{{ end }}
     {{ range site.Params.chromeStylesheets }}<link rel="stylesheet" href="{{ . }}" />{{ end }}
     {{ if site.Params.chromeDev }}
     <script type="module">

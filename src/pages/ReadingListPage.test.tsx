@@ -42,6 +42,7 @@ const renderPage = async (site: string, path: string) => {
             </>
         )
     )
+    await act(() => vi.dynamicImportSettled())
 }
 
 const languages: SupportedLanguage[] = ["en", "fr", "fa"]

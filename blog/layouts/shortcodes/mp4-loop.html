@@ -1,7 +1,7 @@
 {{- $captionID := printf "mp4-loop-%d-caption" .Ordinal -}}
 <figure class="evidence-figure"{{ with .Get "narration" }} data-narration="{{ if ne . "skip" }}{{ . }}{{ end }}"{{ end }}>
     <button type="button" class="mp4-loop-toggle" aria-label="Play video" aria-describedby="{{ $captionID }}">
-        <video class="mp4-loop" muted playsinline loop preload="auto"{{ with .Get "width" }} width="{{ . }}"{{ end }} src="{{ partial "asset-url.html" (.Get "src") }}"></video>
+        <video class="mp4-loop" muted playsinline loop preload="none"{{ with .Get "width" }} width="{{ . }}"{{ end }} {{ with .Get "height" }}height="{{ . }}"{{ end }} src="{{ partial "asset-url.html" (.Get "src") }}"></video>
         <svg class="mp4-loop-icon" aria-hidden="true" viewBox="0 0 24 24">
             <path class="mp4-loop-play" d="M8 5v14l12-7z" />
             <path class="mp4-loop-pause" d="M6 5h4v14H6zm8 0h4v14h-4z" />

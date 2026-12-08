@@ -17,7 +17,7 @@ On the week of AI comapnies [announcing solutions to Millenium Prize problems](h
 
 If you are unaware of what Halo: Infinite is, it's a multiplayer video game in the [Halo](<https://en.wikipedia.org/wiki/Halo_(franchise)>) franchise. If you are unaware of what _Theater_ is, it's a feature of Halo that allows you to replay and scrub the timeline of a game you played.
 
-![Halo Infinite Theater replay with a match timeline, event markers, and playback controls]({{< asset "assets/halo-infinite-theater.png" >}})
+![Halo Infinite Theater replay with a match timeline, event markers, and playback controls]({{% asset "assets/halo-infinite-theater.png" %}})
 
 Many smart people have tried decoding Halo Infinite's film files, including [Den](https://den.dev/about/), a lead maintainer of [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/getting-started/intro) who now works at [Anthropic](https://den.dev/blog/anthropic/).
 
@@ -100,7 +100,7 @@ This loop helped me decode movement and combat features from `ChunkType` `2`, th
         loading="lazy"
         decoding="async"
     />
-    <figcaption>The early packet inspector linked raw bytes to decoded fields and kept unknown regions visible.</figcaption>
+    <figcaption data-narration="">The early packet inspector linked raw bytes to decoded fields and kept unknown regions visible.</figcaption>
 </figure>
 
 The inspector also tracked how much of each film or packet had been parsed. That measured coverage, not whether every interpretation was correct; the controlled recordings and replay were still needed for that.

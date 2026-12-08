@@ -75,6 +75,9 @@ resource "aws_cloudfront_cache_policy" "web" {
   min_ttl     = 0
 
   parameters_in_cache_key_and_forwarded_to_origin {
+    enable_accept_encoding_brotli = true
+    enable_accept_encoding_gzip   = true
+
     cookies_config {
       cookie_behavior = "none"
     }
@@ -93,7 +96,7 @@ resource "aws_cloudfront_response_headers_policy" "web" {
 
   security_headers_config {
     content_security_policy {
-      content_security_policy = "default-src 'self'; base-uri 'self'; connect-src ${join(" ", local.web_connect_sources)}; font-src 'self'; form-action 'self'; frame-ancestors 'none'; frame-src 'self' https://nuzzles.github.io https://www.youtube.com; img-src 'self' data:; object-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; upgrade-insecure-requests"
+      content_security_policy = "default-src 'self'; base-uri 'self'; connect-src ${join(" ", local.web_connect_sources)}; font-src 'self'; form-action 'self'; frame-ancestors 'none'; frame-src 'self' https://nuzzles.github.io https://www.youtube-nocookie.com; img-src 'self' data:; object-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; upgrade-insecure-requests"
       override                = true
     }
     content_type_options {

@@ -16,3 +16,49 @@
     border: 0;
     border-radius: var(--panel-radius);
 }
+
+.project-video .video-preview,
+.post-content .video-preview {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--panel-radius);
+    background: var(--foreground);
+    color: white;
+}
+
+.project-video .video-preview > img,
+.post-content .video-preview > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+}
+
+.video-preview-title {
+    position: absolute;
+    inset: 0 0 auto;
+    padding: 0.65rem 1rem 1.4rem;
+    overflow: hidden;
+    background: linear-gradient(rgb(0 0 0 / 85%) 35%, transparent);
+    color: white;
+    font: 500 1rem / 1.4 var(--font-body);
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.video-preview::after {
+    position: relative;
+    content: "";
+    width: 68px;
+    height: 48px;
+    background: url("/video-play.svg") center / contain no-repeat;
+}

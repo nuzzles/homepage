@@ -18,7 +18,7 @@ For a few years I've been trying to solve a hard problem: _"How can I use vector
 
 Yes, the image model that uses points, lines, and equations to encode image data. Of which, several common encoding formats exist, such as like SVG and PDF.
 
-![svg]({{< asset "assets/Bitmap_VS_SVG.svg" >}})
+![svg]({{% asset "assets/Bitmap_VS_SVG.svg" %}})
 
 The internet has done this once meaningfully in the past. In the 2000s, a herculean effort to optimize the performance of interactive vector graphics brought an advent of vector games through Adobe's Shockwave Flash player. But in the wake of SWF's deprecation from major browsers, there wasn't a worthy successor, and the era of web games died off. Unfortunately, efforts like HTML5 and WebGL were never able to replace what was lost.
 
@@ -32,11 +32,11 @@ The high-level strategy used by these new hardware-accelerated renderers is to c
 
 ## Vong
 
-![Vong]({{< asset "assets/vong.png" >}})
+![Vong]({{% asset "assets/vong.png" %}})
 
 The technical leap was implemented in [vello](https://github.com/linebender/vello) (_formerly piet-gpu_), started by [Raph Levien](https://levien.com/) and my colleagues in [the linebender community](https://linebender.org). The Vello API depends on WebGPU to provide an abstraction layer to targets, while offering more accessibility to low-level hardware like compute shaders. It's for these reasons rust, webgpu, and vello would make a perfect combination for cross-platform vector games with one code-base.
 
-![Vong]({{< asset "assets/webgpu.svg" >}})
+![Vong]({{% asset "assets/webgpu.svg" %}})
 
 This spurred on my race to prove the lost benefits are still relevant. In a sudden case of reviving-the-horse syndrome, I worked with a few colleagues from my previous tenure at NASA to understanding the unknowns of why I've never seen a modern [Kurzgesagt](https://www.behance.net/kurzgesagt) vector game. Hence, the decision to start by creating the classic game of Pong was deliberate, providing a foundational exploration of Vello's capabilities in rendering vector graphics dynamically. It felt appropriate to call the project _Vong_, joining "Vector" and "Pong".
 
@@ -78,19 +78,19 @@ Eventually I settled on tessellation as a decent proxy for physics. The techniqu
 
 First, curves are flattened into line segments with configurable accuracy (aka _"tolerance"_).
 
-![Tessellation]({{< asset "assets/Flattening.svg" >}})\
+![Tessellation]({{% asset "assets/Flattening.svg" %}})\
 _Attribution: Image from [Lyon](https://github.com/nical/lyon), licensed under MIT/Apache 2.0_
 
 Then, vertices are paired to generate a triangle mesh. The resulting triangle mesh is used to derive a [convex hull](https://en.wikipedia.org/wiki/Convex_hull_algorithms) hitbox.
 
-![Tessellation]({{< asset "assets/Tessellation.svg" >}})\
+![Tessellation]({{% asset "assets/Tessellation.svg" %}})\
 _Attribution: Image from [Lyon](https://github.com/nical/lyon), licensed under MIT/Apache 2.0. Modified by Spencer Imbleau._
 
 This is obviously not true collision detection between arbitrary curves with infinitessimal precision, but was rather a compromise given a lack of algorithmically efficient collision detection between curves.
 
 As with most things in game development, this is a hack, but a good one! Even when using a liberal tolerance for curve flattening, physics yield a high level of collision fidelity, nearly indistinguishable from the true underlying curves. Granted, this only works great since my egg is convex in nature.
 
-![Vong Closeup]({{< asset "assets/vong-closeup.png" >}})
+![Vong Closeup]({{% asset "assets/vong-closeup.png" %}})
 
 The [`lyon`](https://github.com/nical/lyon) library was used for tessellation and [`bevy_rapier`](https://rapier.rs/) was used for collision detection, linear velocity, and angular momentum.
 
@@ -109,7 +109,7 @@ Controls:
 - `I`/`K`: Right bacon
 - `C`: Watch egg intensely
 
-You may find the source code [here](https://github.com/nuzzles/vong). You may also build and play this natively with `cargo run`.
+You may find the [source code here](https://github.com/nuzzles/vong). You may also build and play this natively with `cargo run`.
 
 ## What now?
 
