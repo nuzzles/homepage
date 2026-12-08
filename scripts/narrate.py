@@ -17,7 +17,7 @@ import onnx
 import phonemizer
 from kokoro_onnx import Kokoro
 
-VOICE = "am_puck"
+VOICE = "bm_george"
 BASE_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 
 
@@ -75,7 +75,7 @@ def timed_paragraph(narrator, paragraph):
     words = paragraph.split()
     # Keep the written word associated with its phonemes, including expansions
     # such as numbers. Synthesize the complete phrase in one pass.
-    pronunciations = phonemizer.phonemize(words, "en-us", preserve_punctuation=True,
+    pronunciations = phonemizer.phonemize(words, "en-gb", preserve_punctuation=True,
                                           with_stress=True, strip=True, preserve_empty_lines=True)
     parts = [narrator.tokenizer.known(p).strip() for p in pronunciations]
     phrase = " ".join(filter(None, parts))
