@@ -67,7 +67,7 @@ Install [uv](https://docs.astral.sh/uv/getting-started/installation/) for local 
 and Spencer profile builds. Run `HOMEPAGE_SITE=spencer pnpm build` to generate the MP3s
 under `dist/blog/narration/`. The first run downloads the pinned Python dependencies and
 the 115 MiB [Kokoro model and voice data](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0).
-The narrator uses the British English male voice George and pauses for one second after the title.
+The narrator uses the US English male voice Puck and pauses for one second after the title.
 Synthesis runs locally. All listeners hear the same recording. Each MP3 has a waveform derived from its audio samples and a word timing file derived from the model’s phoneme durations. The player uses the audio clock to highlight the current word and scroll it into view. The expanded player loads the waveform on page view and streams the recording on Play. The bottom bar stops at the end of the post. Closing the player pauses playback and remembers the preference across posts. “Listen to this post” above the article text reopens the bar and resumes playback.
 
 Hugo identifies each recording by a hash of the title, rendered article HTML,
