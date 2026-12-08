@@ -136,6 +136,8 @@ A caption describing the recording.
 {{< hex-viewer >}}
 ```
 
+For a YouTube embed, save the video thumbnail as a 16:9 WebP at `public/video-posters/<video-id>.webp`. Project videos use the same posters. The preview loads locally and opens the player when activated.
+
 MP4 loops play muted and inline. Click or tap the clip to pause or resume, or focus it and press Space or Enter. A centered play icon marks a paused clip. Resuming briefly shows the pause icon. With reduced motion enabled, playback starts manually. The width is optional and captions support inline Markdown.
 
 The hex viewer reads the existing sample from `blog/data/halo_theater_hex.json`.

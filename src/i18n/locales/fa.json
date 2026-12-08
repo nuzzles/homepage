@@ -222,7 +222,8 @@
         "showImage": "نمایش تصویر {{number}}",
         "imagePosition": "تصویر {{number}} از {{total}}",
         "chooseImage": "انتخاب تصویر",
-        "learnMoreAbout": "دربارهٔ {{name}}",
+        "learnMoreAbout": "دربارهٔ {{name}} بیشتر بدانید",
+        "learnMore": "بیشتر بدانید",
         "visitProject": "بازدید از {{name}}",
         "viewImage": "نمایش تصویر {{number}}",
         "closeImage": "بستن نمایشگر تصویر"

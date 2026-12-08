@@ -1,5 +1,6 @@
 {{- $id := .Get "id" -}}
-<a class="video-preview" href="https://www.youtube.com/watch?v={{ $id }}" data-youtube-video="{{ $id }}">
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l12-7z"/></svg>
-    <span>Play {{ .Get "title" | default .Page.Title }}</span>
+{{- $title := .Get "title" | default .Page.Title -}}
+<a class="video-preview" href="https://www.youtube.com/watch?v={{ $id }}" data-youtube-video="{{ $id }}" aria-label="Play {{ $title }}">
+    <img src="/video-posters/{{ $id }}.webp" alt="" width="960" height="540" loading="lazy" />
+    <span class="video-preview-title">{{ $title }}</span>
 </a>

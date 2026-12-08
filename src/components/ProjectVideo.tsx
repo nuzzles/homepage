@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { ExternalLink, Play } from "lucide-react"
+import { ExternalLink } from "lucide-react"
 import { useLanguage } from "@/hooks/useLanguage"
 
 export const ProjectVideo = ({
@@ -30,9 +30,14 @@ export const ProjectVideo = ({
                     allowFullScreen
                 />
             ) : (
-                <Button type="button" className="video-preview" onClick={() => setPlaying(true)}>
-                    <Play aria-hidden="true" />
-                    <span>{t("projectsPage.playVideo", { title: t(titleKey) })}</span>
+                <Button
+                    type="button"
+                    className="video-preview"
+                    aria-label={t("projectsPage.playVideo", { title: t(titleKey) })}
+                    onClick={() => setPlaying(true)}
+                >
+                    <img src={`/video-posters/${youtubeId}.webp`} alt="" width="960" height="540" loading="lazy" />
+                    <span className="video-preview-title">{t(titleKey)}</span>
                 </Button>
             )}
             <figcaption>

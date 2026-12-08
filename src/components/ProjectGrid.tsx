@@ -31,7 +31,8 @@ export const ProjectGrid = ({ projects }: { projects?: readonly ProjectConfig[] 
                                 >
                                     <span className="project-writeup-marker">
                                         <FileText aria-hidden="true" />
-                                        <span>{t("projectsPage.learnMoreAbout", { name })}</span>
+                                        <span>{t("projectsPage.learnMore")}</span>
+                                        <span className="sr-only"> — {name}</span>
                                     </span>
                                 </a>
                             </Button>

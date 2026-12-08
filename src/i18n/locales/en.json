@@ -222,7 +222,8 @@
         "showImage": "Show image {{number}}",
         "imagePosition": "Image {{number}} of {{total}}",
         "chooseImage": "Choose an image",
-        "learnMoreAbout": "About {{name}}",
+        "learnMoreAbout": "Learn more about {{name}}",
+        "learnMore": "Learn more",
         "visitProject": "Visit {{name}}",
         "viewImage": "View image {{number}}",
         "closeImage": "Close image viewer"
