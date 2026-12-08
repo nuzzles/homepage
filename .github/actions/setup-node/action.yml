@@ -1,5 +1,5 @@
 name: Setup Node and pnpm
-description: Installs Node.js, pnpm, and the locked workspace dependencies
+description: Installs the Node.js and pnpm versions used by the workspace
 
 runs:
   using: composite
@@ -12,6 +12,3 @@ runs:
       with:
         node-version-file: .nvmrc
         cache: pnpm
-
-    - run: pnpm install --frozen-lockfile
-      shell: bash

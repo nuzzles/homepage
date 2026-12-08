@@ -14,16 +14,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  rust:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: ./.github/actions/setup-rust
-      - name: Verify | Rust toolchain
-        run: |
-          rustc --version
-          cargo --version
-
   terraform:
     name: terraform
     runs-on: ubuntu-latest
@@ -65,8 +55,11 @@ jobs:
       - name: Setup | Checkout
         uses: actions/checkout@v5
 
-      - name: Setup | Node and dependencies
+      - name: Setup | Node and pnpm
         uses: ./.github/actions/setup-node
+
+      - name: Install | Dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Setup | Hugo
         run: pnpm setup:hugo
@@ -90,4 +83,5 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup-node
+      - run: pnpm install --frozen-lockfile
       - run: pnpm ${{ matrix.feature }}:check
