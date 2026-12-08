@@ -6,7 +6,7 @@
         {{ partial "draft.html" . }}
         <h1 class="post-title p-name">{{ .Title }}</h1>
         {{ with .Description }}<p class="post-description">{{ . }}</p>{{ end }}
-        {{ if eq .Section "posts" }}<p class="post-meta"><time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "January 2, 2006" }}</time><span class="post-meta-item"><span class="meta-separator" aria-hidden="true">/</span>{{ .ReadingTime }} minute read</span>{{ if $opinion }}<span class="post-meta-item"><span class="meta-separator" aria-hidden="true">/</span>Opinion</span>{{ end }}</p>{{ end }}
+        {{ if eq .Section "posts" }}<p class="post-meta">{{ if ne .Params.brainmade false }}<span class="post-byline"><a href="https://brainmade.org/" target="_blank" rel="noopener noreferrer"><img src="{{ "assets/brainmade.svg" | relURL }}" alt="brainmade.org" width="24" height="28"></a>Written by {{ site.Params.fullName }}</span>{{ end }}<span class="post-meta-item">{{ if ne .Params.brainmade false }}<span class="meta-separator" aria-hidden="true">/</span>{{ end }}<time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "January 2, 2006" }}</time><span class="meta-separator" aria-hidden="true">/</span>{{ .ReadingTime }} minute read</span>{{ if $opinion }}<span class="post-meta-item"><span class="meta-separator" aria-hidden="true">/</span>Opinion</span>{{ end }}</p>{{ end }}
     </header>
     {{ if $opinion }}<aside class="opinion-notice" aria-label="Opinion notice"><span>OPINION</span></aside>{{ end }}
     <div class="reading-layout">

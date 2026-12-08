@@ -308,10 +308,15 @@ table td {
 .site-label, .draft-marker { border-radius: 4px; }
 .post-content { overflow-wrap: anywhere; }
 .post-meta, .rss-subscribe { font-family: var(--font-body); letter-spacing: 0; }
-.post-header .post-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin: 32px 0 0; font-size: var(--type-sm); font-weight: 500; }
+.post-header .post-meta { display: flex; flex-wrap: wrap; align-items: center; column-gap: calc(var(--space-2) + var(--space-3) + 0.5em); overflow: clip; overflow-clip-margin: var(--space-3); margin: var(--space-4) 0 0; font-size: var(--type-sm); font-weight: 500; }
+.post-byline { display: inline-flex; align-items: center; gap: 0; color: var(--foreground); }
+.post-byline a { display: inline-grid; place-items: center start; box-sizing: border-box; margin-inline-start: calc(-1 * var(--space-3)); padding-inline-start: var(--space-3); --focus-outline-offset: -2px; width: 44px; height: 44px; }
+.post-byline img { width: 24px; height: 28px; object-fit: contain; }
 .post-meta time { color: var(--foreground); }
-.post-meta-item { display: inline-flex; align-items: baseline; gap: 16px; white-space: nowrap; }
+.post-meta-item { position: relative; display: inline-flex; align-items: baseline; gap: var(--space-2); white-space: nowrap; }
 .meta-separator { color: var(--link-color); }
+/* Place slashes in the column gap so a new line begins at the text. */
+.post-meta-item > .meta-separator:first-child { position: absolute; inset-inline-end: calc(100% + var(--space-3)); }
 .opinion-notice {
     position: sticky;
     top: 0;
