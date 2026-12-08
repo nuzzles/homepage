@@ -18,6 +18,7 @@ beforeEach(() => {
 
 afterEach(() => {
     vi.restoreAllMocks()
+    vi.unstubAllGlobals()
     delete HTMLDialogElement.prototype.showModal
     delete HTMLDialogElement.prototype.close
     delete HTMLElement.prototype.scrollTo
@@ -34,6 +35,7 @@ async function loadImages(markup) {
 
 describe("shared blog image viewing", () => {
     it("opens plain images from the keyboard and restores focus and body styles on close", async () => {
+        vi.stubGlobal("scrollY", 1800)
         document.body.style.backgroundColor = "red"
         const originalStyle = document.body.getAttribute("style")
         const { image, dialog } = await loadImages('<img src="/image.png" alt="A diagram">')
@@ -47,6 +49,7 @@ describe("shared blog image viewing", () => {
         expect(dialog.open).toBe(false)
         expect(document.activeElement).toBe(image)
         expect(document.body.getAttribute("style")).toBe(originalStyle)
+        expect(window.scrollTo).toHaveBeenCalledWith({ left: 0, top: 1800, behavior: "instant" })
     })
 
     it("zooms through the preview or keyboard without toolbar zoom buttons and resets on reopen", async () => {
