@@ -31,15 +31,7 @@ export function NarrationPlayer({ audio, launcher }: { audio: HTMLAudioElement; 
     const [menuInput, setMenuInput] = useState<"pointer" | "keyboard">("pointer")
     const [failed, setFailed] = useState(false)
 
-    const [view, setView] = useState<"bar" | "button" | "opened">(() => {
-        try {
-            return localStorage.getItem("blog-narration-hidden") === "true" ? "button" : "bar"
-        } catch {
-            return "bar"
-        }
-    })
-
-    const collapsed = view === "button"
+    const [collapsed, setCollapsed] = useState(true)
     const listenButton = useRef<HTMLButtonElement>(null)
     const playButton = useRef<HTMLButtonElement>(null)
     const toggled = useRef(false)
@@ -51,12 +43,7 @@ export function NarrationPlayer({ audio, launcher }: { audio: HTMLAudioElement; 
     function toggleBar() {
         toggled.current = true
         if (!collapsed) audio.pause()
-        setView(collapsed ? "opened" : "button")
-        try {
-            localStorage.setItem("blog-narration-hidden", String(!collapsed))
-        } catch {
-            // The control still works when browser storage is unavailable.
-        }
+        setCollapsed(!collapsed)
     }
 
     useEffect(() => followNarration(audio), [audio])
@@ -108,36 +95,34 @@ export function NarrationPlayer({ audio, launcher }: { audio: HTMLAudioElement; 
     }
 
     const label = opening ? "Opening player…" : collapsed ? "Listen to this post" : "Player is open"
-    const inlineButton =
-        view !== "bar" &&
-        createPortal(
-            <>
-                <Button
-                    ref={listenButton}
-                    className="narration-listen border border-primary disabled:pointer-events-auto disabled:cursor-not-allowed disabled:hover:bg-primary"
-                    disabled={opening || !collapsed}
-                    onClick={togglePlayback}
-                >
-                    {opening ? <span aria-hidden="true" className="narration-spinner" /> : <Headphones />}
-                    <span className="inline-grid">
-                        <span aria-hidden="true" className="invisible [grid-area:1/1]">
-                            Listen to this post
-                        </span>
-                        <span className="[grid-area:1/1]">{label}</span>
+    const inlineButton = createPortal(
+        <>
+            <Button
+                ref={listenButton}
+                className="narration-listen border border-primary disabled:pointer-events-auto disabled:cursor-not-allowed disabled:hover:bg-primary"
+                disabled={opening || !collapsed}
+                onClick={togglePlayback}
+            >
+                {opening ? <span aria-hidden="true" className="narration-spinner" /> : <Headphones />}
+                <span className="inline-grid">
+                    <span aria-hidden="true" className="invisible [grid-area:1/1]">
+                        Listen to this post
                     </span>
-                </Button>
-                <span role="status" className={collapsed && failed ? undefined : "sr-only"}>
-                    {collapsed && failed
-                        ? "Audio could not load. Select Listen to retry."
-                        : opening
-                          ? "Loading audio…"
-                          : collapsed
-                            ? ""
-                            : "Audio player opened."}
+                    <span className="[grid-area:1/1]">{label}</span>
                 </span>
-            </>,
-            launcher
-        )
+            </Button>
+            <span role="status" className={collapsed && failed ? undefined : "sr-only"}>
+                {collapsed && failed
+                    ? "Audio could not load. Select Listen to retry."
+                    : opening
+                      ? "Loading audio…"
+                      : collapsed
+                        ? ""
+                        : "Audio player opened."}
+            </span>
+        </>,
+        launcher
+    )
 
     if (collapsed) return <>{inlineButton}</>
 

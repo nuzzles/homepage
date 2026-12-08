@@ -565,9 +565,7 @@ table td {
     margin-inline: calc(-1 * var(--page-gutter));
     z-index: 25;
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    align-items: center;
-    gap: var(--space-6);
+    grid-template-columns: minmax(0, 1fr);
     padding: var(--space-2) max(var(--page-gutter), calc((100vw - 64rem) / 2)) calc(var(--space-2) + env(safe-area-inset-bottom));
     background: var(--foreground);
     color: var(--primary-foreground);
@@ -578,7 +576,6 @@ html:has(.narration-controls) { scroll-padding-bottom: calc(var(--space-20) + en
 .narrated-media { outline: 3px solid var(--accent-yellow); outline-offset: -3px; }
 .narration-fallback audio { display: block; min-width: 0; width: 100%; max-width: 100%; min-height: 44px; }
 .narration-fallback { margin-bottom: var(--space-5); }
-[data-narration-pending="bar"] .narration-fallback { display: none; }
 .narration-fallback summary {
     display: flex;
     align-items: center;
@@ -696,10 +693,6 @@ html:has(.narration-controls) { scroll-padding-bottom: calc(var(--space-20) + en
     .narration-duration { display: none; }
     .narration-speed svg { width: 10px; }
     .narration-controls .narration-speed { inline-size: var(--control-height); gap: 2px; padding: 0; }
-}
-@media (max-width: 767px) {
-    #narration-label { display: none; }
-    .post-narration { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 399px) {
     .narration-volume { gap: var(--space-1); }

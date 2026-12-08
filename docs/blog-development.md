@@ -77,7 +77,7 @@ Every post uses the same British English male narrator. The voice reference in
 
 Qwen3-TTS Base reads each passage using that recording and its transcript as the reference.
 There is a one-second pause after the title. The forced aligner maps the article's words
-to the generated speech, and the waveform comes from decoding the finished MP3. The player uses the audio clock to highlight the current word and scroll it into view. The expanded player loads the waveform on page view and streams the recording on Play. The bottom bar stops at the end of the post. Closing the player pauses playback and remembers the preference across posts. “Listen to this post” above the article text reopens the bar and resumes playback.
+to the generated speech, and the waveform comes from decoding the finished MP3. The player uses the audio clock to highlight the current word and scroll it into view. Each post starts with a “Listen to this post” button above the article. Activating it starts playback and opens the waveform bar. The bar stops at the end of the post. Closing it pauses playback and returns focus to the button.
 
 Hugo identifies each recording by a hash of the title, rendered article HTML,
 and generator version. Playback starts with the title, then reads the article’s headings, prose, image descriptions, and captions,
