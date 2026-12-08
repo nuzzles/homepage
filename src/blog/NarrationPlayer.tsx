@@ -31,25 +31,27 @@ export function NarrationPlayer({ audio, launcher }: { audio: HTMLAudioElement; 
     const [menuInput, setMenuInput] = useState<"pointer" | "keyboard">("pointer")
     const [failed, setFailed] = useState(false)
 
-    const [collapsed, setCollapsed] = useState(() => {
+    const [view, setView] = useState<"bar" | "button" | "opened">(() => {
         try {
-            return localStorage.getItem("blog-narration-hidden") === "true"
+            return localStorage.getItem("blog-narration-hidden") === "true" ? "button" : "bar"
         } catch {
-            return false
+            return "bar"
         }
     })
 
-    const nextFocus = useRef<HTMLButtonElement>(null)
+    const collapsed = view === "button"
+    const listenButton = useRef<HTMLButtonElement>(null)
+    const playButton = useRef<HTMLButtonElement>(null)
     const toggled = useRef(false)
     useLayoutEffect(() => {
         delete document.documentElement.dataset.narrationPending
-        if (toggled.current) nextFocus.current?.focus({ preventScroll: true })
+        if (toggled.current) (collapsed ? listenButton : playButton).current?.focus({ preventScroll: true })
     }, [collapsed])
 
     function toggleBar() {
         toggled.current = true
         if (!collapsed) audio.pause()
-        setCollapsed(!collapsed)
+        setView(collapsed ? "opened" : "button")
         try {
             localStorage.setItem("blog-narration-hidden", String(!collapsed))
         } catch {
@@ -105,32 +107,47 @@ export function NarrationPlayer({ audio, launcher }: { audio: HTMLAudioElement; 
         }
     }
 
-    if (collapsed) {
-        return createPortal(
+    const label = opening ? "Opening player…" : collapsed ? "Listen to this post" : "Player is open"
+    const inlineButton =
+        view !== "bar" &&
+        createPortal(
             <>
                 <Button
-                    ref={nextFocus}
+                    ref={listenButton}
                     className="narration-listen border border-primary"
-                    aria-label={opening ? "Cancel loading narration" : undefined}
+                    disabled={opening || !collapsed}
                     onClick={togglePlayback}
                 >
                     {opening ? <span aria-hidden="true" className="narration-spinner" /> : <Headphones />}
-                    Listen to this post
+                    <span className="inline-grid">
+                        <span aria-hidden="true" className="invisible [grid-area:1/1]">
+                            Listen to this post
+                        </span>
+                        <span className="[grid-area:1/1]">{label}</span>
+                    </span>
                 </Button>
-                <span role="status" className={failed ? undefined : "sr-only"}>
-                    {failed ? "Audio could not load. Select Listen to retry." : opening ? "Loading audio…" : ""}
+                <span role="status" className={collapsed && failed ? undefined : "sr-only"}>
+                    {collapsed && failed
+                        ? "Audio could not load. Select Listen to retry."
+                        : opening
+                          ? "Loading audio…"
+                          : collapsed
+                            ? ""
+                            : "Audio player opened."}
                 </span>
             </>,
             launcher
         )
-    }
+
+    if (collapsed) return <>{inlineButton}</>
 
     return (
         <>
+            {inlineButton}
             <div className="narration-controls">
                 <div className="narration-transport">
                     <Button
-                        ref={nextFocus}
+                        ref={playButton}
                         className="narration-play"
                         variant="ghost"
                         size="icon"
