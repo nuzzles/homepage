@@ -81,12 +81,6 @@ jobs:
       - name: Install | Dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Setup | Blog narrator
-        if: matrix.site == 'spencer'
-        uses: ./.github/actions/setup-narration
-        with:
-          environment: ${{ inputs.environment }}
-
       - name: Setup | Hugo
         if: matrix.site == 'spencer'
         run: pnpm setup:hugo

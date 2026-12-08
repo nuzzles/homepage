@@ -21,6 +21,8 @@
         "test:watch": "vitest --environment jsdom",
         "check": "prettier --check . && eslint . && tsc -b && vitest run --environment jsdom && vite build",
         "preview": "vite preview",
+        "narration:generate": "node scripts/narration-command.mjs generate",
+        "narration:check": "node scripts/narration-command.mjs check",
         "setup:hugo": "node scripts/setup-hugo.mjs"
     },
     "dependencies": {
@@ -68,7 +70,6 @@
         "mpg123-decoder": "^1.0.3",
         "pagefind": "^1.6.0",
         "prettier": "^3.9.6",
-        "sirv": "^3.0.2",
         "tailwindcss": "^4.3.5",
         "typescript": "6.0.3",
         "typescript-eslint": "8.69.0",

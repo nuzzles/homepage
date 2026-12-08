@@ -61,14 +61,14 @@ jobs:
       - name: Install | Dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Setup | Blog narrator
-        uses: ./.github/actions/setup-narration
-
       - name: Setup | Hugo
         run: pnpm setup:hugo
 
       - name: Check | Web
         run: pnpm check
+
+      - name: Check | Narration for all posts including drafts
+        run: pnpm narration:check
 
       - name: Build | Profile sites
         run: |

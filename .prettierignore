@@ -7,3 +7,6 @@ public
 
 # Hugo Go templates are not HTML/JSON and must not be rewritten by those parsers.
 blog/layouts
+
+# Narration timings and previews are written by the local generator.
+blog/post-assets/narration/*/audio.*.json

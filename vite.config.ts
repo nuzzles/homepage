@@ -7,7 +7,6 @@ import { notFoundDocument } from "./src/notFoundDocument.ts"
 import { getRobotsTxt, getSitemapXml, getStaticSiteMetadata, isBuildSite, type BuildSite } from "./src/siteMetadata.ts"
 import { getProfile, PROFILE_CARD_IMAGE_SIZES, PROFILE_ENTRIES, PROFILE_HERO_IMAGE_SIZES } from "./src/profiles.ts"
 
-import { narrationDev } from "./scripts/narration.ts"
 import { searchDev } from "./scripts/search-dev.ts"
 
 const meta = (name: string, content: string): HtmlTagDescriptor => ({
@@ -140,10 +139,7 @@ export default defineConfig(({ command }) => {
             tailwindcss(),
             react(),
             sitePlugin(site, documentSite),
-            ...Object.entries(blogProxyTargets).flatMap(([path, target]) => [
-                searchDev(path, target),
-                narrationDev(path, target),
-            ]),
+            ...Object.entries(blogProxyTargets).map(([path, target]) => searchDev(path, target)),
         ],
         server: Object.keys(blogProxy).length
             ? {

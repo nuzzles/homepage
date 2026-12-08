@@ -63,12 +63,11 @@ draft: true
 
 ## Post narration
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/) for local playback
-and Spencer profile builds. Run `HOMEPAGE_SITE=spencer pnpm build` to generate the MP3s
-under `dist/blog/narration/`. The first run downloads the pinned Python dependencies and
-the pinned Qwen3-TTS 1.7B Base and Qwen3 ForcedAligner 0.6B weights. Synthesis runs locally
-using MLX on Apple silicon or Linux CPU. The first build synthesizes the whole blog.
-Subsequent builds reuse recordings for unchanged posts.
+Run `pnpm narration:generate` after editing a post or changing the narrator. This authoring command
+requires [uv](https://docs.astral.sh/uv/getting-started/installation/) and downloads the pinned
+Qwen3-TTS 1.7B Base and Qwen3 ForcedAligner 0.6B models on first use. Synthesis runs on Apple
+silicon or Linux CPU. It regenerates only missing, stale, or damaged recordings. Commit the MP3,
+word timings, waveform, and SHA-256 receipt for each changed post under `blog/post-assets/narration/`.
 
 Every post uses the same British English male narrator. The voice reference in
 `scripts/narrator-reference.wav` was made with Qwen3-TTS VoiceDesign and this direction:
@@ -81,15 +80,13 @@ to the generated speech, and the waveform comes from decoding the finished MP3. 
 
 Hugo identifies each recording by a hash of the title, rendered article HTML,
 and generator version. Playback starts with the title, then reads the article’s headings, prose, image descriptions, and captions,
-skipping code blocks, interactive controls, and footnotes. The Spencer build generates
-every recording required for that environment and fails if synthesis fails. In `pnpm dev`,
-opening a post prepares the current revision on demand. Unchanged recordings and verified
-model files are cached in `node_modules/.cache/narration/`. Delete it to force regeneration.
-CI checks the MP3 for each post against the SHA-256 checksum saved when that revision was synthesized.
-A “Blog narration refresh failed” annotation names the affected post and includes the underlying error.
-Fix the reported cause, then run `HOMEPAGE_SITE=spencer pnpm build` and rerun CI.
-For a damaged cache, remove the individual recording directory named in the error locally.
-In GitHub Actions, delete the restored narration cache under **Caches** and rerun the job.
+skipping code blocks, interactive controls, and footnotes. Local playback and profile builds serve the checked-in files. CI runs
+`pnpm narration:check` across every post, including drafts and scheduled posts. It compares
+the source hash with the receipt and verifies the bytes of the MP3, timing data, and waveform.
+The source hash covers the title, rendered body, generator script, Python lockfile, and voice
+reference. Production builds verify the assets Hugo publishes for that environment.
+A failed check names the affected post. Run `pnpm narration:generate` and commit the refreshed
+bundle before pushing again.
 
 When changing the Python dependencies in `scripts/narrate.py`, run
 `uv lock --script scripts/narrate.py` and commit the updated lockfile.
