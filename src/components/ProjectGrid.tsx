@@ -38,9 +38,11 @@ export const ProjectGrid = ({ projects }: { projects?: readonly ProjectConfig[] 
                             </Button>
                         )}
                         <a className="project-card-link" href={project.href} target="_blank" rel="noopener noreferrer">
-                            <h3>{name}</h3>
+                            <div className="project-card-heading">
+                                <h3>{name}</h3>
+                                {repository && <ProjectStars key={repository} repository={repository} />}
+                            </div>
                             <p className="project-description">{t(project.descriptionKey)}</p>
-                            {repository && <ProjectStars key={repository} repository={repository} />}
                             <span className="external-link-marker" title={t("projectsPage.visitProject", { name })}>
                                 <ExternalLink aria-hidden="true" />
                                 <span className="sr-only">{t("navigation.newTab")}</span>

@@ -820,11 +820,17 @@ html[data-navigating]::before {
     text-decoration: underline;
     text-underline-offset: 0.18em;
 }
+.project-card-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-2);
+    margin-bottom: 10px;
+}
 .project-card h3 {
     font-size: 1.25rem;
     font-weight: 700;
     line-height: 1.4;
-    margin-bottom: 10px;
     overflow-wrap: anywhere;
 }
 .project-description {
@@ -836,7 +842,6 @@ html[data-navigating]::before {
     display: inline-flex;
     align-items: center;
     gap: var(--space-1);
-    margin-top: var(--space-2);
     color: var(--color-muted-foreground);
     font-size: var(--type-sm);
     font-variant-numeric: tabular-nums;
