@@ -841,6 +841,9 @@ html[data-navigating]::before {
     font-size: var(--type-sm);
     font-variant-numeric: tabular-nums;
 }
+.project-stars-count {
+    text-box: trim-both cap alphabetic;
+}
 .project-card-link {
     display: block;
 }

@@ -81,8 +81,10 @@ export function ProjectStars({ repository }: { repository: string }) {
     const label = t("projects.githubStars", { number })
     return (
         <span ref={marker} className="project-stars" title={label}>
-            <Star aria-hidden="true" size={16} fill="currentColor" />
-            <span aria-hidden="true">{number}</span>
+            <Star aria-hidden="true" size="1em" fill="currentColor" />
+            <span aria-hidden="true" className="project-stars-count">
+                {number}
+            </span>
             <span className="sr-only">{label}</span>
         </span>
     )
