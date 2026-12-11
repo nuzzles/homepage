@@ -32,6 +32,7 @@ export const ProjectVideo = ({
             ) : (
                 <Button
                     type="button"
+                    variant="ghost"
                     className="video-preview"
                     aria-label={t("projectsPage.playVideo", { title: t(titleKey) })}
                     onClick={() => setPlaying(true)}

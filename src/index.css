@@ -876,8 +876,15 @@ html[data-navigating]::before {
     color: var(--primary-foreground);
     font-size: var(--type-xs);
 }
-.project-writeup-link:hover .project-writeup-marker {
-    background: var(--primary-hover);
+.primary-button,
+.project-writeup-marker {
+    transition: box-shadow 200ms ease-in-out;
+}
+@media (hover: hover) {
+    .primary-button:hover:not(:focus-visible, :disabled, [aria-disabled="true"]),
+    .project-writeup-link:hover:not(:focus-visible) .project-writeup-marker {
+        box-shadow: var(--shadow-primary-hover);
+    }
 }
 .external-link-marker {
     position: absolute;

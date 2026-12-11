@@ -29,6 +29,7 @@
     --image-overlay: rgb(20 20 19 / 90%);
     --tooltip-radius: 4px;
     --shadow-tooltip: 0 2px 8px rgb(20 20 19 / 16%);
+    --shadow-primary-hover: 0 0 0 1px var(--primary);
     --shadow-soft: 0 2px 8px rgb(20 20 19 / 4%);
     --shadow-dialog: 0 16px 64px rgb(20 20 19 / 14%);
 
