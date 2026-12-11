@@ -106,7 +106,7 @@ export function NarrationPlayer({ audio, launcher }: { audio: HTMLAudioElement; 
         <>
             <Button
                 ref={listenButton}
-                className="narration-listen border border-primary disabled:pointer-events-auto disabled:cursor-not-allowed disabled:hover:bg-primary"
+                className="narration-listen border border-primary disabled:pointer-events-auto disabled:cursor-not-allowed"
                 aria-describedby={collapsed && failed ? "narration-listen-status" : undefined}
                 disabled={opening || !collapsed}
                 onClick={togglePlayback}
