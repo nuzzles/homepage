@@ -827,6 +827,9 @@ html[data-navigating]::before {
     gap: var(--space-1) var(--space-2);
     margin-bottom: 10px;
 }
+.project-card-heading:has(> svg) {
+    flex-wrap: nowrap;
+}
 .project-card h3 {
     font-size: 1.25rem;
     font-weight: 700;

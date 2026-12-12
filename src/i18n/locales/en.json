@@ -104,6 +104,7 @@
         "tags": "Tags"
     },
     "projects": {
+        "website": "Website",
         "githubStars": "GitHub stars ({{number}})",
         "title": "Projects",
         "monet": {

@@ -104,6 +104,7 @@
         "tags": "Étiquettes"
     },
     "projects": {
+        "website": "Site web",
         "githubStars": "Étoiles sur GitHub ({{number}})",
         "title": "Projets",
         "monet": {
