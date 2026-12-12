@@ -104,6 +104,7 @@
         "tags": "برچسب‌ها"
     },
     "projects": {
+        "website": "وب‌سایت",
         "githubStars": "ستاره‌های گیت‌هاب ({{number}})",
         "title": "پروژه‌ها",
         "monet": {

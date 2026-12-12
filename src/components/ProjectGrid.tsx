@@ -1,4 +1,4 @@
-import { ExternalLink, FileText } from "lucide-react"
+import { ExternalLink, FileText, Globe } from "lucide-react"
 import { sortProjectsByName, type ProjectConfig } from "@/profiles"
 import { useProfile } from "@/hooks/useProfile"
 import { useLanguage } from "@/hooks/useLanguage"
@@ -38,9 +38,20 @@ export const ProjectGrid = ({ projects }: { projects?: readonly ProjectConfig[] 
                             </Button>
                         )}
                         <a className="project-card-link" href={project.href} target="_blank" rel="noopener noreferrer">
-                            <h3>{name}</h3>
+                            <div className="project-card-heading">
+                                <h3>{name}</h3>
+                                {repository ? (
+                                    <ProjectStars key={repository} repository={repository} />
+                                ) : (
+                                    <Globe
+                                        size="var(--type-sm)"
+                                        className="shrink-0 text-muted-foreground"
+                                        role="img"
+                                        aria-label={t("projects.website")}
+                                    />
+                                )}
+                            </div>
                             <p className="project-description">{t(project.descriptionKey)}</p>
-                            {repository && <ProjectStars key={repository} repository={repository} />}
                             <span className="external-link-marker" title={t("projectsPage.visitProject", { name })}>
                                 <ExternalLink aria-hidden="true" />
                                 <span className="sr-only">{t("navigation.newTab")}</span>
