@@ -28,6 +28,8 @@ The text of this blog is licensed under [CC BY 4.0](https://creativecommons.org/
 
 ## Credit {#credit}
 
+Special thanks to my wife, [Sara](https://sara.imbleau.com/).
+
 The Clawd mascot icons in the footer are by [Icons8](https://icons8.com/icons/set/anthropic-claude).
 
 This website’s layout was heavily inspired by [Den](https://den.dev/).
