@@ -8,6 +8,10 @@
             "stg": "spencer-stg.imbleau.com",
             "prod": "spencer.imbleau.com"
         },
+        "heroIllustration": {
+            "src": "/images/spencer-and-sara.webp",
+            "altKey": "home.couplePortrait"
+        },
         "image": "/images/me.webp",
         "imageSrcSet": "/images/me-384.webp 384w, /images/me-640.webp 640w, /images/me-768.webp 768w, /images/me-800.webp 800w, /images/me.webp 1024w",
         "encodedEmail": "c3BlbmNlckBpbWJsZWF1LmNvbQ==",

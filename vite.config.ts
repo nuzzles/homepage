@@ -37,6 +37,7 @@ const sitePlugin = (site: BuildSite, documentSite: BuildSite | "local"): Plugin 
     const metadata = getStaticSiteMetadata(site)
     const image = `${metadata.baseUrl}/og-banner.png`
     const profileImages = site === "selector" ? PROFILE_ENTRIES : [getProfile(site)]
+    const illustration = site === "selector" ? undefined : getProfile(site).heroIllustration
     const profileImageSizes = site === "selector" ? PROFILE_CARD_IMAGE_SIZES : PROFILE_HERO_IMAGE_SIZES
 
     return {
@@ -50,9 +51,8 @@ const sitePlugin = (site: BuildSite, documentSite: BuildSite | "local"): Plugin 
                         attrs: {
                             rel: "preload",
                             as: "image",
-                            href: profile.image,
-                            imagesrcset: profile.imageSrcSet,
-                            imagesizes: profileImageSizes,
+                            href: illustration?.src ?? profile.image,
+                            ...(!illustration && { imagesrcset: profile.imageSrcSet, imagesizes: profileImageSizes }),
                             fetchpriority: "high",
                         },
                         injectTo: "head",

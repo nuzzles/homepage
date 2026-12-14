@@ -728,6 +728,14 @@ html[data-navigating]::before {
     justify-self: center;
     filter: drop-shadow(var(--shadow-soft));
 }
+.profile-portrait.portrait-illustration {
+    width: min(100%, 28rem);
+}
+.portrait-illustration img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
 .portrait-photo {
     position: relative;
     overflow: hidden;

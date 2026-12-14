@@ -78,6 +78,7 @@ export interface ProfileConfig {
     footerBackToTop: boolean
     primaryInfrastructure?: boolean
     hostnames: Record<DeploymentEnvironment, string>
+    heroIllustration?: { src: string; altKey: string }
     image: string
     imageSrcSet: string
     encodedEmail: string
