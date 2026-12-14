@@ -26,6 +26,7 @@
         "personDescription": "PhD neuroscience researcher."
     },
     "home": {
+        "wave": "Wave to {{name}}",
         "couplePortrait": "Clay figures of Spencer and Sara resting their hands on the buttons below.",
         "sticker": "I'm Spencer.",
         "role": "Software Engineer",

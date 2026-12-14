@@ -10,7 +10,11 @@
         },
         "heroIllustration": {
             "src": "/images/spencer-and-sara.webp",
-            "altKey": "home.couplePortrait"
+            "altKey": "home.couplePortrait",
+            "waves": {
+                "spencer": "/images/spencer-wave.webp",
+                "sara": "/images/sara-wave.webp"
+            }
         },
         "image": "/images/me.webp",
         "imageSrcSet": "/images/me-384.webp 384w, /images/me-640.webp 640w, /images/me-768.webp 768w, /images/me-800.webp 800w, /images/me.webp 1024w",

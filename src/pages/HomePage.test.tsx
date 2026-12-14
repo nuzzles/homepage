@@ -46,6 +46,24 @@ const button = (name: string) => [...container.querySelectorAll("button")].find(
 const reveal = async () => act(async () => button("Reveal email").click())
 
 describe("profile controls", () => {
+    it("waves only the selected hand and keeps names available with reduced motion", async () => {
+        const motion = { matches: false }
+        vi.stubGlobal("matchMedia", () => motion)
+        const waveTo = (name: string) =>
+            act(async () => container.querySelector<HTMLButtonElement>(`button[aria-label="Wave to ${name}"]`)!.click())
+        const strip = () => container.querySelector(".portrait-wave img")
+        expect(strip()).toBeNull()
+        await waveTo("Spencer")
+        expect(strip()?.getAttribute("src")).toBe("/images/spencer-wave.webp")
+        await waveTo("Sara")
+        expect(strip()?.getAttribute("src")).toBe("/images/sara-wave.webp")
+        expect(document.querySelector('[role="tooltip"]')?.textContent).toBe("Sara")
+        motion.matches = true
+        await waveTo("Spencer")
+        expect(document.querySelector('[role="tooltip"]')?.textContent).toBe("Spencer")
+        expect(strip()).toBeNull()
+    })
+
     it("opens a labeled email dialog with compose and copy actions, and closes with Escape", async () => {
         await reveal()
         const dialog = document.querySelector('[role="dialog"]')!

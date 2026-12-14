@@ -738,11 +738,89 @@ html[data-navigating]::before {
     z-index: 1;
     pointer-events: none;
 }
-.portrait-illustration img {
+.portrait-art {
     position: absolute;
-    inset: 0;
+    inset: 0 0 auto;
+    aspect-ratio: 1200 / 840;
+}
+.portrait-art > img {
     width: 100%;
     height: auto;
+}
+.portrait-person {
+    position: absolute;
+    inset-block: 5% 0;
+    width: 48%;
+    pointer-events: auto;
+    cursor: pointer;
+    --focus-outline-offset: -2px;
+}
+.portrait-person[data-person="spencer"] {
+    left: 2%;
+}
+.portrait-person[data-person="sara"] {
+    right: 2%;
+}
+.portrait-person:hover {
+    background: transparent;
+}
+
+/* Each strip holds 14 Blender poses cropped to the outer 30% of the portrait.
+   Replace only that corner, keeping the resting hand visible until the strip loads. */
+.portrait-wave {
+    display: none;
+    position: absolute;
+    bottom: 0;
+    width: 30%;
+    aspect-ratio: 216 / 288;
+    direction: ltr;
+    overflow: hidden;
+    /* Blend the moving arm’s soft shadows into the full-resolution portrait. */
+    mask-image: linear-gradient(transparent, black 12%), linear-gradient(var(--wave-edge), transparent, black 14%);
+    mask-composite: intersect;
+}
+.portrait-art[data-wave="spencer"] .portrait-wave {
+    left: 0;
+    --wave-edge: to left;
+}
+.portrait-art[data-wave="sara"] .portrait-wave {
+    right: 0;
+    --wave-edge: to right;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .portrait-art[data-wave="spencer"]:has([data-ready="true"]) > img {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 25% 100%, 25% 50%, 0 50%);
+    }
+    .portrait-art[data-wave="sara"]:has([data-ready="true"]) > img {
+        clip-path: polygon(0 0, 100% 0, 100% 50%, 75% 50%, 75% 100%, 0 100%);
+    }
+    .portrait-wave[data-ready="true"] {
+        display: block;
+    }
+    .portrait-wave img {
+        width: 1400%;
+        max-width: none;
+        animation: portrait-wave 1.52s linear;
+    }
+    @keyframes portrait-wave {
+        0%,
+        100% {
+            transform: translateX(0);
+            animation-timing-function: steps(13);
+        }
+        34% {
+            transform: translateX(calc(-100% * 13 / 14));
+            animation-timing-function: steps(6);
+        }
+        50% {
+            transform: translateX(-50%);
+            animation-timing-function: steps(6);
+        }
+        66% {
+            transform: translateX(calc(-100% * 13 / 14));
+            animation-timing-function: steps(13);
+        }
+    }
 }
 .portrait-photo {
     position: relative;
