@@ -28,6 +28,8 @@
 
 ## قدردانی {#credit}
 
+از همسرم، [سارا](https://sara.imbleau.com/)، صمیمانه سپاسگزارم.
+
 آیکون‌های شخصیت Clawd در پایین صفحه اثر [Icons8](https://icons8.com/icons/set/anthropic-claude) هستند.
 
 چیدمان این وب‌سایت تا حد زیادی از وب‌سایت [Den](https://den.dev/) الهام گرفته است.
