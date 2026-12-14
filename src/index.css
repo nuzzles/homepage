@@ -1178,7 +1178,7 @@ html[data-navigating]::before {
     .hero-copy {
         animation: hero-arrive 550ms ease-out both;
     }
-    .profile-portrait {
+    .profile-portrait:not(.portrait-illustration) {
         animation: hero-arrive 600ms 80ms ease-out both;
     }
     .portrait-photo::after {
