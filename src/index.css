@@ -749,10 +749,10 @@ html[data-navigating]::before {
 }
 .portrait-person {
     position: absolute;
-    inset-block: 5% 0;
+    inset-block: 1% 0;
     width: 48%;
     pointer-events: auto;
-    cursor: pointer;
+    cursor: default;
     --focus-outline-offset: -2px;
 }
 .portrait-person[data-person="spencer"] {
