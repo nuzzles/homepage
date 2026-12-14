@@ -1340,6 +1340,10 @@ html[data-navigating]::before {
     border-radius: 0;
     box-shadow: none;
 }
+/* Keep the labels clear of the fingertips as the portrait grows. */
+.profile-hero:has(.portrait-illustration) + .action-strip .social-bar-action {
+    min-height: clamp(72px, 6vw, 96px);
+}
 .action-strip .social-strip a {
     border-inline-start: 1px solid var(--color-border);
 }

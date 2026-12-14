@@ -1,8 +1,10 @@
-const liftMs = 430
-const cycleMs = 560
-const raised = 24
-const sweep = 16
-export const poseCount = raised + sweep + 1
+const liftMs = 300
+const cycleMs = 360
+// Blender bakes easing, wrist follow-through and a smaller second sweep into
+// frames 0–56. Both sweeps end at the raised pose, so either can lead into descent.
+const raised = 16
+const sweep = 20
+export const poseCount = raised + 2 * sweep + 1
 
 export type Motion = { phase: "idle" | "raising" | "waving" | "lowering"; elapsed: number }
 export const idle: Motion = { phase: "idle", elapsed: 0 }
@@ -37,7 +39,7 @@ export function advance(state: Motion, delta: number, selected: boolean): Motion
 
 export function pose({ phase, elapsed }: Motion) {
     if (phase === "idle") return 0
-    if (phase === "waving") return raised + Math.round((sweep * (1 - Math.cos((2 * Math.PI * elapsed) / cycleMs))) / 2)
-    const t = phase === "raising" ? elapsed / liftMs : 1 - elapsed / liftMs
-    return Math.round(raised * t * t * (3 - 2 * t))
+    if (phase === "waving") return raised + Math.round((sweep * elapsed) / cycleMs)
+    const lift = phase === "raising" ? elapsed : liftMs - elapsed
+    return Math.round((raised * lift) / liftMs)
 }
