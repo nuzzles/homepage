@@ -730,9 +730,17 @@ html[data-navigating]::before {
 }
 .profile-portrait.portrait-illustration {
     width: min(100%, 28rem);
+    align-self: end;
+    margin-block: 0 calc(-1 * var(--page-banner-padding));
+    /* The shirt hems end at row 740 of the 1200 × 840 render. */
+    aspect-ratio: 1200 / 740;
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
 }
 .portrait-illustration img {
-    display: block;
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: auto;
 }
