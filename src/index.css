@@ -765,8 +765,17 @@ html[data-navigating]::before {
     background: transparent;
 }
 
-/* Each strip holds 14 Blender poses cropped to the outer 30% of the portrait.
-   Replace only that corner, keeping the resting hand visible until the strip loads. */
+@media (min-width: 768px) {
+    .portfolio-page .profile-hero:has(.portrait-illustration) {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+    .profile-portrait.portrait-illustration {
+        width: min(calc(100% + var(--page-gutter) * 0.6), 48rem);
+        justify-self: start;
+    }
+}
+
+/* Each strip replaces the outer 30% of the portrait during that hand's wave. */
 .portrait-wave {
     display: none;
     position: absolute;
@@ -779,47 +788,44 @@ html[data-navigating]::before {
     mask-image: linear-gradient(transparent, black 12%), linear-gradient(var(--wave-edge), transparent, black 14%);
     mask-composite: intersect;
 }
-.portrait-art[data-wave="spencer"] .portrait-wave {
+.portrait-wave[data-hand="spencer"] {
     left: 0;
+    /* Leave a transparent gutter so adjacent poses cannot bleed in at fractional widths. */
+    clip-path: inset(0 0 0 2%);
     --wave-edge: to left;
 }
-.portrait-art[data-wave="sara"] .portrait-wave {
+.portrait-wave[data-hand="sara"] {
     right: 0;
+    clip-path: inset(0 2% 0 0);
     --wave-edge: to right;
 }
 @media (prefers-reduced-motion: no-preference) {
-    .portrait-art[data-wave="spencer"]:has([data-ready="true"]) > img {
-        clip-path: polygon(0 0, 100% 0, 100% 100%, 25% 100%, 25% 50%, 0 50%);
+    .portrait-art:has([data-hand="spencer"][data-moving="true"]) {
+        --left-cut: 25%;
     }
-    .portrait-art[data-wave="sara"]:has([data-ready="true"]) > img {
-        clip-path: polygon(0 0, 100% 0, 100% 50%, 75% 50%, 75% 100%, 0 100%);
+    .portrait-art:has([data-hand="sara"][data-moving="true"]) {
+        --right-cut: 75%;
     }
-    .portrait-wave[data-ready="true"] {
+    .portrait-art > img {
+        clip-path: polygon(
+            0 0,
+            100% 0,
+            100% 50%,
+            var(--right-cut, 100%) 50%,
+            var(--right-cut, 100%) 100%,
+            var(--left-cut, 0%) 100%,
+            var(--left-cut, 0%) 50%,
+            0 50%
+        );
+    }
+    .portrait-wave[data-moving="true"] {
         display: block;
     }
     .portrait-wave img {
-        width: 1400%;
-        max-width: none;
-        animation: portrait-wave 1.52s linear;
-    }
-    @keyframes portrait-wave {
-        0%,
-        100% {
-            transform: translateX(0);
-            animation-timing-function: steps(13);
-        }
-        34% {
-            transform: translateX(calc(-100% * 13 / 14));
-            animation-timing-function: steps(6);
-        }
-        50% {
-            transform: translateX(-50%);
-            animation-timing-function: steps(6);
-        }
-        66% {
-            transform: translateX(calc(-100% * 13 / 14));
-            animation-timing-function: steps(13);
-        }
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 0 0;
     }
 }
 .portrait-photo {

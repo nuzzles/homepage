@@ -1,4 +1,5 @@
-import { useState } from "react"
+import { advance, greetHand, idle, pose, poseCount } from "./portraitMotion"
+import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import { useLanguage } from "@/hooks/useLanguage"
@@ -8,11 +9,40 @@ import { getProfile, PROFILE_HERO_IMAGE_SIZES, type ProfileConfig } from "@/prof
 type Illustration = NonNullable<ProfileConfig["heroIllustration"]>
 type Person = keyof Illustration["waves"]
 
-function PortraitWave({ src }: { src: string }) {
+function PortraitWave({ src, person, selected }: { src: string; person: Person; selected: boolean }) {
     const [ready, setReady] = useState(false)
+    const [moving, setMoving] = useState(false)
+    const motion = useRef(idle)
+    const image = useRef<HTMLImageElement>(null)
+    const visible = selected || moving
+
+    useEffect(() => {
+        if (!ready || !visible) return
+        if (selected) motion.current = greetHand(motion.current)
+        if (motion.current.phase === "idle") return
+        setMoving(true)
+        let last = performance.now()
+        let request: number
+        function tick(now: number) {
+            const dt = Math.max(0, now - last)
+            last = now
+            motion.current = advance(motion.current, dt, selected)
+            if (image.current)
+                image.current.style.objectPosition = (100 * pose(motion.current)) / (poseCount - 1) + "% 0"
+            if (motion.current.phase === "idle") {
+                setMoving(false)
+                return
+            }
+            request = requestAnimationFrame(tick)
+        }
+        request = requestAnimationFrame(tick)
+        return () => cancelAnimationFrame(request)
+    }, [selected, ready, visible])
+
+    if (!visible && !ready) return null
     return (
-        <span className="portrait-wave" data-ready={ready} aria-hidden="true">
-            <img src={src} alt="" onLoad={() => setReady(true)} />
+        <span className="portrait-wave" data-hand={person} data-moving={moving} aria-hidden="true">
+            <img ref={image} src={src} alt="" onLoad={() => setReady(true)} />
         </span>
     )
 }
@@ -20,16 +50,23 @@ function PortraitWave({ src }: { src: string }) {
 function CouplePortrait({ illustration }: { illustration: Illustration }) {
     const { t } = useLanguage()
     const [active, setActive] = useState<Person | null>(null)
-    const [wave, setWave] = useState<Person | null>(null)
+    const [reduced, setReduced] = useState(false)
+    useEffect(() => {
+        const media = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+        const update = () => setReduced(media?.matches ?? false)
+        update()
+        media?.addEventListener?.("change", update)
+        return () => media?.removeEventListener?.("change", update)
+    }, [])
 
     function greet(person: Person) {
         setActive(person)
-        setWave(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? null : person)
+        setReduced(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false)
     }
 
     return (
         <figure className="profile-portrait portrait-illustration">
-            <div className="portrait-art" data-wave={wave} onAnimationEnd={() => setWave(null)}>
+            <div className="portrait-art">
                 <img
                     src={illustration.src}
                     alt={t(illustration.altKey)}
@@ -37,7 +74,15 @@ function CouplePortrait({ illustration }: { illustration: Illustration }) {
                     height={840}
                     fetchPriority="high"
                 />
-                {wave && <PortraitWave key={wave} src={illustration.waves[wave]} />}
+                {!reduced &&
+                    (["spencer", "sara"] as const).map((person) => (
+                        <PortraitWave
+                            key={person}
+                            src={illustration.waves[person]}
+                            person={person}
+                            selected={active === person}
+                        />
+                    ))}
             </div>
             <TooltipProvider delayDuration={0} disableHoverableContent>
                 {(["spencer", "sara"] as const).map((person) => {
