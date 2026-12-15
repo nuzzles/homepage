@@ -32,6 +32,20 @@ with TemporaryDirectory(dir=output.parents[1], prefix=".portrait-") as temp:
     render(still, 0)
     run(["magick", still, "-quality", "94", work / "couple-portrait.webp"], check=True)
 
+    # The Christmas hats need 120 extra rows above the heads. Shift the
+    # camera by half that extension so all existing arm coordinates line up.
+    for holiday, extra in [("Halloween", 0), ("Christmas", 120)]:
+        props = bpy.data.collections[holiday]
+        props.hide_render = False
+        scene.render.resolution_y = 840 + extra
+        scene.camera.data.shift_y = extra / (2 * scene.render.resolution_x)
+        path = work / f"couple-{holiday.lower()}.png"
+        render(path, 0)
+        run(["magick", path, "-quality", "94", path.with_suffix(".webp")], check=True)
+        props.hide_render = True
+    scene.render.resolution_y = 840
+    scene.camera.data.shift_y = 0
+
     # The arm masks cover rows 440–839. Leave extra pixels for denoising.
     scene.render.use_border = True
     scene.render.use_crop_to_border = False

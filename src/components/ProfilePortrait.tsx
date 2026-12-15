@@ -76,7 +76,7 @@ function CouplePortrait({ illustration, holiday }: { illustration: Illustration;
                     src={(holiday && illustration.seasonal?.[holiday]) ?? illustration.src}
                     alt={t(illustration.altKey)}
                     width={1200}
-                    height={840}
+                    height={holiday === "christmas" ? 960 : 840}
                     fetchPriority="high"
                 />
                 {!reduced &&

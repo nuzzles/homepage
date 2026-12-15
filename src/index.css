@@ -988,12 +988,12 @@ html[data-navigating]::before {
         clip-path: polygon(
             0 0,
             100% 0,
-            100% 54.3%,
-            var(--right-cut, 100%) 54.3%,
+            100% var(--wave-cut, 54.3%),
+            var(--right-cut, 100%) var(--wave-cut, 54.3%),
             var(--right-cut, 100%) 100%,
             var(--left-cut, 0%) 100%,
-            var(--left-cut, 0%) 54.3%,
-            0 54.3%
+            var(--left-cut, 0%) var(--wave-cut, 54.3%),
+            0 var(--wave-cut, 54.3%)
         );
     }
     .portrait-wave[data-moving="true"] {
@@ -1991,12 +1991,28 @@ html[data-navigating]::before {
 .profile-hero:is([data-theme="halloween"], [data-theme="new-year"]) .affiliation-icon img {
     filter: invert(1);
 }
+/* The Christmas render adds 120 rows above the same 1200 × 840 pose.
+   Anchor the wave masks and glints to the original frame. */
+.profile-hero[data-theme="christmas"] .portrait-illustration {
+    aspect-ratio: 1200 / 860;
+}
+.profile-hero[data-theme="christmas"] .portrait-art {
+    top: calc(100% * 120 / 860);
+}
+.profile-hero[data-theme="christmas"] .portrait-art > img {
+    position: absolute;
+    bottom: 0;
+    --wave-cut: 60%;
+}
+.profile-hero[data-theme="christmas"] .marker-underline {
+    background-image: var(--snow-marker-art);
+}
 .profile-hero[data-theme="christmas"]::after {
     content: "";
     position: absolute;
     inset: auto 0 0;
     height: clamp(96px, 10vw, 168px);
-    background: url("/images/snowdrifts.webp") center bottom / cover no-repeat;
+    background: url("/images/snowdrifts.webp") center bottom / max(960px, 100%) 100% no-repeat;
     pointer-events: none;
     z-index: -1;
 }
