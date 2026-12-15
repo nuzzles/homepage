@@ -649,7 +649,6 @@ html[data-navigating]::before {
     background: var(--card);
 }
 .action-strip > * {
-    min-height: 64px;
     border: 0;
     border-radius: 0;
     box-shadow: none;
@@ -670,7 +669,7 @@ html[data-navigating]::before {
 }
 .email-action > button {
     width: 100%;
-    min-height: 64px;
+    white-space: normal;
     font-size: inherit;
     border-radius: 0;
 }
@@ -784,7 +783,8 @@ html[data-navigating]::before {
         grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     }
     .profile-portrait.portrait-illustration {
-        width: min(calc(100% + var(--page-gutter) * 0.6), 48rem);
+        /* Keep the 52px fingertip overhang in the 1200px artwork clear of centered labels. */
+        width: min(calc(100% + var(--page-gutter) * 0.6), 30rem);
         justify-self: start;
     }
 }
@@ -1473,19 +1473,20 @@ html[data-navigating]::before {
 .action-strip .social-bar-action {
     margin: 0;
     min-width: 0;
-    min-height: 72px;
+    min-height: 4.25rem;
     height: auto;
-    padding: var(--space-4) var(--space-5);
-    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    gap: var(--space-2);
     justify-content: center;
     font-size: 1rem;
     font-weight: 500;
     border-radius: 0;
     box-shadow: none;
 }
-/* Keep the labels clear of the fingertips as the portrait grows. */
-.profile-hero:has(.portrait-illustration) + .action-strip .social-bar-action {
-    min-height: clamp(72px, 6vw, 96px);
+@media (max-width: 900px) {
+    .action-strip .social-bar-action {
+        min-height: 3.75rem;
+    }
 }
 .action-strip .social-strip a {
     border-inline-start: 1px solid var(--color-border);
