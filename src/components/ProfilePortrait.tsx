@@ -1,4 +1,4 @@
-import { advance, greetHand, idle, pose, poseCount } from "./portraitMotion"
+import { advance, greetHand, idle, pose } from "./portraitMotion"
 import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
@@ -27,8 +27,12 @@ function PortraitWave({ src, person, selected }: { src: string; person: Person; 
             const dt = Math.max(0, now - last)
             last = now
             motion.current = advance(motion.current, dt, selected)
-            if (image.current)
-                image.current.style.objectPosition = (100 * pose(motion.current)) / (poseCount - 1) + "% 0"
+            if (image.current) {
+                // The 9 × 9 sheet uses the still's native resolution for each arm.
+                const frame = pose(motion.current)
+                image.current.style.left = -100 * (frame % 9) + "%"
+                image.current.style.top = -100 * Math.floor(frame / 9) + "%"
+            }
             if (motion.current.phase === "idle") {
                 setMoving(false)
                 return
@@ -83,6 +87,10 @@ function CouplePortrait({ illustration }: { illustration: Illustration }) {
                             selected={active === person}
                         />
                     ))}
+                <span className="portrait-burst" aria-hidden="true" />
+                <span className="portrait-heart" aria-hidden="true" />
+                <span className="portrait-glint" aria-hidden="true" />
+                <span className="portrait-glint" aria-hidden="true" />
             </div>
             <TooltipProvider delayDuration={0} disableHoverableContent>
                 {(["spencer", "sara"] as const).map((person) => {
@@ -112,7 +120,12 @@ function CouplePortrait({ illustration }: { illustration: Illustration }) {
                                     }}
                                 />
                             </TooltipTrigger>
-                            <TooltipContent collisionPadding={8}>{name}</TooltipContent>
+                            <TooltipContent
+                                className="border-primary bg-primary text-primary-foreground"
+                                collisionPadding={8}
+                            >
+                                {name}
+                            </TooltipContent>
                         </Tooltip>
                     )
                 })}

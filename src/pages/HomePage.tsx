@@ -1,3 +1,4 @@
+import { HeroBackground } from "@/components/HeroBackground"
 import { ProfileFooter } from "@/components/ProfileFooter"
 import { Trans } from "react-i18next"
 import { LatestPosts } from "@/components/LatestPosts"
@@ -50,6 +51,7 @@ export const HomePage = () => {
             <article className="profile-page portfolio-page">
                 <ProfileHeader />
                 <section className="profile-hero">
+                    {profile.id === "spencer" && <HeroBackground />}
                     <div className="hero-copy min-w-0">
                         <h1 className="hero-title">
                             <span>

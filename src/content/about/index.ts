@@ -6,4 +6,7 @@ import type { SupportedLanguage } from "@/i18n/i18n"
 
 const documents = { en, fr, fa }
 
-export const aboutSections = (language: SupportedLanguage) => parseMarkdownSections(documents[language])
+export const aboutContent = (language: SupportedLanguage) => ({
+    introduction: documents[language].split(/^## /m)[0].trim(),
+    sections: parseMarkdownSections(documents[language]),
+})

@@ -1,8 +1,9 @@
+import { CompanyLink } from "@/components/ProfileBiography"
 import { MarkdownReadingLayout } from "@/components/MarkdownReadingLayout"
 import { ProfileFooter } from "@/components/ProfileFooter"
 import { PageMetadata } from "@/components/PageMetadata"
 import { Link } from "react-router-dom"
-import { aboutSections } from "@/content/about"
+import { aboutContent } from "@/content/about"
 import { ProfileHeader } from "@/components/ProfileHeader"
 import { EmailDialog } from "@/components/EmailDialog"
 import { Button } from "@/components/ui/button"
@@ -22,7 +23,7 @@ export const AboutPage = () => {
     if (!page) return null
     const title = `${t(page.titleKey)} | ${profile.fullName}`
     const canonical = `${profile.canonicalUrl}${routePrefix}${page.path}`
-    const sections = aboutSections(language)
+    const content = aboutContent(language)
     return (
         <div className="profile-page portfolio-page about-page">
             <PageMetadata title={title} description={t(page.descriptionKey)} canonical={canonical} />
@@ -31,7 +32,8 @@ export const AboutPage = () => {
                 <h1>{t(page.titleKey)}</h1>
             </header>
             <MarkdownReadingLayout
-                sections={sections}
+                {...content}
+                introductionId="status"
                 components={{
                     p: ({ children }) => {
                         if (children === "::identity")
@@ -84,11 +86,9 @@ export const AboutPage = () => {
                         if (href === "projects" && navigation.projects)
                             return <Link to={navigation.projects}>{children}</Link>
                         if (href === "blog") return <a href={navigation.blog ?? "/blog/"}>{children}</a>
-                        return (
-                            <a href={href} target="_blank" rel="noopener noreferrer">
-                                {children}
-                            </a>
-                        )
+                        if (href === "how-i-work" && navigation.howIWork)
+                            return <Link to={navigation.howIWork}>{children}</Link>
+                        return <CompanyLink href={href ?? ""}>{children}</CompanyLink>
                     },
                 }}
             />

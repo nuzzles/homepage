@@ -9,11 +9,11 @@
             "prod": "spencer.imbleau.com"
         },
         "heroIllustration": {
-            "src": "/images/spencer-and-sara.webp",
+            "src": "/images/couple-portrait.webp",
             "altKey": "home.couplePortrait",
             "waves": {
-                "spencer": "/images/spencer-wave.webp",
-                "sara": "/images/sara-wave.webp"
+                "spencer": "/images/spencer-wave-grid.webp",
+                "sara": "/images/sara-wave-grid.webp"
             }
         },
         "image": "/images/me.webp",

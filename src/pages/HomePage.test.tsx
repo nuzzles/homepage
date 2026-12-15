@@ -54,9 +54,9 @@ describe("profile controls", () => {
         const strip = () => container.querySelector(".portrait-wave img")
         expect(strip()).toBeNull()
         await waveTo("Spencer")
-        expect(strip()?.getAttribute("src")).toBe("/images/spencer-wave.webp")
+        expect(strip()?.getAttribute("src")).toBe("/images/spencer-wave-grid.webp")
         await waveTo("Sara")
-        expect(strip()?.getAttribute("src")).toBe("/images/sara-wave.webp")
+        expect(strip()?.getAttribute("src")).toBe("/images/sara-wave-grid.webp")
         expect(document.querySelector('[role="tooltip"]')?.textContent).toBe("Sara")
         motion.matches = true
         await waveTo("Spencer")

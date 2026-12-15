@@ -42,11 +42,13 @@ const headings: Components = {
 export const MarkdownReadingLayout = ({
     sections,
     introduction,
+    introductionId,
     labelledBy,
     components,
 }: {
     sections: { id: string; title: string; body: string }[]
     introduction?: string
+    introductionId?: string
     labelledBy?: string
     components?: Components
 }) => {
@@ -71,7 +73,9 @@ export const MarkdownReadingLayout = ({
                 dir={getDir(language)}
             >
                 {introduction && (
-                    <div className="markdown-introduction">{renderMarkdown(introduction, "introduction")}</div>
+                    <div id={introductionId} className="markdown-introduction">
+                        {renderMarkdown(introduction, "introduction")}
+                    </div>
                 )}
                 {sections.map(({ id, title, body }) => (
                     <section id={id} key={id}>

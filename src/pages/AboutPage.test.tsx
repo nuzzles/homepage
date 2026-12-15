@@ -3,7 +3,7 @@ import { createRoot, type Root } from "react-dom/client"
 import { beforeEach, afterEach, describe, it, expect, vi } from "vitest"
 import App from "@/App"
 import i18n from "@/i18n/i18n"
-import { aboutSections } from "@/content/about"
+import { aboutContent } from "@/content/about"
 import en from "@/i18n/locales/en.json"
 import fr from "@/i18n/locales/fr.json"
 import fa from "@/i18n/locales/fa.json"
@@ -246,7 +246,7 @@ describe("About and portfolio routes", () => {
             frames.push(callback)
             return frames.length
         })
-        const ids = ["status", "projects", "contact", "identity", "disclaimer", "credit"]
+        const ids = ["projects", "contact", "identity", "disclaimer", "credit"]
         let offset = 0
         vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
             return { top: ids.indexOf(this.id) * 400 - offset } as DOMRect
@@ -255,12 +255,12 @@ describe("About and portfolio routes", () => {
         await render("local", "/en/spencer/about")
         await frame()
         const active = () => container.querySelector('.about-contents [aria-current="location"]')?.getAttribute("href")
-        expect(active()).toBe("#status")
-        offset = 850
+        expect(active()).toBe("#projects")
+        offset = 450
         window.dispatchEvent(new Event("scroll"))
         await frame()
         expect(active()).toBe("#contact")
-        offset = 400
+        offset = 0
         window.dispatchEvent(new Event("scroll"))
         await frame()
         expect(active()).toBe("#projects")
@@ -302,17 +302,23 @@ describe("About and portfolio routes", () => {
         expect(projectsLink.hasAttribute("target")).toBe(false)
         expect(projectsSection.querySelectorAll("p")).toHaveLength(1)
         expect(projectsSection.querySelector("ul")).toBeNull()
-        expect(container.querySelector("#status")?.textContent).toContain(
-            aboutSections(lang)[0].body.split("\n").filter(Boolean).at(-1)
+        const intro = container.querySelector(".markdown-introduction")!
+        expect(intro.textContent).toContain("Visual Basic 2005")
+        expect(intro.querySelector("h2")).toBeNull()
+        expect(container.querySelector('.about-contents a[href="#status"]')).toBeNull()
+        expect(intro.querySelector(".blue-origin-icon")?.closest("a")?.href).toBe("https://www.blueorigin.com/")
+        expect(intro.querySelector(".nominal-icon")?.closest("a")?.href).toBe("https://nominal.io/")
+        expect(intro.querySelector("p:last-child a em")?.closest("a")?.getAttribute("href")).toBe(
+            `/${lang}/spencer/how-i-work`
         )
         expect(
             [...container.querySelectorAll("article h2 .heading-title")].map((heading) => heading.textContent)
         ).toEqual(
-            (["status", "projects", "contact", "identity", "disclaimer", "credit"] as const).map(
+            (["projects", "contact", "identity", "disclaimer", "credit"] as const).map(
                 (key) => copy.aboutPage[key].title
             )
         )
-        for (const { id, title } of aboutSections(lang)) {
+        for (const { id, title } of aboutContent(lang).sections) {
             const heading = container.querySelector(`#${id} h2`)!
             const anchor = heading.querySelector(".heading-anchor")!
             expect(anchor.getAttribute("href")).toBe(`#${id}`)

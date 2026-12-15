@@ -1,8 +1,8 @@
-## Status {#status}
-
 I'm Spencer. I am a member of technical staff at [Blue Origin](https://www.blueorigin.com/) and [Nominal](https://nominal.io/). I started my engineering journey as a child, coding software tools for my favorite childhood games (Club Penguin, RuneScape, and Halo). Although I have seen and used dozens of programming languages, my first was Visual Basic 2005. Now, everything I do is typically in Rust, TypeScript, or the best tool available to me.
 
 In my daily work, I like to work close to developers, working on computer graphics, AI systems, and Rust. I'm also very passionate about security, ethics, and aligning passion with your work. I respect those who operate with professionalism and humility.
+
+For more, see [_how I work_](how-i-work).
 
 ## Projects {#projects}
 

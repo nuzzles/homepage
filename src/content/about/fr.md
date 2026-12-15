@@ -1,8 +1,8 @@
-## Situation actuelle {#status}
-
 Je m’appelle Spencer. Je fais partie des équipes techniques de [Blue Origin](https://www.blueorigin.com/) et de [Nominal](https://nominal.io/). J’ai fait mes premiers pas dans l’ingénierie quand j’étais enfant, en programmant des outils pour mes jeux préférés (Club Penguin, RuneScape et Halo). J’ai découvert et utilisé des dizaines de langages de programmation, mais mon premier a été Visual Basic 2005. Aujourd’hui, je travaille généralement en Rust ou en TypeScript, ou avec l’outil le mieux adapté dont je dispose.
 
 Au quotidien, j’aime travailler au plus près des développeurs sur le graphisme informatique, les systèmes d’IA et Rust. La sécurité et l’éthique me passionnent aussi, et j’accorde beaucoup d’importance à la possibilité de concilier ses passions avec son travail. Je respecte les personnes qui font preuve de professionnalisme et d’humilité.
+
+Pour en savoir plus, découvrez [_ma façon de travailler_](how-i-work).
 
 ## Projets {#projects}
 
