@@ -150,7 +150,7 @@ describe("profile controls", () => {
 })
 
 describe("holiday previews", () => {
-    it("keeps previews unlisted and shows both October messages during Halloween", async () => {
+    it("keeps previews unlisted and shows only the selected October banner", async () => {
         expect(container.querySelector('a[href*="holidays"]')).toBeNull()
         window.history.pushState({}, "", "/en/spencer/holidays?theme=halloween")
         await act(async () => {
@@ -160,7 +160,7 @@ describe("holiday previews", () => {
         await act(() => vi.dynamicImportSettled())
         const banners = () =>
             Array.from(container.querySelectorAll<HTMLElement>(".holiday-banner"), (el) => el.dataset.holiday)
-        expect(banners()).toEqual(["halloween", "pink"])
+        expect(banners()).toEqual(["halloween"])
         const previous = container.querySelector<HTMLButtonElement>(
             '.holiday-controls button[aria-label="Previous background"]'
         )!

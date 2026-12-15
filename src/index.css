@@ -857,8 +857,8 @@ html[data-navigating]::before {
 }
 .portrait-glint {
     position: absolute;
-    left: 54.55%;
-    top: 43.45%;
+    left: 56.8%;
+    top: 43.25%;
     translate: -50% -50%;
     width: 5.5%;
     aspect-ratio: 1;
@@ -880,8 +880,7 @@ html[data-navigating]::before {
     );
 }
 .portrait-glint + .portrait-glint {
-    left: 80.45%;
-    top: 37.14%;
+    left: 83.8%;
     animation-delay: 180ms;
 }
 @keyframes heart-pop {
@@ -1980,22 +1979,26 @@ html[data-navigating]::before {
     font-size: var(--type-sm);
 }
 
-.portfolio-page .profile-hero[data-theme="halloween"] {
+.portfolio-page .profile-hero:is([data-theme="halloween"], [data-theme="new-year"]) {
     background: var(--holiday-plum);
     --focus-ring: var(--primary-foreground);
 }
-.profile-hero[data-theme="halloween"] .hero-copy {
+.profile-hero:is([data-theme="halloween"], [data-theme="new-year"]) .hero-copy {
     --foreground: var(--primary-foreground);
     --primary: var(--primary-foreground);
     color: var(--foreground);
 }
-.profile-hero[data-theme="halloween"] .affiliation-icon img {
+.profile-hero:is([data-theme="halloween"], [data-theme="new-year"]) .affiliation-icon img {
     filter: invert(1);
 }
-.profile-hero[data-theme="halloween"] .marker-underline {
-    background-image: none;
-    text-decoration: underline var(--accent-yellow) 0.065em;
-    text-underline-offset: 0.12em;
+.profile-hero[data-theme="christmas"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: clamp(96px, 10vw, 168px);
+    background: url("/images/snowdrifts.webp") center bottom / cover no-repeat;
+    pointer-events: none;
+    z-index: -1;
 }
 .holiday-controls {
     display: flex;
@@ -2035,7 +2038,8 @@ html[data-navigating]::before {
     background: var(--holiday-rose);
 }
 .holiday-banner[data-holiday="halloween"] {
-    background: var(--holiday-plum);
+    background: var(--holiday-orange);
+    color: var(--foreground);
 }
 .holiday-banner[data-holiday="thanksgiving"] {
     background: var(--accent-ink);

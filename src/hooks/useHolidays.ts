@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { activeHolidays } from "@/holidays"
+import { activeHoliday } from "@/holidays"
 
 export function useHolidays(enabled: boolean) {
     const [today, setToday] = useState(() => new Date())
@@ -20,5 +20,5 @@ export function useHolidays(enabled: boolean) {
             document.removeEventListener("visibilitychange", refresh)
         }
     }, [enabled])
-    return enabled ? activeHolidays(today) : []
+    return enabled ? activeHoliday(today) : undefined
 }

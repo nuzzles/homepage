@@ -19,7 +19,7 @@ import { useProfile } from "@/hooks/useProfile"
 import { usePageAnchor } from "@/hooks/usePageAnchor"
 import { getProfileHomePath } from "@/profiles"
 
-type Preview = { active: Holiday[]; controls: ReactNode; paused: boolean; isolated: boolean }
+type Preview = { active: Holiday | undefined; controls: ReactNode; paused: boolean; isolated: boolean }
 export const HomePage = ({ preview }: { preview?: Preview }) => {
     usePageAnchor()
     const { t, routePrefix, localizedPath } = useLanguage()
@@ -65,18 +65,18 @@ export const HomePage = ({ preview }: { preview?: Preview }) => {
             <article className="profile-page portfolio-page">
                 <ProfileHeader />
                 {preview?.controls}
-                {active.map((name) => (
-                    <p className="holiday-banner" data-holiday={name} key={name}>
-                        {t("holiday.messages." + name)}
+                {active && (
+                    <p className="holiday-banner" data-holiday={active}>
+                        {t("holiday.messages." + active)}
                     </p>
-                ))}
+                )}
                 <section
                     className="profile-hero"
-                    data-theme={active[0]}
+                    data-theme={active}
                     data-paused={paused}
                     data-isolated={preview?.isolated}
                 >
-                    {profile.id === "spencer" && <HeroBackground holiday={active[0]} paused={paused} />}
+                    {profile.id === "spencer" && <HeroBackground holiday={active} paused={paused} />}
                     {hasLatestPosts && !preview && (
                         <Button
                             className="hero-motion"
@@ -113,7 +113,7 @@ export const HomePage = ({ preview }: { preview?: Preview }) => {
                             </p>
                         )}
                     </div>
-                    <ProfilePortrait holiday={active[0]} />
+                    <ProfilePortrait holiday={active} />
                 </section>
                 <ProfileActions />
                 {hasLatestPosts && <LatestPosts />}

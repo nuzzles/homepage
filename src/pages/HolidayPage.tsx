@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom"
 import { ChevronLeft, ChevronRight, Pause, Play, Eye, EyeOff } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/hooks/useLanguage"
-import { activeHolidays, holidayWindow, holidays } from "@/holidays"
+import { holidayWindow, holidays } from "@/holidays"
 import { HomePage } from "./HomePage"
 
 const themes = ["default", ...holidays] as const
@@ -19,8 +19,7 @@ export default function HolidayPage() {
     const holiday = selected === "default" ? undefined : selected
     const [paused, setPaused] = useState(false)
     const [isolated, setIsolated] = useState(false)
-    const year = new Date().getFullYear()
-    const dates = holiday ? holidayWindow(holiday, year) : null
+    const dates = holiday ? holidayWindow(holiday, new Date()) : null
     const range =
         dates &&
         new Intl.DateTimeFormat(language, {
@@ -72,5 +71,5 @@ export default function HolidayPage() {
             </div>
         </div>
     )
-    return <HomePage preview={{ active: dates ? activeHolidays(dates[0]) : [], controls, paused, isolated }} />
+    return <HomePage preview={{ active: holiday, controls, paused, isolated }} />
 }

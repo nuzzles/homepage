@@ -23,13 +23,5 @@ vec3 paint(vec2 p, float strength) {
     vec2 flake = dust / (3. + 1.6 * sin(seed));
     sky = mix(sky,vec3(.97,.99,1.) - .13 * (flake.y + flake.x),disk(length(flake)*4.,4.));
 
-    // Fixed overlapping drifts with blue contact shadows and bright crests.
-    for (int i=0; i<3; i++) {
-        float layer = float(i);
-        float x = p.x * (.012 + .003 * layer) + 4. * layer;
-        float depth = p.y - size.y + 72. - 22. * layer + 12. * sin(x) + 7. * sin(x*2.4);
-        vec3 snow = mix(vec3(1.), vec3(.64,.81,.94), smoothstep(2.,43.,depth));
-        sky = mix(sky * (1. - .09 * exp(-abs(depth)*.09)), snow, smoothstep(-1.,1.,depth));
-    }
     return mix(base,sky,strength);
 }
