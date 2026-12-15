@@ -857,8 +857,8 @@ html[data-navigating]::before {
 }
 .portrait-glint {
     position: absolute;
-    left: 56.8%;
-    top: 43.25%;
+    left: 57.7%;
+    top: 45.15%;
     translate: -50% -50%;
     width: 5.5%;
     aspect-ratio: 1;
@@ -880,7 +880,7 @@ html[data-navigating]::before {
     );
 }
 .portrait-glint + .portrait-glint {
-    left: 83.8%;
+    left: 84.8%;
     animation-delay: 180ms;
 }
 @keyframes heart-pop {
