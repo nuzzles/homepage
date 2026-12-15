@@ -1,6 +1,5 @@
-import { useState, type ReactNode } from "react"
-import { ExternalLink, Pause, Play } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import type { ReactNode } from "react"
+import { ExternalLink } from "lucide-react"
 import { useHolidays } from "@/hooks/useHolidays"
 import type { Holiday } from "@/holidays"
 import { HeroBackground } from "@/components/HeroBackground"
@@ -19,14 +18,12 @@ import { useProfile } from "@/hooks/useProfile"
 import { usePageAnchor } from "@/hooks/usePageAnchor"
 import { getProfileHomePath } from "@/profiles"
 
-type Preview = { active: Holiday | undefined; controls: ReactNode; paused: boolean; isolated: boolean }
+type Preview = { active: Holiday | undefined; controls: ReactNode; isolated: boolean }
 export const HomePage = ({ preview }: { preview?: Preview }) => {
     usePageAnchor()
     const { t, routePrefix, localizedPath } = useLanguage()
     const profile = useProfile()
     const hasLatestPosts = profile.id === "spencer"
-    const [motionPaused, setMotionPaused] = useState(false)
-    const paused = preview?.paused ?? motionPaused
     const scheduled = useHolidays(hasLatestPosts && !preview)
     const active = preview?.active ?? scheduled
     const profileBaseUrl = profile.canonicalUrl
@@ -70,7 +67,8 @@ export const HomePage = ({ preview }: { preview?: Preview }) => {
                         {active === "pink" ? (
                             <a href="https://www.bcrf.org/" target="_blank" rel="noopener noreferrer">
                                 <span>
-                                    {t("holiday.messages.pink")}&nbsp;
+                                    <span className="underline underline-offset-2">{t("holiday.messages.pink")}</span>
+                                    &nbsp;
                                     <ExternalLink size={16} aria-hidden="true" />
                                 </span>
                                 <span className="sr-only">{t("navigation.newTab")}</span>
@@ -80,24 +78,8 @@ export const HomePage = ({ preview }: { preview?: Preview }) => {
                         )}
                     </p>
                 )}
-                <section
-                    className="profile-hero"
-                    data-theme={active}
-                    data-paused={paused}
-                    data-isolated={preview?.isolated}
-                >
-                    {profile.id === "spencer" && <HeroBackground holiday={active} paused={paused} />}
-                    {hasLatestPosts && !preview && (
-                        <Button
-                            className="hero-motion"
-                            variant="ghost"
-                            size="icon"
-                            aria-label={t(paused ? "holiday.resumeMotion" : "holiday.pauseMotion")}
-                            onClick={() => setMotionPaused(!motionPaused)}
-                        >
-                            {paused ? <Play /> : <Pause />}
-                        </Button>
-                    )}
+                <section className="profile-hero" data-theme={active} data-isolated={preview?.isolated}>
+                    {profile.id === "spencer" && <HeroBackground holiday={active} />}
                     <div className="hero-copy min-w-0">
                         <h1 className="hero-title">
                             <span>

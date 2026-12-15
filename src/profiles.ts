@@ -1,4 +1,4 @@
-import type { Holiday } from "./holidays"
+import type { Holiday } from "./holidays.ts"
 import rawConfig from "../profiles.json" with { type: "json" }
 
 export type SocialKind = "linkedin" | "github"

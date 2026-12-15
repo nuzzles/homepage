@@ -581,35 +581,6 @@ html[data-navigating]::before {
     /* Keep the overhanging fingers above positioned action buttons. */
     z-index: 1;
 }
-@media (prefers-reduced-motion: no-preference) {
-    .portfolio-page .profile-hero:has(.hero-motion) {
-        padding-block-start: max(56px, var(--page-banner-padding));
-    }
-}
-.profile-hero .hero-motion {
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline-end: 0;
-    width: 44px;
-    height: 44px;
-    --focus-outline-offset: -3px;
-    background: var(--card);
-    border-radius: 0;
-    border-end-start-radius: var(--control-radius);
-    color: var(--foreground);
-    --focus-ring: var(--accent-ink);
-}
-.profile-hero .hero-motion:hover {
-    background: var(--muted);
-}
-.profile-hero[data-paused="true"] .portrait-art * {
-    animation-play-state: paused;
-}
-@media (prefers-reduced-motion: reduce) {
-    .profile-hero .hero-motion {
-        display: none;
-    }
-}
 .hero-background {
     position: absolute;
     inset: 0;
@@ -2077,8 +2048,7 @@ html[data-navigating]::before {
     min-height: 44px;
     padding: var(--space-2) var(--page-gutter);
     color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 0.16em;
+    text-decoration: none;
 }
 .holiday-banner a svg {
     display: inline;

@@ -5,10 +5,6 @@
         "otherDays": "All other days",
         "previous": "Previous background",
         "next": "Next background",
-        "pauseMotion": "Pause animations",
-        "resumeMotion": "Resume animations",
-        "play": "Play",
-        "pause": "Pause",
         "show": "Show homepage",
         "hide": "Background only",
         "names": {
@@ -21,12 +17,12 @@
             "new-year": "New Year’s"
         },
         "messages": {
-            "easter": "Happy Easter! Call someone you love.",
+            "easter": "Happy Easter!",
             "pink": "Consider donating to breast cancer research this month.",
             "halloween": "Happy Halloween!",
-            "thanksgiving": "Happy Thanksgiving! Tell someone why you’re grateful for them.",
+            "thanksgiving": "Happy Thanksgiving!",
             "christmas": "Merry Christmas!",
-            "new-year": "Happy New Year! Try something new."
+            "new-year": "Happy New Year!"
         }
     },
     "footer": {

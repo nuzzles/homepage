@@ -43,7 +43,7 @@ export async function profileRecords(language: string, base: string) {
     const markdown = async (section: string) => {
         const source = await readFile(`src/content/${section}/${language}.md`, "utf8")
         const text = source
-            .replace(/^::biography$/gm, () => biography)
+            .replace(/::biography$/gm, () => biography)
             .replace(/^::identity$/gm, () => identity)
             .replace(/^::.*$/gm, "")
             .replace(/\s*\{#[\w-]+\}$/gm, "")

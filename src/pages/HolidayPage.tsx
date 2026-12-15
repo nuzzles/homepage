@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { useSearchParams } from "react-router-dom"
-import { ChevronLeft, ChevronRight, Pause, Play, Eye, EyeOff } from "lucide-react"
+import { ChevronLeft, ChevronRight, Eye, EyeOff } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/hooks/useLanguage"
 import { holidayWindow, holidays } from "@/holidays"
@@ -17,7 +17,6 @@ export default function HolidayPage() {
     )
     const selected = themes[index]
     const holiday = selected === "default" ? undefined : selected
-    const [paused, setPaused] = useState(false)
     const [isolated, setIsolated] = useState(false)
     const dates = holiday ? holidayWindow(holiday, new Date()) : null
     const range =
@@ -59,17 +58,11 @@ export default function HolidayPage() {
                     <ChevronRight className="rtl:rotate-180" />
                 </Button>
             </div>
-            <div className="flex items-center gap-1 flex-wrap">
-                <Button variant="outline" size="sm" onClick={() => setPaused(!paused)}>
-                    {paused ? <Play /> : <Pause />}
-                    {t(paused ? "holiday.play" : "holiday.pause")}
-                </Button>
-                <Button variant="outline" size="sm" onClick={() => setIsolated(!isolated)}>
-                    {isolated ? <Eye /> : <EyeOff />}
-                    {t(isolated ? "holiday.show" : "holiday.hide")}
-                </Button>
-            </div>
+            <Button variant="outline" size="sm" onClick={() => setIsolated(!isolated)}>
+                {isolated ? <Eye /> : <EyeOff />}
+                {t(isolated ? "holiday.show" : "holiday.hide")}
+            </Button>
         </div>
     )
-    return <HomePage preview={{ active: holiday, controls, paused, isolated }} />
+    return <HomePage preview={{ active: holiday, controls, isolated }} />
 }

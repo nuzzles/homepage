@@ -40,9 +40,8 @@ async function logoTexture() {
     return atlas
 }
 
-export function HeroBackground({ holiday, paused = false }: { holiday?: Holiday; paused?: boolean }) {
+export function HeroBackground({ holiday }: { holiday?: Holiday }) {
     const ref = useRef<HTMLCanvasElement>(null)
-    const seconds = useRef(0)
     useEffect(() => {
         const canvas = ref.current
         if (!canvas || !window.WebGL2RenderingContext) return
@@ -62,27 +61,21 @@ export function HeroBackground({ holiday, paused = false }: { holiday?: Holiday;
             void import("./holidays/shader")
                 .then((module) => module.loadShader(holiday))
                 .then((source) => {
-                    if (!cancelled) clean = render(canvas, gl, source, paused, seconds)
+                    if (!cancelled) clean = render(canvas, gl, source)
                 })
                 .catch(() => {
                     /* Use the theme's solid fallback. */
                 })
-        } else clean = render(canvas, gl, fragment, paused, seconds)
+        } else clean = render(canvas, gl, fragment)
         return () => {
             cancelled = true
             clean?.()
         }
-    }, [holiday, paused])
+    }, [holiday])
     return <canvas ref={ref} className="hero-background" aria-hidden="true" />
 }
 
-function render(
-    canvas: HTMLCanvasElement,
-    gl: WebGL2RenderingContext,
-    sourceCode: string,
-    paused: boolean,
-    seconds: { current: number }
-) {
+function render(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, sourceCode: string) {
     const program = gl.createProgram()
     if (!program) return
     for (const [type, source] of [
@@ -122,13 +115,14 @@ function render(
     let ready = false
     let disposed = false
     let frame = 0
+    let seconds = 0
     let last = 0
     const draw = (now: number) => {
-        if (!paused && !motion.matches) frame = requestAnimationFrame(draw)
+        if (!motion.matches) frame = requestAnimationFrame(draw)
         if (now && now - last < 1000 / 24) return
-        if (Number.isFinite(last) && !paused && !motion.matches) seconds.current += Math.min(now - last, 100) / 1000
+        if (Number.isFinite(last) && !motion.matches) seconds += Math.min(now - last, 100) / 1000
         last = now
-        gl.uniform1f(time, motion.matches ? 0 : seconds.current)
+        gl.uniform1f(time, motion.matches ? 0 : seconds)
         gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
     const update = () => {

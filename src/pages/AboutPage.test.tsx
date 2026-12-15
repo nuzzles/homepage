@@ -296,6 +296,9 @@ describe("About and portfolio routes", () => {
         await render(site, path)
         const copy = translations[lang]
         expect(container.querySelector("h1")?.textContent).toBe(copy.aboutPage.title)
+        const portrait = container.querySelector(".markdown-introduction p:has(a[href$='how-i-work']) + figure")
+        expect(portrait?.querySelector("img")?.getAttribute("src")).toBe("/images/me.webp")
+        expect(portrait?.querySelector("figcaption")?.textContent).toBe("Spencer Imbleau")
         const projectsSection = container.querySelector("#projects")!
         const projectsLink = projectsSection.querySelector("p a")!
         expect(projectsLink.getAttribute("href")).toBe(`/${lang}/spencer/projects`)
@@ -303,12 +306,13 @@ describe("About and portfolio routes", () => {
         expect(projectsSection.querySelectorAll("p")).toHaveLength(1)
         expect(projectsSection.querySelector("ul")).toBeNull()
         const intro = container.querySelector(".markdown-introduction")!
-        expect(intro.textContent).toContain("Visual Basic 2005")
+        expect(intro.querySelectorAll("p:first-child .affiliation-icon")).toHaveLength(7)
+        expect(intro.querySelector("p:nth-child(2)")?.textContent).toContain("Visual Basic 2005")
         expect(intro.querySelector("h2")).toBeNull()
         expect(container.querySelector('.about-contents a[href="#status"]')).toBeNull()
         expect(intro.querySelector(".blue-origin-icon")?.closest("a")?.href).toBe("https://www.blueorigin.com/")
         expect(intro.querySelector(".nominal-icon")?.closest("a")?.href).toBe("https://nominal.io/")
-        expect(intro.querySelector("p:last-child a em")?.closest("a")?.getAttribute("href")).toBe(
+        expect(intro.querySelector("p:last-of-type a em")?.closest("a")?.getAttribute("href")).toBe(
             `/${lang}/spencer/how-i-work`
         )
         expect(

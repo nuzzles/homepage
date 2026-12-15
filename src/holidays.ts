@@ -16,8 +16,8 @@ function easter(year: number) {
 // Return the visible dates so the preview also reflects holiday overrides.
 export function holidayWindow(holiday: Holiday, today: Date) {
     const year = today.getFullYear()
-    if (holiday === "pink") return [new Date(year, 9, 1), new Date(year, 9, 23)]
-    if (holiday === "halloween") return [new Date(year, 9, 24), new Date(year, 9, 31)]
+    if (holiday === "pink") return [new Date(year, 9, 1), new Date(year, 9, 27)]
+    if (holiday === "halloween") return [new Date(year, 9, 28), new Date(year, 9, 31)]
     if (holiday === "christmas") return [new Date(year, 11, 14), new Date(year, 11, 30)]
     if (holiday === "new-year") {
         // On January 1 and 2 the current celebration started last December.

@@ -5,10 +5,6 @@
         "otherDays": "Le reste de l’année",
         "previous": "Décor précédent",
         "next": "Décor suivant",
-        "pauseMotion": "Mettre les animations en pause",
-        "resumeMotion": "Reprendre les animations",
-        "play": "Lire",
-        "pause": "Pause",
         "show": "Voir l’accueil",
         "hide": "Décor seul",
         "names": {
@@ -21,12 +17,12 @@
             "new-year": "Nouvel An"
         },
         "messages": {
-            "easter": "Joyeuses Pâques ! Appelez quelqu’un que vous aimez.",
+            "easter": "Joyeuses Pâques !",
             "pink": "Ce mois-ci, pensez à faire un don pour la recherche sur le cancer du sein.",
             "halloween": "Joyeux Halloween !",
-            "thanksgiving": "Joyeux Thanksgiving ! Dites à quelqu’un pourquoi vous lui êtes reconnaissant.",
+            "thanksgiving": "Joyeux Thanksgiving !",
             "christmas": "Joyeux Noël !",
-            "new-year": "Bonne année ! Essayez quelque chose de nouveau."
+            "new-year": "Bonne année !"
         }
     },
     "footer": {

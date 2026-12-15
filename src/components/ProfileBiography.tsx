@@ -15,27 +15,7 @@ const AffiliationLink = ({ href, icon, children }: { href: string; icon: ReactNo
 )
 const affiliationIcon = (name: string) => <img src={`/images/affiliations/${name}.svg`} alt="" />
 
-const companies = {
-    blue: { href: "https://www.blueorigin.com/", icon: "blue-origin-icon" },
-    nominal: { href: "https://nominal.io/", icon: "nominal-icon" },
-}
-
-export const CompanyLink = ({ href, children }: { href: string; children?: ReactNode }) => {
-    const company = Object.values(companies).find((item) => item.href === href)
-    if (!company)
-        return (
-            <a href={href} target="_blank" rel="noopener noreferrer">
-                {children}
-            </a>
-        )
-    return (
-        <AffiliationLink href={href} icon={<span className={company.icon} />}>
-            {children}
-        </AffiliationLink>
-    )
-}
-
-export const ProfileBiography = () => {
+export const BiographyText = () => {
     const { t } = useLanguage()
     const profileId = useProfile().id
     const links = {
@@ -49,13 +29,15 @@ export const ProfileBiography = () => {
         trunk: <AffiliationLink href="https://github.com/trunk-rs/trunk" icon={affiliationIcon("wasm")} />,
         linebender: <AffiliationLink href="https://linebender.org/" icon={affiliationIcon("linebender")} />,
         mcp: <AffiliationLink href="https://github.com/modelcontextprotocol" icon={affiliationIcon("mcp")} />,
-        blue: <CompanyLink href={companies.blue.href} />,
-        nominal: <CompanyLink href={companies.nominal.href} />,
+        blue: <AffiliationLink href="https://www.blueorigin.com/" icon={<span className="blue-origin-icon" />} />,
+        nominal: <AffiliationLink href="https://nominal.io/" icon={<span className="nominal-icon" />} />,
         uf: <a href="https://www.ufl.edu/" target="_blank" rel="noopener noreferrer" />,
     }
-    return (
-        <p className="biography">
-            <Trans t={t} i18nKey={`home.biographies.${profileId}.introduction`} components={links} />
-        </p>
-    )
+    return <Trans t={t} i18nKey={`home.biographies.${profileId}.introduction`} components={links} />
 }
+
+export const ProfileBiography = () => (
+    <p className="biography">
+        <BiographyText />
+    </p>
+)

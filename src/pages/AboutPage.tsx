@@ -1,4 +1,4 @@
-import { CompanyLink } from "@/components/ProfileBiography"
+import { BiographyText } from "@/components/ProfileBiography"
 import { MarkdownReadingLayout } from "@/components/MarkdownReadingLayout"
 import { ProfileFooter } from "@/components/ProfileFooter"
 import { PageMetadata } from "@/components/PageMetadata"
@@ -36,6 +36,30 @@ export const AboutPage = () => {
                 introductionId="status"
                 components={{
                     p: ({ children }) => {
+                        if (typeof children === "string" && children.endsWith("::biography"))
+                            return (
+                                <p>
+                                    {children.slice(0, -"::biography".length)}
+                                    <BiographyText />
+                                </p>
+                            )
+                        if (children === "::portrait")
+                            return (
+                                <figure className="my-6 flex w-fit flex-col items-center gap-2">
+                                    <img
+                                        src={profile.image}
+                                        srcSet={profile.imageSrcSet}
+                                        sizes="160px"
+                                        width={160}
+                                        height={160}
+                                        className="rounded-full"
+                                        alt=""
+                                    />
+                                    <figcaption className="text-sm text-muted-foreground">
+                                        {profile.fullName}
+                                    </figcaption>
+                                </figure>
+                            )
                         if (children === "::identity")
                             return (
                                 <table className="identity-table">
@@ -88,7 +112,11 @@ export const AboutPage = () => {
                         if (href === "blog") return <a href={navigation.blog ?? "/blog/"}>{children}</a>
                         if (href === "how-i-work" && navigation.howIWork)
                             return <Link to={navigation.howIWork}>{children}</Link>
-                        return <CompanyLink href={href ?? ""}>{children}</CompanyLink>
+                        return (
+                            <a href={href} target="_blank" rel="noopener noreferrer">
+                                {children}
+                            </a>
+                        )
                     },
                 }}
             />
