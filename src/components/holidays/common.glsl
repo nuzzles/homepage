@@ -1,13 +1,11 @@
 #version 300 es
 precision highp float;
-uniform sampler2D logos;
 uniform vec2 size;
 uniform float time;
 uniform vec4 copyBounds;
 in vec2 uv;
 out vec4 color;
 
-vec3 paint(vec2 p);
 float disk(float distance, float radius) {
     return 1. - smoothstep(radius - .8, radius + .8, distance);
 }
@@ -23,21 +21,11 @@ vec2 tile(vec2 p, float pitch, out float seed) {
     return (fract(g) - .5) * pitch;
 }
 
+vec3 paint(vec2 p, float strength);
 void main() {
     vec2 p = uv * size;
-    vec3 bg = paint(p);
-    float seed;
-    vec2 q = tile(p + vec2(time * 7., 0.), 156., seed);
-    q.y += 22. * sin(seed + time * .4);
-    vec2 local = clamp(q / 39. + .5, 0., 1.);
-    float index = mod(floor(seed), 7.);
-    float logo = texture(logos, vec2((index + local.x) / 7., local.y)).a;
-    vec2 center = .5 * (copyBounds.xy + copyBounds.zw);
-    vec2 offset = (p - center) / (.6 * (copyBounds.zw - copyBounds.xy) + 80.);
-    float wash = exp(-dot(offset, offset));
-    vec3 rgb = mix(bg, vec3(.18,.19,.29), logo * (.23 - .19 * wash));
-    rgb = mix(rgb, vec3(.97,.96,.93), .18 * wash);
-    // Keep even the darkest overlapping marks light enough for foreground text.
-    rgb += max(.60 - dot(rgb, vec3(.2126,.7152,.0722)), 0.);
-    color = vec4(rgb, 1.);
+    // Keep animated motifs faint beneath the copy and keyboard focus outlines.
+    vec2 edge = max(copyBounds.xy - p, p - copyBounds.zw);
+    float strength = mix(.16, 1., smoothstep(16., 120., max(edge.x, edge.y)));
+    color = vec4(paint(p, strength), 1.);
 }

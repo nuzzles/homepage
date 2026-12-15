@@ -5,6 +5,8 @@
         "otherDays": "Le reste de l’année",
         "previous": "Décor précédent",
         "next": "Décor suivant",
+        "pauseMotion": "Mettre les animations en pause",
+        "resumeMotion": "Reprendre les animations",
         "play": "Lire",
         "pause": "Pause",
         "show": "Voir l’accueil",

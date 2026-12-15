@@ -1,5 +1,3 @@
-import { useEffect, useState } from "react"
-
 export const holidays = ["easter", "pride", "pink", "halloween", "thanksgiving", "christmas"] as const
 export type Holiday = (typeof holidays)[number]
 
@@ -39,26 +37,4 @@ export function activeHolidays(date: Date) {
             return today >= start && today <= end
         })
         .reverse()
-}
-
-export function useHolidays(enabled: boolean) {
-    const [today, setToday] = useState(() => new Date())
-    useEffect(() => {
-        if (!enabled) return
-        let timer: number
-        function refresh() {
-            const now = new Date()
-            setToday(now)
-            const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
-            window.clearTimeout(timer)
-            timer = window.setTimeout(refresh, midnight.getTime() - now.getTime())
-        }
-        refresh()
-        document.addEventListener("visibilitychange", refresh)
-        return () => {
-            window.clearTimeout(timer)
-            document.removeEventListener("visibilitychange", refresh)
-        }
-    }, [enabled])
-    return enabled ? activeHolidays(today) : []
 }

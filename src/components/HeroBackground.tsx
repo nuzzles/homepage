@@ -56,12 +56,16 @@ export function HeroBackground({ holiday, paused = false }: { holiday?: Holiday;
         if (!gl) return
         let cancelled = false
         let clean: (() => void) | undefined
+        // Clear the previous theme before switching between light and dark copy.
+        gl.clear(gl.COLOR_BUFFER_BIT)
         if (holiday) {
             void import("./holidays/shader")
                 .then((module) => module.loadShader(holiday))
-                .catch(() => fragment)
                 .then((source) => {
                     if (!cancelled) clean = render(canvas, gl, source, paused, seconds)
+                })
+                .catch(() => {
+                    /* Use the theme's solid fallback. */
                 })
         } else clean = render(canvas, gl, fragment, paused, seconds)
         return () => {
@@ -158,19 +162,24 @@ function render(
     resize.observe(canvas)
     if (copy) resize.observe(copy)
     motion.addEventListener("change", update)
-    void logoTexture()
-        .then((atlas) => {
-            if (disposed) return
-            gl.bindTexture(gl.TEXTURE_2D, texture)
-            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlas)
-            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
-            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
-            ready = true
-            update()
-        })
-        .catch(() => {
-            /* The hero retains its solid background if an asset is unavailable. */
-        })
+    if (gl.getUniformLocation(program, "logos") === null) {
+        ready = true
+        update()
+    } else {
+        void logoTexture()
+            .then((atlas) => {
+                if (disposed) return
+                gl.bindTexture(gl.TEXTURE_2D, texture)
+                gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlas)
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+                ready = true
+                update()
+            })
+            .catch(() => {
+                /* The hero retains its solid background if an asset is unavailable. */
+            })
+    }
     return () => {
         disposed = true
         cancelAnimationFrame(frame)

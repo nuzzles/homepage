@@ -581,6 +581,35 @@ html[data-navigating]::before {
     /* Keep the overhanging fingers above positioned action buttons. */
     z-index: 1;
 }
+@media (prefers-reduced-motion: no-preference) {
+    .portfolio-page .profile-hero:has(.hero-motion) {
+        padding-block-start: max(56px, var(--page-banner-padding));
+    }
+}
+.profile-hero .hero-motion {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    width: 44px;
+    height: 44px;
+    --focus-outline-offset: -3px;
+    background: var(--card);
+    border-radius: 0;
+    border-end-start-radius: var(--control-radius);
+    color: var(--foreground);
+    --focus-ring: var(--accent-ink);
+}
+.profile-hero .hero-motion:hover {
+    background: var(--muted);
+}
+.profile-hero[data-paused="true"] .portrait-art * {
+    animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+    .profile-hero .hero-motion {
+        display: none;
+    }
+}
 .hero-background {
     position: absolute;
     inset: 0;
@@ -828,7 +857,7 @@ html[data-navigating]::before {
 }
 .portrait-glint {
     position: absolute;
-    left: 53.33%;
+    left: 54.55%;
     top: 43.45%;
     translate: -50% -50%;
     width: 5.5%;
@@ -851,7 +880,7 @@ html[data-navigating]::before {
     );
 }
 .portrait-glint + .portrait-glint {
-    left: 81.67%;
+    left: 80.45%;
     top: 37.14%;
     animation-delay: 180ms;
 }
@@ -1951,6 +1980,23 @@ html[data-navigating]::before {
     font-size: var(--type-sm);
 }
 
+.portfolio-page .profile-hero[data-theme="halloween"] {
+    background: var(--holiday-plum);
+    --focus-ring: var(--primary-foreground);
+}
+.profile-hero[data-theme="halloween"] .hero-copy {
+    --foreground: var(--primary-foreground);
+    --primary: var(--primary-foreground);
+    color: var(--foreground);
+}
+.profile-hero[data-theme="halloween"] .affiliation-icon img {
+    filter: invert(1);
+}
+.profile-hero[data-theme="halloween"] .marker-underline {
+    background-image: none;
+    text-decoration: underline var(--accent-yellow) 0.065em;
+    text-underline-offset: 0.12em;
+}
 .holiday-controls {
     display: flex;
     align-items: center;

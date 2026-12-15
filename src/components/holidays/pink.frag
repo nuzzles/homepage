@@ -1,14 +1,31 @@
-vec3 paint(vec2 p) {
+// Satin bands with a rolled highlight, a darker selvedge and square-cut tails.
+vec3 satin(float across, float along) {
+    float shine = .48 + .24 * cos(along * .17) + .18 * cos(across*.49 + along*.08);
+    shine -= .24 * smoothstep(4.,6.,abs(across));
+    return mix(vec3(.68,.031,.30), vec3(1.,.61,.79), shine);
+}
+
+vec3 paint(vec2 p, float strength) {
     float silk = uv.y + .16 * sin(uv.x * 6. + time * .36);
-    vec3 bg = mix(vec3(1.,.95,.96), vec3(1.,.72,.82), .5 + .5 * sin(silk * 9.));
+    vec3 bg = mix(vec3(1.,.96,.96), vec3(1.,.78,.86), .5 + .5 * sin(silk * 9.));
     float seed;
-    vec2 q = tile(p + vec2(0., time * 7.), 195., seed);
-    q = turn(.22 * sin(time * .5 + seed)) * q;
-    // A folded ribbon with one tail crossing in front of the other.
-    float loop = abs(length(vec2(q.x,(q.y + 18.) * .83)) - 14.);
-    float left = abs(q.x + .58 * (q.y - 6.));
-    float right = abs(q.x - .58 * (q.y - 6.));
-    float d = q.y < -18. ? loop : min(left,right);
-    float edge = max(d - 4., q.y - 36. + .45 * mod(abs(q.x), 8.));
-    return mix(bg, mix(vec3(.94,.39,.6), vec3(.81,.17,.46), disk(right,4.)), .55 * disk(edge,0.));
+    vec2 q = tile(p + vec2(0., time * 7.), 184., seed);
+    q += vec2(19.*sin(seed),24.*cos(seed));
+    q = turn(.2 * sin(time * .5 + seed)) * q / (1. + .17*cos(seed));
+    q.y -= 3.;
+    // The two straight tails meet the loop at its tangents.
+    vec2 v = q + vec2(0.,18.);
+    float radial = length(v) - 15.;
+    float loop = abs(radial) - 5.8;
+    if (v.y < 7.5) return mix(bg,satin(radial,v.y-7.5),strength*disk(loop,0.));
+    vec2 tangentPoint = vec2(12.99,7.5);
+    for (int i=0; i<2; i++) {
+        vec2 tail = turn(.523599) * (v - tangentPoint);
+        float d = max(abs(tail.x) - 5.8, tail.y - 54.);
+        vec3 cloth = satin(tail.x,tail.y);
+        if (i==0) cloth *= .76 + .24*smoothstep(4.,15.,abs(tail.y-29.));
+        bg = mix(bg,cloth,strength*disk(d,0.));
+        v.x = -v.x;
+    }
+    return bg;
 }

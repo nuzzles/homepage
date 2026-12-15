@@ -11,6 +11,10 @@
         "holidayPreview": { "path": "/holidays" },
         "heroIllustration": {
             "src": "/images/couple-portrait.webp",
+            "seasonal": {
+                "christmas": "/images/couple-christmas.webp",
+                "halloween": "/images/couple-halloween.webp"
+            },
             "altKey": "home.couplePortrait",
             "waves": {
                 "spencer": "/images/spencer-wave-grid.webp",

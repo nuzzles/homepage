@@ -1,5 +1,8 @@
-import type { ReactNode } from "react"
-import { useHolidays, type Holiday } from "@/holidays"
+import { useState, type ReactNode } from "react"
+import { Pause, Play } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { useHolidays } from "@/hooks/useHolidays"
+import type { Holiday } from "@/holidays"
 import { HeroBackground } from "@/components/HeroBackground"
 import { ProfileFooter } from "@/components/ProfileFooter"
 import { Trans } from "react-i18next"
@@ -22,6 +25,8 @@ export const HomePage = ({ preview }: { preview?: Preview }) => {
     const { t, routePrefix, localizedPath } = useLanguage()
     const profile = useProfile()
     const hasLatestPosts = profile.id === "spencer"
+    const [motionPaused, setMotionPaused] = useState(false)
+    const paused = preview?.paused ?? motionPaused
     const scheduled = useHolidays(hasLatestPosts && !preview)
     const active = preview?.active ?? scheduled
     const profileBaseUrl = profile.canonicalUrl
@@ -65,8 +70,24 @@ export const HomePage = ({ preview }: { preview?: Preview }) => {
                         {t("holiday.messages." + name)}
                     </p>
                 ))}
-                <section className="profile-hero" data-isolated={preview?.isolated}>
-                    {profile.id === "spencer" && <HeroBackground holiday={active[0]} paused={preview?.paused} />}
+                <section
+                    className="profile-hero"
+                    data-theme={active[0]}
+                    data-paused={paused}
+                    data-isolated={preview?.isolated}
+                >
+                    {profile.id === "spencer" && <HeroBackground holiday={active[0]} paused={paused} />}
+                    {hasLatestPosts && !preview && (
+                        <Button
+                            className="hero-motion"
+                            variant="ghost"
+                            size="icon"
+                            aria-label={t(paused ? "holiday.resumeMotion" : "holiday.pauseMotion")}
+                            onClick={() => setMotionPaused(!motionPaused)}
+                        >
+                            {paused ? <Play /> : <Pause />}
+                        </Button>
+                    )}
                     <div className="hero-copy min-w-0">
                         <h1 className="hero-title">
                             <span>
@@ -92,7 +113,7 @@ export const HomePage = ({ preview }: { preview?: Preview }) => {
                             </p>
                         )}
                     </div>
-                    <ProfilePortrait />
+                    <ProfilePortrait holiday={active[0]} />
                 </section>
                 <ProfileActions />
                 {hasLatestPosts && <LatestPosts />}

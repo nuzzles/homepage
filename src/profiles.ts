@@ -1,3 +1,4 @@
+import type { Holiday } from "./holidays"
 import rawConfig from "../profiles.json" with { type: "json" }
 
 export type SocialKind = "linkedin" | "github"
@@ -78,7 +79,12 @@ export interface ProfileConfig {
     footerBackToTop: boolean
     primaryInfrastructure?: boolean
     hostnames: Record<DeploymentEnvironment, string>
-    heroIllustration?: { src: string; altKey: string; waves: Record<"spencer" | "sara", string> }
+    heroIllustration?: {
+        seasonal?: Partial<Record<Holiday, string>>
+        src: string
+        altKey: string
+        waves: Record<"spencer" | "sara", string>
+    }
     image: string
     imageSrcSet: string
     encodedEmail: string

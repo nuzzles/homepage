@@ -5,6 +5,8 @@
         "otherDays": "All other days",
         "previous": "Previous background",
         "next": "Next background",
+        "pauseMotion": "Pause animations",
+        "resumeMotion": "Resume animations",
         "play": "Play",
         "pause": "Pause",
         "show": "Show homepage",

@@ -1,3 +1,4 @@
+import type { Holiday } from "@/holidays"
 import { advance, greetHand, idle, pose } from "./portraitMotion"
 import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
@@ -51,7 +52,7 @@ function PortraitWave({ src, person, selected }: { src: string; person: Person; 
     )
 }
 
-function CouplePortrait({ illustration }: { illustration: Illustration }) {
+function CouplePortrait({ illustration, holiday }: { illustration: Illustration; holiday?: Holiday }) {
     const { t } = useLanguage()
     const [active, setActive] = useState<Person | null>(null)
     const [reduced, setReduced] = useState(false)
@@ -72,7 +73,7 @@ function CouplePortrait({ illustration }: { illustration: Illustration }) {
         <figure className="profile-portrait portrait-illustration">
             <div className="portrait-art">
                 <img
-                    src={illustration.src}
+                    src={(holiday && illustration.seasonal?.[holiday]) ?? illustration.src}
                     alt={t(illustration.altKey)}
                     width={1200}
                     height={840}
@@ -142,9 +143,9 @@ function CouplePortrait({ illustration }: { illustration: Illustration }) {
     )
 }
 
-export const ProfilePortrait = () => {
+export const ProfilePortrait = ({ holiday }: { holiday?: Holiday }) => {
     const profile = useProfile()
-    if (profile.heroIllustration) return <CouplePortrait illustration={profile.heroIllustration} />
+    if (profile.heroIllustration) return <CouplePortrait illustration={profile.heroIllustration} holiday={holiday} />
 
     return (
         <figure className="profile-portrait">
