@@ -783,7 +783,8 @@ html[data-navigating]::before {
         grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     }
     .profile-portrait.portrait-illustration {
-        width: min(calc(100% + var(--page-gutter) * 0.6), 48rem);
+        /* Keep the 52px fingertip overhang in the 1200px artwork clear of centered labels. */
+        width: min(calc(100% + var(--page-gutter) * 0.6), 30rem);
         justify-self: start;
     }
 }
@@ -1485,12 +1486,6 @@ html[data-navigating]::before {
 @media (max-width: 900px) {
     .action-strip .social-bar-action {
         min-height: 3.75rem;
-    }
-}
-/* Leave room for the fingertips without growing the single-row bar. */
-@media (min-width: 1100px) {
-    .profile-hero:has(.portrait-illustration) + .action-strip .social-bar-action {
-        padding-block: var(--space-6) 0;
     }
 }
 .action-strip .social-strip a {
