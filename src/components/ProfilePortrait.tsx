@@ -1,3 +1,4 @@
+import { portraitSizes, portraitSources } from "@/portraitImage"
 import type { Holiday } from "@/holidays"
 import { advance, greetHand, idle, pose } from "./portraitMotion"
 import { useEffect, useRef, useState } from "react"
@@ -64,6 +65,8 @@ function CouplePortrait({ illustration, holiday }: { illustration: Illustration;
         return () => media?.removeEventListener?.("change", update)
     }, [])
 
+    const src = (holiday && illustration.seasonal?.[holiday]) ?? illustration.src
+
     function greet(person: Person) {
         setActive(person)
         setReduced(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false)
@@ -73,7 +76,9 @@ function CouplePortrait({ illustration, holiday }: { illustration: Illustration;
         <figure className="profile-portrait portrait-illustration">
             <div className="portrait-art">
                 <img
-                    src={(holiday && illustration.seasonal?.[holiday]) ?? illustration.src}
+                    src={src}
+                    srcSet={portraitSources(src)}
+                    sizes={portraitSizes}
                     alt={t(illustration.altKey)}
                     width={1200}
                     height={holiday === "christmas" ? 960 : 840}

@@ -3,6 +3,7 @@ import { ExternalLink } from "lucide-react"
 import { useHolidays } from "@/hooks/useHolidays"
 import type { Holiday } from "@/holidays"
 import { HeroBackground } from "@/components/HeroBackground"
+import { AfterHydration } from "@/components/AfterHydration"
 import { ProfileFooter } from "@/components/ProfileFooter"
 import { Trans } from "react-i18next"
 import { LatestPosts } from "@/components/LatestPosts"
@@ -16,19 +17,19 @@ import { ProjectsSection } from "@/components/ProjectsSection"
 import { useLanguage } from "@/hooks/useLanguage"
 import { useProfile } from "@/hooks/useProfile"
 import { usePageAnchor } from "@/hooks/usePageAnchor"
-import { getProfileHomePath } from "@/profiles"
+import { useProfileNavigation } from "@/hooks/useProfileNavigation"
 
 type Preview = { active: Holiday | undefined; controls: ReactNode; isolated: boolean }
-export const HomePage = ({ preview }: { preview?: Preview }) => {
+export const HomePage = ({ preview, holiday }: { preview?: Preview; holiday?: Holiday }) => {
     usePageAnchor()
-    const { t, routePrefix, localizedPath } = useLanguage()
+    const { t, routePrefix } = useLanguage()
     const profile = useProfile()
     const hasLatestPosts = profile.id === "spencer"
     const scheduled = useHolidays(hasLatestPosts && !preview)
-    const active = preview?.active ?? scheduled
+    const active = typeof window === "undefined" ? holiday : (preview?.active ?? scheduled)
     const profileBaseUrl = profile.canonicalUrl
     const canonicalUrl = `${profileBaseUrl}${routePrefix}/`
-    const base = getProfileHomePath(window.location.hostname, profile.id).replace(/\/$/, "")
+    const { about } = useProfileNavigation()
     const meta = (key: string) => t(`${profile.metaKey}.${key}`)
     return (
         <>
@@ -95,22 +96,20 @@ export const HomePage = ({ preview }: { preview?: Preview }) => {
                             </span>
                         </h1>
                         <ProfileBiography />
-                        {profile.about && (
+                        {about && (
                             <p className="about-link">
-                                <Trans
-                                    t={t}
-                                    i18nKey="home.moreAbout"
-                                    components={{ about: <a href={localizedPath(`${base}${profile.about.path}`)} /> }}
-                                />
+                                <Trans t={t} i18nKey="home.moreAbout" components={{ about: <a href={about} /> }} />
                             </p>
                         )}
                     </div>
                     <ProfilePortrait holiday={active} />
                 </section>
                 <ProfileActions />
-                {hasLatestPosts && <LatestPosts />}
-                <ProjectsSection />
-                <ProfileFooter compact={!hasLatestPosts && !profile.projects?.length} />
+                <AfterHydration>
+                    {hasLatestPosts && <LatestPosts />}
+                    <ProjectsSection />
+                    <ProfileFooter compact={!hasLatestPosts && !profile.projects?.length} />
+                </AfterHydration>
             </article>
         </>
     )

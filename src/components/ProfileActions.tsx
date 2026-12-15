@@ -7,12 +7,12 @@ import { SocialBarAction } from "@/components/SocialBarAction"
 import { EmailDialog } from "@/components/EmailDialog"
 import { useProfile } from "@/hooks/useProfile"
 import { useLanguage } from "@/hooks/useLanguage"
-import { getProfileHomePath } from "@/profiles"
+import { useProfileNavigation } from "@/hooks/useProfileNavigation"
 
 export const ProfileActions = () => {
     const profile = useProfile()
-    const { t, localizedPath } = useLanguage()
-    const base = getProfileHomePath(window.location.hostname, profile.id).replace(/\/$/, "")
+    const { t } = useLanguage()
+    const { resumePath } = useProfileNavigation()
     return (
         <div className="profile-actions action-strip">
             <ProfileSocials actionBar />
@@ -26,7 +26,7 @@ export const ProfileActions = () => {
                 </SocialBarAction>
             )}
             <SocialBarAction asChild>
-                <Link className="resume-action" to={localizedPath(`${base}/resume`)}>
+                <Link className="resume-action" to={resumePath}>
                     <FontAwesomeIcon icon={faFilePdf} aria-hidden="true" />
                     {t("home.resume")}
                 </Link>

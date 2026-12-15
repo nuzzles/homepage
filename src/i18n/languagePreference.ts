@@ -1,5 +1,5 @@
-import { languageConfig } from "@/i18n/i18n"
-import type { SupportedLanguage } from "@/i18n/i18n"
+import { languageConfig } from "./languages"
+import type { SupportedLanguage } from "./languages"
 
 const PREFERENCE_NAME = "preferredLanguage"
 const ONE_YEAR_IN_SECONDS = 60 * 60 * 24 * 365
