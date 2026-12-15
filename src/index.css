@@ -729,6 +729,7 @@ html[data-navigating]::before {
     filter: drop-shadow(var(--shadow-soft));
 }
 .profile-portrait.portrait-illustration {
+    filter: none;
     width: min(100%, 28rem);
     align-self: end;
     margin-block: 0 calc(-1 * var(--page-banner-padding));

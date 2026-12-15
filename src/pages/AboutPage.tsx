@@ -7,7 +7,6 @@ import { ProfileHeader } from "@/components/ProfileHeader"
 import { EmailDialog } from "@/components/EmailDialog"
 import { Button } from "@/components/ui/button"
 import { ExternalLink } from "lucide-react"
-import { ProfileBiography } from "@/components/ProfileBiography"
 import { useLanguage } from "@/hooks/useLanguage"
 import { getIdentityAccounts } from "@/profiles"
 import { useProfile } from "@/hooks/useProfile"
@@ -35,7 +34,6 @@ export const AboutPage = () => {
                 sections={sections}
                 components={{
                     p: ({ children }) => {
-                        if (children === "::biography") return <ProfileBiography />
                         if (children === "::identity")
                             return (
                                 <table className="identity-table">
