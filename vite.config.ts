@@ -7,6 +7,7 @@ import { notFoundDocument } from "./src/notFoundDocument.ts"
 import { getRobotsTxt, getSitemapXml, getStaticSiteMetadata, isBuildSite, type BuildSite } from "./src/siteMetadata.ts"
 import { getProfile, PROFILE_CARD_IMAGE_SIZES, PROFILE_ENTRIES, PROFILE_HERO_IMAGE_SIZES } from "./src/profiles.ts"
 
+import { holidayWindow } from "./src/holidays.ts"
 import { searchDev } from "./scripts/search-dev.ts"
 
 const meta = (name: string, content: string): HtmlTagDescriptor => ({
@@ -36,7 +37,8 @@ const property = (name: string, content: string): HtmlTagDescriptor => ({
 const sitePlugin = (site: BuildSite, documentSite: BuildSite | "local"): Plugin => {
     const metadata = getStaticSiteMetadata(site)
     const image = `${metadata.baseUrl}/og-banner.png`
-    const profileImages = site === "selector" ? PROFILE_ENTRIES : [getProfile(site)]
+    const illustration = site === "selector" ? undefined : getProfile(site).heroIllustration
+    const profileImages = site === "selector" ? PROFILE_ENTRIES : illustration ? [] : [getProfile(site)]
     const profileImageSizes = site === "selector" ? PROFILE_CARD_IMAGE_SIZES : PROFILE_HERO_IMAGE_SIZES
 
     return {
@@ -80,6 +82,25 @@ const sitePlugin = (site: BuildSite, documentSite: BuildSite | "local"): Plugin 
                     },
                 ]
 
+                if (illustration) {
+                    // Both costumes recur on fixed dates. Start the correct image before React loads.
+                    const costumes = (["halloween", "christmas"] as const).map((theme) => {
+                        const [start, end] = holidayWindow(theme, new Date())
+                        return [start.getMonth(), start.getDate(), end.getDate(), illustration.seasonal?.[theme]]
+                    })
+                    tags.push({
+                        tag: "script",
+                        injectTo: "head",
+                        children: `if (/^[/]((en|fr|fa)[/]?)?$/.test(location.pathname)) {
+                            const today = new Date()
+                            const costume = ${JSON.stringify(costumes)}.find(([month, start, end]) =>
+                                month === today.getMonth() && start <= today.getDate() && today.getDate() <= end)
+                            const portrait = new Image()
+                            portrait.fetchPriority = "high"
+                            portrait.src = costume?.[3] ?? ${JSON.stringify(illustration.src)}
+                        }`,
+                    })
+                }
                 if (metadata.keywords) tags.push(meta("keywords", metadata.keywords))
                 if (metadata.twitterHandle) {
                     tags.push(

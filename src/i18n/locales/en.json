@@ -1,4 +1,30 @@
 {
+    "holiday": {
+        "title": "Holiday previews",
+        "description": "Preview seasonal homepage backgrounds and messages.",
+        "otherDays": "All other days",
+        "previous": "Previous background",
+        "next": "Next background",
+        "show": "Show homepage",
+        "hide": "Background only",
+        "names": {
+            "default": "Default",
+            "easter": "Easter",
+            "pink": "Pink October",
+            "halloween": "Halloween",
+            "thanksgiving": "Thanksgiving",
+            "christmas": "Christmas",
+            "new-year": "New Year’s"
+        },
+        "messages": {
+            "easter": "Happy Easter!",
+            "pink": "Consider donating to breast cancer research this month.",
+            "halloween": "Happy Halloween!",
+            "thanksgiving": "Happy Thanksgiving!",
+            "christmas": "Merry Christmas!",
+            "new-year": "Happy New Year!"
+        }
+    },
     "footer": {
         "calendly": "Calendly",
         "claudeHappy": "Make Claude happy",
@@ -26,6 +52,8 @@
         "personDescription": "PhD neuroscience researcher."
     },
     "home": {
+        "wave": "Wave to {{name}}",
+        "couplePortrait": "Clay figures of Spencer and Sara resting their hands on the buttons below.",
         "sticker": "I'm Spencer.",
         "role": "Software Engineer",
         "saraSticker": "I'm Sara.",
@@ -160,9 +188,6 @@
         },
         "contact": {
             "title": "Contact"
-        },
-        "status": {
-            "title": "Status"
         },
         "disclaimer": {
             "title": "Disclaimer"

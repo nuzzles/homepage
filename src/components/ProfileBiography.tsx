@@ -15,7 +15,7 @@ const AffiliationLink = ({ href, icon, children }: { href: string; icon: ReactNo
 )
 const affiliationIcon = (name: string) => <img src={`/images/affiliations/${name}.svg`} alt="" />
 
-export const ProfileBiography = () => {
+export const BiographyText = () => {
     const { t } = useLanguage()
     const profileId = useProfile().id
     const links = {
@@ -33,9 +33,11 @@ export const ProfileBiography = () => {
         nominal: <AffiliationLink href="https://nominal.io/" icon={<span className="nominal-icon" />} />,
         uf: <a href="https://www.ufl.edu/" target="_blank" rel="noopener noreferrer" />,
     }
-    return (
-        <p className="biography">
-            <Trans t={t} i18nKey={`home.biographies.${profileId}.introduction`} components={links} />
-        </p>
-    )
+    return <Trans t={t} i18nKey={`home.biographies.${profileId}.introduction`} components={links} />
 }
+
+export const ProfileBiography = () => (
+    <p className="biography">
+        <BiographyText />
+    </p>
+)

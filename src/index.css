@@ -576,6 +576,19 @@ html[data-navigating]::before {
 .site-navigation > button {
     margin-inline-start: var(--space-3);
 }
+.profile-hero:has(.hero-background) {
+    position: relative;
+    /* Keep the overhanging fingers above positioned action buttons. */
+    z-index: 1;
+}
+.hero-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
 .portfolio-page .profile-hero {
     background: var(--card);
     padding-block: var(--page-banner-padding);
@@ -727,6 +740,236 @@ html[data-navigating]::before {
     margin-inline: 0;
     justify-self: center;
     filter: drop-shadow(var(--shadow-soft));
+}
+.profile-portrait.portrait-illustration {
+    filter: none;
+    width: min(100%, 28rem);
+    align-self: end;
+    margin-block: 0 calc(-1 * var(--page-banner-padding));
+    /* The shirt hems end at row 740 of the 1200 × 840 render. */
+    aspect-ratio: 1200 / 740;
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+}
+.portrait-art {
+    position: absolute;
+    inset: 0 0 auto;
+    aspect-ratio: 1200 / 840;
+}
+.portrait-art > img {
+    width: 100%;
+    height: auto;
+}
+.portrait-person {
+    position: absolute;
+    inset-block: 1% 0;
+    width: 48%;
+    pointer-events: auto;
+    cursor: default;
+    --focus-outline-offset: -2px;
+}
+.portrait-person[data-person="spencer"] {
+    left: 2%;
+}
+.portrait-person[data-person="sara"] {
+    right: 2%;
+}
+.portrait-person:hover {
+    background: transparent;
+}
+
+@media (min-width: 768px) {
+    .portfolio-page .profile-hero:has(.portrait-illustration) {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+    .profile-portrait.portrait-illustration {
+        width: min(calc(100% + var(--page-gutter) * 0.6), 48rem);
+        justify-self: start;
+    }
+}
+
+/* Each wave covers a 320 × 400 corner of the 1200 × 840 portrait.
+   Feather the inner edges above the shoulders and beside the moving arms. */
+.portrait-wave {
+    display: none;
+    position: absolute;
+    bottom: 0;
+    width: calc(100% * 320 / 1200);
+    height: calc(100% * 400 / 840);
+    overflow: hidden;
+    mask-image: linear-gradient(transparent, black 4%), linear-gradient(var(--wave-edge), transparent, black 7%);
+    mask-composite: intersect;
+}
+.portrait-wave[data-hand="spencer"] {
+    left: 0;
+    clip-path: inset(0 0 0 2%);
+    --wave-edge: to left;
+}
+.portrait-wave[data-hand="sara"] {
+    right: 0;
+    clip-path: inset(0 2% 0 0);
+    --wave-edge: to right;
+}
+.portrait-wave img {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 900%;
+    max-width: none;
+    height: 900%;
+}
+.portrait-heart {
+    position: absolute;
+    top: -4%;
+    left: 46%;
+    width: 11.5%;
+    aspect-ratio: 138 / 114;
+    background: url("/images/portrait-heart.webp") center / contain no-repeat;
+}
+.portrait-glint {
+    position: absolute;
+    left: 57.7%;
+    top: 45.15%;
+    translate: -50% -50%;
+    width: 5.5%;
+    aspect-ratio: 1;
+    opacity: 0;
+    background: white;
+    clip-path: polygon(
+        50% 0,
+        57% 39%,
+        65% 45%,
+        100% 50%,
+        65% 55%,
+        57% 61%,
+        50% 100%,
+        43% 61%,
+        35% 55%,
+        0 50%,
+        35% 45%,
+        43% 39%
+    );
+}
+.portrait-glint + .portrait-glint {
+    left: 84.8%;
+    animation-delay: 180ms;
+}
+@keyframes heart-pop {
+    0%,
+    36%,
+    100% {
+        transform: none;
+    }
+    42% {
+        transform: translate(-5%, -6%) rotate(-8deg) scale(0.96);
+    }
+    50% {
+        transform: translate(10%, -23%) rotate(10deg);
+    }
+    60% {
+        transform: translate(-12%, -46%) rotate(-12deg) scale(1.04);
+    }
+    71.8% {
+        transform: translate(6%, -65%) rotate(6deg) scale(0.92);
+    }
+    73% {
+        transform: translate(3%, -72%) scale(1.24);
+    }
+    73.4% {
+        transform: translate(3%, -72%) scale(0);
+    }
+    87% {
+        transform: translateY(10%) scale(0);
+    }
+    95% {
+        transform: translateY(-3%) scale(1.1);
+    }
+}
+.portrait-burst {
+    display: none;
+}
+@keyframes heart-burst {
+    0%,
+    73% {
+        stroke-dashoffset: 0.5;
+    }
+    75%,
+    100% {
+        stroke-dashoffset: -1.1;
+    }
+}
+@keyframes diamond-glint {
+    0%,
+    91%,
+    100% {
+        transform: scale(0) rotate(-32deg);
+        opacity: 0;
+    }
+    94% {
+        transform: scale(1.15) rotate(0);
+        opacity: 1;
+    }
+    98% {
+        transform: scale(0) rotate(36deg);
+        opacity: 0;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .portrait-heart {
+        animation: heart-pop 5s ease-in-out infinite;
+    }
+    .portrait-burst {
+        position: absolute;
+        left: 52.095%;
+        top: -6.99%;
+        translate: -50% -50%;
+        width: 16%;
+        aspect-ratio: 1;
+        display: block;
+        fill: none;
+        stroke: var(--danger);
+        stroke-width: 3;
+        stroke-linecap: round;
+    }
+    .portrait-burst path {
+        stroke-dasharray: 0.36 2;
+        animation: heart-burst 5s ease-out infinite backwards;
+    }
+    .portrait-burst path:nth-child(even) {
+        stroke: var(--highlight);
+        stroke-width: 5;
+        stroke-dasharray: 0.14 2;
+        animation-delay: 16ms;
+    }
+    .portrait-burst path:nth-child(3n) {
+        stroke-width: 4;
+        stroke-dasharray: 0.25 2;
+        animation-delay: 6ms;
+    }
+    .portrait-glint {
+        animation: diamond-glint 10s ease-in-out infinite;
+    }
+    .portrait-art:has([data-hand="spencer"][data-moving="true"]) {
+        --left-cut: 24.5%;
+    }
+    .portrait-art:has([data-hand="sara"][data-moving="true"]) {
+        --right-cut: 75.5%;
+    }
+    .portrait-art > img {
+        clip-path: polygon(
+            0 0,
+            100% 0,
+            100% var(--wave-cut, 54.3%),
+            var(--right-cut, 100%) var(--wave-cut, 54.3%),
+            var(--right-cut, 100%) 100%,
+            var(--left-cut, 0%) 100%,
+            var(--left-cut, 0%) var(--wave-cut, 54.3%),
+            0 var(--wave-cut, 54.3%)
+        );
+    }
+    .portrait-wave[data-moving="true"] {
+        display: block;
+    }
 }
 .portrait-photo {
     position: relative;
@@ -1078,7 +1321,7 @@ html[data-navigating]::before {
     .hero-copy {
         animation: hero-arrive 550ms ease-out both;
     }
-    .profile-portrait {
+    .profile-portrait:not(.portrait-illustration) {
         animation: hero-arrive 600ms 80ms ease-out both;
     }
     .portrait-photo::after {
@@ -1239,6 +1482,10 @@ html[data-navigating]::before {
     font-weight: 500;
     border-radius: 0;
     box-shadow: none;
+}
+/* Keep the labels clear of the fingertips as the portrait grows. */
+.profile-hero:has(.portrait-illustration) + .action-strip .social-bar-action {
+    min-height: clamp(72px, 6vw, 96px);
 }
 .action-strip .social-strip a {
     border-inline-start: 1px solid var(--color-border);
@@ -1701,4 +1948,122 @@ html[data-navigating]::before {
     grid-column: 1/-1;
     color: var(--muted-foreground);
     font-size: var(--type-sm);
+}
+
+.portfolio-page .profile-hero:is([data-theme="halloween"], [data-theme="new-year"]) {
+    background: var(--holiday-plum);
+    --focus-ring: var(--primary-foreground);
+}
+.profile-hero:is([data-theme="halloween"], [data-theme="new-year"]) .hero-copy {
+    --foreground: var(--primary-foreground);
+    --primary: var(--primary-foreground);
+    color: var(--foreground);
+}
+.profile-hero:is([data-theme="halloween"], [data-theme="new-year"]) .affiliation-icon img {
+    filter: invert(1);
+}
+/* The Christmas render adds 120 rows above the same 1200 × 840 pose.
+   Anchor the wave masks and glints to the original frame. */
+.profile-hero[data-theme="christmas"] .portrait-illustration {
+    aspect-ratio: 1200 / 860;
+}
+.profile-hero[data-theme="christmas"] .portrait-art {
+    top: calc(100% * 120 / 860);
+}
+.profile-hero[data-theme="christmas"] .portrait-art > img {
+    position: absolute;
+    bottom: 0;
+    --wave-cut: 60%;
+}
+.profile-hero[data-theme="pink"] {
+    --marker-art: var(--pink-marker-art);
+}
+.profile-hero[data-theme="halloween"] {
+    --marker-art: var(--halloween-marker-art);
+}
+.profile-hero[data-theme="thanksgiving"] {
+    --marker-art: var(--thanksgiving-marker-art);
+}
+.profile-hero[data-theme="easter"] {
+    --marker-art: var(--easter-marker-art);
+}
+.profile-hero[data-theme="christmas"] {
+    --marker-art: var(--christmas-marker-art);
+}
+.profile-hero[data-theme="new-year"] {
+    --marker-art: var(--new-year-marker-art);
+}
+.profile-hero[data-theme="christmas"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: clamp(96px, 10vw, 168px);
+    background: url("/images/snowdrifts.webp") center bottom / max(960px, 100%) 100% no-repeat;
+    pointer-events: none;
+    z-index: -1;
+}
+.holiday-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: var(--space-4) var(--page-gutter);
+    gap: var(--space-3);
+    font-size: var(--type-sm);
+    border-block-end: 1px solid var(--border-color);
+}
+.holiday-controls select {
+    background: var(--background);
+    min-width: 0;
+    min-height: var(--control-height);
+    padding-inline: var(--space-2);
+    border: 1px solid var(--input-border);
+    border-radius: var(--control-radius);
+}
+.holiday-controls button {
+    flex-shrink: 0;
+}
+.profile-hero[data-isolated="true"] > :not(.hero-background) {
+    visibility: hidden;
+}
+.holiday-banner {
+    margin: 0;
+    padding: var(--space-2) var(--page-gutter);
+    text-align: center;
+    text-wrap: balance;
+    font-size: var(--type-sm);
+    font-weight: 600;
+    background: var(--primary);
+    color: var(--primary-foreground);
+}
+.holiday-banner[data-holiday="pink"] {
+    padding: 0;
+    background: var(--holiday-rose);
+}
+.holiday-banner a {
+    --focus-ring: var(--primary-foreground);
+    --focus-outline-offset: -3px;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: var(--space-2) var(--page-gutter);
+    color: inherit;
+    text-decoration: none;
+}
+.holiday-banner a svg {
+    display: inline;
+    vertical-align: -0.15em;
+}
+.holiday-banner[data-holiday="halloween"] {
+    background: var(--holiday-orange);
+    color: var(--foreground);
+}
+.holiday-banner[data-holiday="thanksgiving"] {
+    background: var(--accent-ink);
+}
+.holiday-banner[data-holiday="christmas"] {
+    background: var(--holiday-cranberry);
+}
+.holiday-banner[data-holiday="easter"] {
+    background: var(--holiday-pine);
 }

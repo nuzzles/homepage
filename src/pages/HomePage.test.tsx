@@ -46,6 +46,24 @@ const button = (name: string) => [...container.querySelectorAll("button")].find(
 const reveal = async () => act(async () => button("Reveal email").click())
 
 describe("profile controls", () => {
+    it("waves only the selected hand and keeps names available with reduced motion", async () => {
+        const motion = { matches: false }
+        vi.stubGlobal("matchMedia", () => motion)
+        const waveTo = (name: string) =>
+            act(async () => container.querySelector<HTMLButtonElement>(`button[aria-label="Wave to ${name}"]`)!.click())
+        const strip = () => container.querySelector(".portrait-wave img")
+        expect(strip()).toBeNull()
+        await waveTo("Spencer")
+        expect(strip()?.getAttribute("src")).toBe("/images/spencer-wave-grid.webp")
+        await waveTo("Sara")
+        expect(strip()?.getAttribute("src")).toBe("/images/sara-wave-grid.webp")
+        expect(document.querySelector('[role="tooltip"]')?.textContent).toBe("Sara")
+        motion.matches = true
+        await waveTo("Spencer")
+        expect(document.querySelector('[role="tooltip"]')?.textContent).toBe("Spencer")
+        expect(strip()).toBeNull()
+    })
+
     it("opens a labeled email dialog with compose and copy actions, and closes with Escape", async () => {
         await reveal()
         const dialog = document.querySelector('[role="dialog"]')!
@@ -128,5 +146,34 @@ describe("profile controls", () => {
         for (const link of container.querySelectorAll(".latest-section a")) {
             expect(link.getAttribute("target")).toBeNull()
         }
+    })
+})
+
+describe("holiday previews", () => {
+    it("keeps previews unlisted and shows only the selected October banner", async () => {
+        expect(container.querySelector('a[href*="holidays"]')).toBeNull()
+        window.history.pushState({}, "", "/en/spencer/holidays?theme=halloween")
+        await act(async () => {
+            window.dispatchEvent(new PopStateEvent("popstate"))
+            await vi.dynamicImportSettled()
+        })
+        await act(() => vi.dynamicImportSettled())
+        const banners = () =>
+            Array.from(container.querySelectorAll<HTMLElement>(".holiday-banner"), (el) => el.dataset.holiday)
+        expect(banners()).toEqual(["halloween"])
+        const previous = container.querySelector<HTMLButtonElement>(
+            '.holiday-controls button[aria-label="Previous background"]'
+        )!
+        await act(async () => previous.click())
+        expect(window.location.search).toBe("?theme=pink")
+        expect(banners()).toEqual(["pink"])
+        const donation = container.querySelector<HTMLAnchorElement>(".holiday-banner a")
+        expect(donation?.href).toBe("https://www.bcrf.org/")
+        expect(donation?.target).toBe("_blank")
+        expect(donation?.relList.contains("noopener")).toBe(true)
+        expect(donation?.querySelector("svg")).not.toBeNull()
+        expect(donation?.textContent).toContain("Consider donating to breast cancer research this month.")
+        await act(async () => button("Background only").click())
+        expect(container.querySelector(".profile-hero")?.getAttribute("data-isolated")).toBe("true")
     })
 })

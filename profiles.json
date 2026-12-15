@@ -8,6 +8,19 @@
             "stg": "spencer-stg.imbleau.com",
             "prod": "spencer.imbleau.com"
         },
+        "holidayPreview": { "path": "/holidays" },
+        "heroIllustration": {
+            "src": "/images/couple-portrait.webp",
+            "seasonal": {
+                "christmas": "/images/couple-christmas.webp",
+                "halloween": "/images/couple-halloween.webp"
+            },
+            "altKey": "home.couplePortrait",
+            "waves": {
+                "spencer": "/images/spencer-wave-grid.webp",
+                "sara": "/images/sara-wave-grid.webp"
+            }
+        },
         "image": "/images/me.webp",
         "imageSrcSet": "/images/me-384.webp 384w, /images/me-640.webp 640w, /images/me-768.webp 768w, /images/me-800.webp 800w, /images/me.webp 1024w",
         "encodedEmail": "c3BlbmNlckBpbWJsZWF1LmNvbQ==",

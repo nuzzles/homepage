@@ -1,4 +1,30 @@
 {
+    "holiday": {
+        "title": "Aperçu des fêtes",
+        "description": "Découvrez les décors et les messages de saison de la page d’accueil.",
+        "otherDays": "Le reste de l’année",
+        "previous": "Décor précédent",
+        "next": "Décor suivant",
+        "show": "Voir l’accueil",
+        "hide": "Décor seul",
+        "names": {
+            "default": "Par défaut",
+            "easter": "Pâques",
+            "pink": "Octobre rose",
+            "halloween": "Halloween",
+            "thanksgiving": "Thanksgiving",
+            "christmas": "Noël",
+            "new-year": "Nouvel An"
+        },
+        "messages": {
+            "easter": "Joyeuses Pâques !",
+            "pink": "Ce mois-ci, pensez à faire un don pour la recherche sur le cancer du sein.",
+            "halloween": "Joyeux Halloween !",
+            "thanksgiving": "Joyeux Thanksgiving !",
+            "christmas": "Joyeux Noël !",
+            "new-year": "Bonne année !"
+        }
+    },
     "footer": {
         "calendly": "Calendly",
         "claudeHappy": "Rendre Claude heureux",
@@ -26,6 +52,8 @@
         "personDescription": "Chercheuse en neurosciences titulaire d'un doctorat."
     },
     "home": {
+        "wave": "Faire signe à {{name}}",
+        "couplePortrait": "Figurines en pâte à modeler de Spencer et Sara, les mains posées sur les boutons ci-dessous.",
         "sticker": "Je suis Spencer.",
         "role": "Ingénieur logiciel",
         "saraSticker": "Je suis Sara.",
@@ -160,9 +188,6 @@
         },
         "contact": {
             "title": "Contact"
-        },
-        "status": {
-            "title": "Situation actuelle"
         },
         "disclaimer": {
             "title": "Avertissement"
