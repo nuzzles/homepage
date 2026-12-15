@@ -1,4 +1,32 @@
 {
+    "holiday": {
+        "title": "Holiday previews",
+        "description": "Preview seasonal homepage backgrounds and messages.",
+        "otherDays": "All other days",
+        "previous": "Previous background",
+        "next": "Next background",
+        "play": "Play",
+        "pause": "Pause",
+        "show": "Show homepage",
+        "hide": "Background only",
+        "names": {
+            "default": "Default",
+            "easter": "Easter",
+            "pride": "Pride Month · Prism",
+            "pink": "Pink October",
+            "halloween": "Halloween",
+            "thanksgiving": "Thanksgiving",
+            "christmas": "Christmas"
+        },
+        "messages": {
+            "easter": "Happy Easter! Make time for someone you love.",
+            "pride": "Happy Pride Month! Be kind and support each other this month.",
+            "pink": "October is Breast Cancer Awareness Month. Donate to breast cancer research.",
+            "halloween": "Happy Halloween! Have fun and look out for each other.",
+            "thanksgiving": "Happy Thanksgiving! Tell someone why you’re grateful for them.",
+            "christmas": "Merry Christmas! Share some warmth with a neighbor."
+        }
+    },
     "footer": {
         "calendly": "Calendly",
         "claudeHappy": "Make Claude happy",

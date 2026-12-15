@@ -148,3 +148,26 @@ describe("profile controls", () => {
         }
     })
 })
+
+describe("holiday previews", () => {
+    it("keeps previews unlisted and shows both October messages during Halloween", async () => {
+        expect(container.querySelector('a[href*="holidays"]')).toBeNull()
+        window.history.pushState({}, "", "/en/spencer/holidays?theme=halloween")
+        await act(async () => {
+            window.dispatchEvent(new PopStateEvent("popstate"))
+            await vi.dynamicImportSettled()
+        })
+        await act(() => vi.dynamicImportSettled())
+        const banners = () =>
+            Array.from(container.querySelectorAll<HTMLElement>(".holiday-banner"), (el) => el.dataset.holiday)
+        expect(banners()).toEqual(["halloween", "pink"])
+        const previous = container.querySelector<HTMLButtonElement>(
+            '.holiday-controls button[aria-label="Previous background"]'
+        )!
+        await act(async () => previous.click())
+        expect(window.location.search).toBe("?theme=pink")
+        expect(banners()).toEqual(["pink"])
+        await act(async () => button("Background only").click())
+        expect(container.querySelector(".profile-hero")?.getAttribute("data-isolated")).toBe("true")
+    })
+})

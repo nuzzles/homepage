@@ -1,4 +1,32 @@
 {
+    "holiday": {
+        "title": "Aperçu des fêtes",
+        "description": "Découvrez les décors et les messages de saison de la page d’accueil.",
+        "otherDays": "Le reste de l’année",
+        "previous": "Décor précédent",
+        "next": "Décor suivant",
+        "play": "Lire",
+        "pause": "Pause",
+        "show": "Voir l’accueil",
+        "hide": "Décor seul",
+        "names": {
+            "default": "Par défaut",
+            "easter": "Pâques",
+            "pride": "Mois des fiertés · Prisme",
+            "pink": "Octobre rose",
+            "halloween": "Halloween",
+            "thanksgiving": "Thanksgiving",
+            "christmas": "Noël"
+        },
+        "messages": {
+            "easter": "Joyeuses Pâques ! Prenez du temps pour vos proches.",
+            "pride": "Bon mois des fiertés ! Faisons preuve de bienveillance et soutenons-nous.",
+            "pink": "Octobre rose. Faites un don pour la recherche sur le cancer du sein.",
+            "halloween": "Joyeux Halloween ! Amusez-vous et veillez les uns sur les autres.",
+            "thanksgiving": "Joyeux Thanksgiving ! Dites à quelqu’un pourquoi vous lui êtes reconnaissant.",
+            "christmas": "Joyeux Noël ! Partagez un peu de chaleur avec vos voisins."
+        }
+    },
     "footer": {
         "calendly": "Calendly",
         "claudeHappy": "Rendre Claude heureux",

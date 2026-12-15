@@ -26,11 +26,14 @@ function route(distribution, uri) {
 }
 
 const allPaths = new Set(BUILD_SITES.flatMap((site) => getSitePages(site).map(({ route }) => route)))
+const preview = getProfile("spencer").holidayPreview.path
+allPaths.add(preview)
 for (const site of BUILD_SITES) {
     const { baseUrl } = getStaticSiteMetadata(site)
     const distribution = distributions.find(({ aliases }) => aliases.includes(new URL(baseUrl).hostname))
     assert.ok(distribution, `No distribution for ${baseUrl}`)
     const pages = new Set(getSitePages(site).map(({ route }) => route))
+    if (site === "spencer") pages.add(preview)
     // Every profile also has a résumé route, including the unavailable page on Sara's site.
     if (site !== "selector") pages.add("/resume")
     for (const path of [...allPaths, "/resume", "/projects/unknown-project", "/projects/example.webp", "/missing"]) {

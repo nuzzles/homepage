@@ -1950,3 +1950,51 @@ html[data-navigating]::before {
     color: var(--muted-foreground);
     font-size: var(--type-sm);
 }
+
+.holiday-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: var(--space-4) var(--page-gutter);
+    gap: var(--space-3);
+    font-size: var(--type-sm);
+    border-block-end: 1px solid var(--border-color);
+}
+.holiday-controls select {
+    background: var(--background);
+    min-width: 0;
+    min-height: var(--control-height);
+    padding-inline: var(--space-2);
+    border: 1px solid var(--input-border);
+    border-radius: var(--control-radius);
+}
+.holiday-controls button {
+    flex-shrink: 0;
+}
+.profile-hero[data-isolated="true"] > :not(.hero-background) {
+    visibility: hidden;
+}
+.holiday-banner {
+    margin: 0;
+    padding: var(--space-2) var(--page-gutter);
+    text-align: center;
+    text-wrap: balance;
+    font-size: var(--type-sm);
+    font-weight: 600;
+    background: var(--primary);
+    color: var(--primary-foreground);
+}
+.holiday-banner[data-holiday="pink"] {
+    background: var(--holiday-rose);
+}
+.holiday-banner[data-holiday="halloween"] {
+    background: var(--holiday-plum);
+}
+.holiday-banner[data-holiday="thanksgiving"] {
+    background: var(--accent-ink);
+}
+.holiday-banner[data-holiday="easter"],
+.holiday-banner[data-holiday="christmas"] {
+    background: var(--holiday-pine);
+}

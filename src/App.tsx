@@ -15,6 +15,7 @@ import type { ProfileId } from "@/profiles"
 import { ResumePage } from "@/pages/ResumePage"
 import { NotFoundPage } from "@/pages/NotFoundPage"
 
+const HolidayPage = lazy(() => import("@/pages/HolidayPage"))
 const AboutPage = lazy(() => import("@/pages/AboutPage").then((module) => ({ default: module.AboutPage })))
 const ProjectsPage = lazy(() => import("@/pages/ProjectsPage").then((module) => ({ default: module.ProjectsPage })))
 const HowIWorkPage = lazy(() => import("@/pages/HowIWorkPage").then((module) => ({ default: module.HowIWorkPage })))
@@ -64,6 +65,24 @@ function App() {
     const isLocal = isLocalProfileHostname(window.location.hostname)
     const profileSite = isProfileId(site) ? site : null
     const homeElement = profileSite ? <ProfileHomeRoute profileId={profileSite} /> : <ProfileSelectorPage />
+
+    const holidayRoutes = (prefix = "") => {
+        const page = getProfile("spencer").holidayPreview
+        if (!page) return null
+        const element = (
+            <ProfileProvider profileId="spencer">
+                <HolidayPage />
+            </ProfileProvider>
+        )
+        return (
+            <>
+                {profileSite === "spencer" && <Route path={prefix + page.path} element={element} />}
+                {isLocal && (!profileSite || profileSite === "spencer") && (
+                    <Route path={prefix + "/spencer" + page.path} element={element} />
+                )}
+            </>
+        )
+    }
 
     const projectsRoutes = (prefix = "") => {
         const page = getProfile("spencer").projectsPage
@@ -160,6 +179,7 @@ function App() {
                             <Route element={<PreferredLanguageLayout />}>
                                 {howIWorkRoutes()}
                                 {readingListRoutes()}
+                                {holidayRoutes()}
                                 {aboutRoutes()}
                                 {projectsRoutes()}
                                 <Route path="/" element={homeElement} />
@@ -173,6 +193,7 @@ function App() {
                             <Route element={<LocalizedLayout lang="en" />}>
                                 {howIWorkRoutes("/en")}
                                 {readingListRoutes("/en")}
+                                {holidayRoutes("/en")}
                                 {aboutRoutes("/en")}
                                 {projectsRoutes("/en")}
                                 <Route path="/en" element={homeElement} />
@@ -186,6 +207,7 @@ function App() {
                             <Route element={<LocalizedLayout lang="fr" />}>
                                 {howIWorkRoutes("/fr")}
                                 {readingListRoutes("/fr")}
+                                {holidayRoutes("/fr")}
                                 {aboutRoutes("/fr")}
                                 {projectsRoutes("/fr")}
                                 <Route path="/fr" element={homeElement} />
@@ -199,6 +221,7 @@ function App() {
                             <Route element={<LocalizedLayout lang="fa" />}>
                                 {howIWorkRoutes("/fa")}
                                 {readingListRoutes("/fa")}
+                                {holidayRoutes("/fa")}
                                 {aboutRoutes("/fa")}
                                 {projectsRoutes("/fa")}
                                 <Route path="/fa" element={homeElement} />
