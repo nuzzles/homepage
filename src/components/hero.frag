@@ -32,7 +32,12 @@ void main() {
     float line = 1. - smoothstep(0., .036, ridge);
     float alpha = glow * (.16 + line * .24);
     float logo = mark * (.05 + .095 * pulse);
-    vec2 outside = max(copyBounds.xy - p, p - copyBounds.zw);
-    float contrast = mix(.24, 1., smoothstep(-16., 60., max(outside.x,outside.y)));
-    color = vec4(mix(gold, ink, logo / (alpha + logo + .0001)), (alpha + logo) * contrast);
+    // A broad falloff keeps the pattern continuous behind the introduction.
+    vec2 center = (copyBounds.xy + copyBounds.zw) * .5;
+    vec2 radius = (copyBounds.zw - copyBounds.xy) * .6 + 80.;
+    vec2 offset = (p - center) / radius;
+    float wash = exp(-dot(offset, offset));
+    alpha *= 1. - .22 * wash;
+    logo *= 1. - .72 * wash;
+    color = vec4(mix(gold, ink, logo / (alpha + logo + .0001)), alpha + logo);
 }

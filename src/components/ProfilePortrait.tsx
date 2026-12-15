@@ -87,7 +87,15 @@ function CouplePortrait({ illustration }: { illustration: Illustration }) {
                             selected={active === person}
                         />
                     ))}
-                <span className="portrait-burst" aria-hidden="true" />
+                <svg className="portrait-burst" viewBox="0 0 100 100" aria-hidden="true">
+                    <path pathLength="1" d="M39 40Q25 23 9 22" />
+                    <path pathLength="1" d="M46 34Q42 20 48 4" />
+                    <path pathLength="1" d="M61 36Q68 23 82 15" />
+                    <path pathLength="1" d="M66 47Q88 40 96 51" />
+                    <path pathLength="1" d="M57 64Q63 82 78 87" />
+                    <path pathLength="1" d="M42 63Q40 74 31 79" />
+                    <path pathLength="1" d="M33 55Q13 53 4 65" />
+                </svg>
                 <span className="portrait-heart" aria-hidden="true" />
                 <span className="portrait-glint" aria-hidden="true" />
                 <span className="portrait-glint" aria-hidden="true" />

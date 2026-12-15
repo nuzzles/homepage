@@ -870,13 +870,13 @@ html[data-navigating]::before {
     60% {
         transform: translate(-12%, -46%) rotate(-12deg) scale(1.04);
     }
-    69% {
+    71.8% {
         transform: translate(6%, -65%) rotate(6deg) scale(0.92);
     }
     73% {
         transform: translate(3%, -72%) scale(1.24);
     }
-    74.5% {
+    73.4% {
         transform: translate(3%, -72%) scale(0);
     }
     87% {
@@ -886,21 +886,17 @@ html[data-navigating]::before {
         transform: translateY(-3%) scale(1.1);
     }
 }
+.portrait-burst {
+    display: none;
+}
 @keyframes heart-burst {
     0%,
     73% {
-        scale: 0;
+        stroke-dashoffset: 0.5;
     }
-    74% {
-        scale: 0.65;
-    }
-    81% {
-        scale: 1;
-        animation-timing-function: step-end;
-    }
-    82%,
+    75%,
     100% {
-        scale: 0;
+        stroke-dashoffset: -1.1;
     }
 }
 @keyframes diamond-glint {
@@ -930,15 +926,26 @@ html[data-navigating]::before {
         translate: -50% -50%;
         width: 16%;
         aspect-ratio: 1;
-        background: repeating-conic-gradient(
-            from 12deg,
-            var(--danger) 0 5deg,
-            transparent 5deg 30deg,
-            var(--highlight) 30deg 36deg,
-            transparent 36deg 60deg
-        );
-        mask: radial-gradient(circle closest-side, transparent 58%, black 60% 98%, transparent);
-        animation: heart-burst 5s ease-out infinite;
+        display: block;
+        fill: none;
+        stroke: var(--danger);
+        stroke-width: 3;
+        stroke-linecap: round;
+    }
+    .portrait-burst path {
+        stroke-dasharray: 0.36 2;
+        animation: heart-burst 5s ease-out infinite backwards;
+    }
+    .portrait-burst path:nth-child(even) {
+        stroke: var(--highlight);
+        stroke-width: 5;
+        stroke-dasharray: 0.14 2;
+        animation-delay: 16ms;
+    }
+    .portrait-burst path:nth-child(3n) {
+        stroke-width: 4;
+        stroke-dasharray: 0.25 2;
+        animation-delay: 6ms;
     }
     .portrait-glint {
         animation: diamond-glint 10s ease-in-out infinite;
