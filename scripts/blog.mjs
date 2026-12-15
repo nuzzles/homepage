@@ -85,7 +85,9 @@ await viteBuild({
 })
 if (previousNodeEnv === undefined) delete process.env.NODE_ENV
 else process.env.NODE_ENV = previousNodeEnv
-const { renderBlogChrome, renderBlogContentsHeader } = await import(join(chromeServerDirectory, "server.mjs"))
+const { renderBlogChrome, renderBlogContentsHeader, renderProfiles } = await import(
+    join(chromeServerDirectory, "server.mjs")
+)
 const manifest = command === "build" ? JSON.parse(readFileSync(join(root, "dist/.vite/manifest.json"), "utf8")) : null
 const chromeEntry = manifest?.["src/blog/chrome-client.tsx"]
 const chromeStylesheets = new Set()
@@ -219,12 +221,21 @@ if (command === "build") {
             // Ship the feed with the SPA so the first home render has its final layout.
             const feed = JSON.parse(readFileSync(join(output, "latest.json"), "utf8"))
             const initialPosts = JSON.stringify(feed.slice(0, 5)).replaceAll("<", "\\u003c")
+            const pages = await renderProfiles((html) => {
+                const data = JSON.stringify(html)
+                const name = createHash("sha256").update(data).digest("hex").slice(0, 16)
+                const file = `assets/profile-${name}.json`
+                writeFileSync(join(root, "dist", file), data)
+                return "/" + file
+            })
+            const pageManifest = JSON.stringify(pages).replaceAll("<", "\\u003c")
             const shell = join(root, "dist/index.html")
             writeFileSync(
                 shell,
                 readFileSync(shell, "utf8").replace(
                     "</head>",
-                    () => `<script id="initial-posts" type="application/json">${initialPosts}</script></head>`
+                    () =>
+                        `<script id="initial-posts" type="application/json">${initialPosts}</script><script id="profile-pages" type="application/json">${pageManifest}</script></head>`
                 )
             )
             const { buildSearch } = await import("./search.ts")

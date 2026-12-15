@@ -1,5 +1,6 @@
 import { BiographyText } from "@/components/ProfileBiography"
 import { MarkdownReadingLayout } from "@/components/MarkdownReadingLayout"
+import { AfterHydration } from "@/components/AfterHydration"
 import { ProfileFooter } from "@/components/ProfileFooter"
 import { PageMetadata } from "@/components/PageMetadata"
 import { Link } from "react-router-dom"
@@ -120,7 +121,9 @@ export const AboutPage = () => {
                     },
                 }}
             />
-            <ProfileFooter />
+            <AfterHydration>
+                <ProfileFooter />
+            </AfterHydration>
         </div>
     )
 }

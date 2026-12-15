@@ -46,6 +46,11 @@ with TemporaryDirectory(dir=output.parents[1], prefix=".portrait-") as temp:
     scene.render.resolution_y = 840
     scene.camera.data.shift_y = 0
 
+    for original in [still, work / "couple-halloween.png", work / "couple-christmas.png"]:
+        name = "couple-portrait" if original == still else original.stem
+        run(["magick", original, "-resize", "720", "-quality", "82",
+             work / f"{name}-720.webp"], check=True)
+
     # The arm masks cover rows 440–839. Leave extra pixels for denoising.
     scene.render.use_border = True
     scene.render.use_crop_to_border = False

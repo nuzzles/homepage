@@ -7,7 +7,6 @@ import { notFoundDocument } from "./src/notFoundDocument.ts"
 import { getRobotsTxt, getSitemapXml, getStaticSiteMetadata, isBuildSite, type BuildSite } from "./src/siteMetadata.ts"
 import { getProfile, PROFILE_CARD_IMAGE_SIZES, PROFILE_ENTRIES, PROFILE_HERO_IMAGE_SIZES } from "./src/profiles.ts"
 
-import { holidayWindow } from "./src/holidays.ts"
 import { searchDev } from "./scripts/search-dev.ts"
 
 const meta = (name: string, content: string): HtmlTagDescriptor => ({
@@ -82,25 +81,6 @@ const sitePlugin = (site: BuildSite, documentSite: BuildSite | "local"): Plugin 
                     },
                 ]
 
-                if (illustration) {
-                    // Both costumes recur on fixed dates. Start the correct image before React loads.
-                    const costumes = (["halloween", "christmas"] as const).map((theme) => {
-                        const [start, end] = holidayWindow(theme, new Date())
-                        return [start.getMonth(), start.getDate(), end.getDate(), illustration.seasonal?.[theme]]
-                    })
-                    tags.push({
-                        tag: "script",
-                        injectTo: "head",
-                        children: `if (/^[/]((en|fr|fa)[/]?)?$/.test(location.pathname)) {
-                            const today = new Date()
-                            const costume = ${JSON.stringify(costumes)}.find(([month, start, end]) =>
-                                month === today.getMonth() && start <= today.getDate() && today.getDate() <= end)
-                            const portrait = new Image()
-                            portrait.fetchPriority = "high"
-                            portrait.src = costume?.[3] ?? ${JSON.stringify(illustration.src)}
-                        }`,
-                    })
-                }
                 if (metadata.keywords) tags.push(meta("keywords", metadata.keywords))
                 if (metadata.twitterHandle) {
                     tags.push(
@@ -118,6 +98,7 @@ const sitePlugin = (site: BuildSite, documentSite: BuildSite | "local"): Plugin 
 
                 return {
                     html: html
+                        .replace("/src/main.tsx", site === "spencer" ? "/src/bootstrap.ts" : "/src/main.tsx")
                         .replace('data-site="local"', `data-site="${documentSite}"`)
                         .replace(
                             "<title>Homepage</title>",

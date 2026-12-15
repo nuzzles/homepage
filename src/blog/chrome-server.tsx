@@ -1,3 +1,4 @@
+export { renderProfiles } from "../prerender"
 import { renderToString, renderToStaticMarkup } from "react-dom/server"
 import { BlogChrome, type BlogChromeProps } from "./chrome"
 import { ContentsHeader } from "@/components/ContentsHeader"
