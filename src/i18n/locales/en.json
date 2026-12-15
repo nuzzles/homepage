@@ -14,7 +14,6 @@
         "names": {
             "default": "Default",
             "easter": "Easter",
-            "pride": "Pride Month · Prism",
             "pink": "Pink October",
             "halloween": "Halloween",
             "thanksgiving": "Thanksgiving",
@@ -22,13 +21,12 @@
             "new-year": "New Year’s"
         },
         "messages": {
-            "easter": "Happy Easter! Make time for someone you love.",
-            "pride": "Be kind and support each other this month.",
-            "pink": "October is Breast Cancer Awareness Month. Donate to breast cancer research.",
-            "halloween": "Happy Halloween! Have fun and look out for each other.",
+            "easter": "Happy Easter! Call someone you love.",
+            "pink": "Consider donating to breast cancer research this month.",
+            "halloween": "Happy Halloween!",
             "thanksgiving": "Happy Thanksgiving! Tell someone why you’re grateful for them.",
-            "christmas": "Merry Christmas! Care for the people you love.",
-            "new-year": "Happy New Year! Here’s to new beginnings."
+            "christmas": "Merry Christmas!",
+            "new-year": "Happy New Year! Try something new."
         }
     },
     "footer": {

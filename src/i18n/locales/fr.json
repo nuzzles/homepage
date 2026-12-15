@@ -14,7 +14,6 @@
         "names": {
             "default": "Par défaut",
             "easter": "Pâques",
-            "pride": "Mois des fiertés · Prisme",
             "pink": "Octobre rose",
             "halloween": "Halloween",
             "thanksgiving": "Thanksgiving",
@@ -22,13 +21,12 @@
             "new-year": "Nouvel An"
         },
         "messages": {
-            "easter": "Joyeuses Pâques ! Prenez du temps pour vos proches.",
-            "pride": "Faisons preuve de bienveillance et soutenons-nous.",
-            "pink": "Octobre rose. Faites un don pour la recherche sur le cancer du sein.",
-            "halloween": "Joyeux Halloween ! Amusez-vous et veillez les uns sur les autres.",
+            "easter": "Joyeuses Pâques ! Appelez quelqu’un que vous aimez.",
+            "pink": "Ce mois-ci, pensez à faire un don pour la recherche sur le cancer du sein.",
+            "halloween": "Joyeux Halloween !",
             "thanksgiving": "Joyeux Thanksgiving ! Dites à quelqu’un pourquoi vous lui êtes reconnaissant.",
-            "christmas": "Joyeux Noël ! Prenez soin des gens que vous aimez.",
-            "new-year": "Bonne année ! À de nouveaux départs !"
+            "christmas": "Joyeux Noël !",
+            "new-year": "Bonne année ! Essayez quelque chose de nouveau."
         }
     },
     "footer": {

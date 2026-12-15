@@ -15,24 +15,14 @@ vec3 groundFog(vec3 sky, vec2 p, float strength) {
     return mix(sky, vec3(.53,.49,.69), density * (.54 + .46 * strength));
 }
 
-// Wrap a soft key light and a violet rim around a rounded cross section.
-vec3 velvet(vec2 p, vec2 radius, vec3 dye) {
-    vec2 xy = p / radius;
-    vec3 n = normalize(vec3(xy, sqrt(max(.001, 1. - dot(xy,xy)))));
-    float diffuse = max(0., dot(n,vec3(-.48,-.68,.55)));
-    float gloss = pow(max(0., dot(n,vec3(-.28,-.42,.86))), 12.);
-    return dye * (.47 + .91 * diffuse) + vec3(.48,.39,.68) * (.38 * gloss + .6 * pow(1.-n.z, 3.));
-}
-
 vec3 paint(vec2 p, float strength) {
-    vec3 night = mix(vec3(.092,.077,.154),vec3(.158,.139,.245),uv.y);
+    vec3 night = mix(vec3(.152,.132,.226),vec3(.203,.179,.29),uv.y);
     float seed;
     vec2 q = tile(p + vec2(time * 25., 0.), 193., seed);
     q.y += 26. * sin(seed + time);
     q = turn(.24 * sin(seed + time * .6)) * q * (.95 + .15 * sin(seed));
     if (dot(q,q) > 2401.) return groundFog(night,p,strength);
 
-    vec3 bat = night;
     vec2 v = vec2(abs(q.x),q.y);
     // Fold three scalloped panels about the shoulder on each downstroke.
     float beat = sin(5. * time + seed);
@@ -43,21 +33,18 @@ vec3 paint(vec2 p, float strength) {
     float panel = fract(reach * 3.);
     float bottom = 12. - 11. * reach - 5. * sqrt(max(0.,4.*panel*(1.-panel)));
     float edge = max(max(top-w.y,w.y-bottom),max(-w.x,w.x-34.));
-    float across = (w.y-top)/max(1.,bottom-top);
-    vec3 membrane = velvet(vec2(panel-.5,across-.5),vec2(.65,.58),vec3(.31,.22,.53));
-    membrane += vec3(.4,.31,.54) * disk(abs(top-w.y),1.3);
-    bat = mix(bat,membrane,disk(edge,0.));
 
-    vec3 fur = vec3(.24,.18,.38);
     vec2 ear = turn(.36) * (v - vec2(6.,-10.));
     float taper = max(.1,3.5 + .36*ear.y);
-    float tip = length(ear/vec2(taper,7.));
-    bat = mix(bat,velvet(ear,vec2(taper,7.),fur),disk(tip*5.,5.));
-    bat = mix(bat,vec3(.76,.44,.6),disk(length(ear/vec2(taper*.52,4.))*3.,3.));
-    vec2 body = q - vec2(0.,4.);
-    bat = mix(bat,velvet(body,vec2(6.6,9.),fur),disk(length(body*vec2(1.36,1.)),9.));
-    vec2 head = q + vec2(0.,3.);
-    bat = mix(bat,velvet(head,vec2(9.,8.),fur),disk(length(head*vec2(.89,1.)),8.));
-    bat = mix(bat,vec3(1.,.79,.42),disk(length(v-vec2(3.7,-3.)),1.48));
-    return groundFog(mix(night,bat,.12+.88*strength),p,strength);
+    float ears = length(ear/vec2(taper,7.)) * 5. - 5.;
+    float body = length((q - vec2(0.,4.))*vec2(1.36,1.)) - 9.;
+    float head = length((q + vec2(0.,3.))*vec2(.89,1.)) - 8.;
+    float silhouette = min(min(edge,ears),min(body,head));
+    vec3 bat = mix(night,vec3(.014,.009,.028),disk(silhouette,0.));
+
+    // A warm halo falls off around each amber eye.
+    vec2 eye = v - vec2(3.7,-3.);
+    bat += vec3(.92,.25,.025) * exp(-dot(eye,eye) * .105);
+    bat = mix(bat,vec3(1.,.87,.46),disk(length(eye),1.55));
+    return groundFog(mix(night,bat,strength),p,strength);
 }

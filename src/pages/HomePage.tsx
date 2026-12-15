@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react"
-import { Pause, Play } from "lucide-react"
+import { ExternalLink, Pause, Play } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useHolidays } from "@/hooks/useHolidays"
 import type { Holiday } from "@/holidays"
@@ -67,7 +67,17 @@ export const HomePage = ({ preview }: { preview?: Preview }) => {
                 {preview?.controls}
                 {active && (
                     <p className="holiday-banner" data-holiday={active}>
-                        {t("holiday.messages." + active)}
+                        {active === "pink" ? (
+                            <a href="https://www.bcrf.org/" target="_blank" rel="noopener noreferrer">
+                                <span>
+                                    {t("holiday.messages.pink")}&nbsp;
+                                    <ExternalLink size={16} aria-hidden="true" />
+                                </span>
+                                <span className="sr-only">{t("navigation.newTab")}</span>
+                            </a>
+                        ) : (
+                            t("holiday.messages." + active)
+                        )}
                     </p>
                 )}
                 <section

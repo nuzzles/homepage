@@ -15,7 +15,12 @@
     --accent-art: #c7785b;
     --highlight: #e6cfa0;
     --marker-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 18' preserveAspectRatio='none'%3E%3Cpath d='M4 11Q80 3 150 8T295 6M7 14Q105 9 184 12T290 10' fill='none' stroke='%23e6cfa0' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E");
-    --snow-marker-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 18' preserveAspectRatio='none'%3E%3Cpath d='M4 11Q80 3 150 8T295 6M7 14Q105 9 184 12T290 10' fill='none' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E");
+    --pink-marker-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 18' preserveAspectRatio='none'%3E%3Cpath d='M4 11Q80 3 150 8T295 6M7 14Q105 9 184 12T290 10' fill='none' stroke='%23e75c99' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E");
+    --halloween-marker-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 18' preserveAspectRatio='none'%3E%3Cpath d='M4 11Q80 3 150 8T295 6M7 14Q105 9 184 12T290 10' fill='none' stroke='%23ffa34d' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E");
+    --thanksgiving-marker-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 18' preserveAspectRatio='none'%3E%3Cpath d='M4 11Q80 3 150 8T295 6M7 14Q105 9 184 12T290 10' fill='none' stroke='%238a4935' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E");
+    --easter-marker-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 18' preserveAspectRatio='none'%3E%3Cpath d='M4 11Q80 3 150 8T295 6M7 14Q105 9 184 12T290 10' fill='none' stroke='%23a379cc' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E");
+    --christmas-marker-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 18' preserveAspectRatio='none'%3E%3Cpath d='M4 11Q80 3 150 8T295 6M7 14Q105 9 184 12T290 10' fill='none' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E");
+    --new-year-marker-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 18' preserveAspectRatio='none'%3E%3Cpath d='M4 11Q80 3 150 8T295 6M7 14Q105 9 184 12T290 10' fill='none' stroke='%23ffd474' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E");
     --accent-yellow: #efbd4e;
     --opinion-surface: var(--accent-yellow);
     --link-color: #30302e;
@@ -24,6 +29,7 @@
     --holiday-rose: #94365f;
     --holiday-orange: #ffa34d;
     --holiday-plum: #422750;
+    --holiday-cranberry: #b1172d;
     --holiday-pine: #23594c;
     --focus-ring: #8a4935;
     --focus-width: 2px;

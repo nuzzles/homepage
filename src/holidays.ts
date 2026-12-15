@@ -1,4 +1,4 @@
-export const holidays = ["easter", "pride", "pink", "halloween", "thanksgiving", "christmas", "new-year"] as const
+export const holidays = ["easter", "pink", "halloween", "thanksgiving", "christmas", "new-year"] as const
 export type Holiday = (typeof holidays)[number]
 
 // Gregorian Easter, using the Meeus/Jones/Butcher algorithm.
@@ -16,10 +16,9 @@ function easter(year: number) {
 // Return the visible dates so the preview also reflects holiday overrides.
 export function holidayWindow(holiday: Holiday, today: Date) {
     const year = today.getFullYear()
-    if (holiday === "pride") return [new Date(year, 5, 1), new Date(year, 5, 30)]
     if (holiday === "pink") return [new Date(year, 9, 1), new Date(year, 9, 23)]
     if (holiday === "halloween") return [new Date(year, 9, 24), new Date(year, 9, 31)]
-    if (holiday === "christmas") return [new Date(year, 11, 1), new Date(year, 11, 30)]
+    if (holiday === "christmas") return [new Date(year, 11, 14), new Date(year, 11, 30)]
     if (holiday === "new-year") {
         // On January 1 and 2 the current celebration started last December.
         const startYear = today.getMonth() === 0 && today.getDate() <= 2 ? year - 1 : year

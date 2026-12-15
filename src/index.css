@@ -2004,8 +2004,23 @@ html[data-navigating]::before {
     bottom: 0;
     --wave-cut: 60%;
 }
-.profile-hero[data-theme="christmas"] .marker-underline {
-    background-image: var(--snow-marker-art);
+.profile-hero[data-theme="pink"] {
+    --marker-art: var(--pink-marker-art);
+}
+.profile-hero[data-theme="halloween"] {
+    --marker-art: var(--halloween-marker-art);
+}
+.profile-hero[data-theme="thanksgiving"] {
+    --marker-art: var(--thanksgiving-marker-art);
+}
+.profile-hero[data-theme="easter"] {
+    --marker-art: var(--easter-marker-art);
+}
+.profile-hero[data-theme="christmas"] {
+    --marker-art: var(--christmas-marker-art);
+}
+.profile-hero[data-theme="new-year"] {
+    --marker-art: var(--new-year-marker-art);
 }
 .profile-hero[data-theme="christmas"]::after {
     content: "";
@@ -2051,7 +2066,23 @@ html[data-navigating]::before {
     color: var(--primary-foreground);
 }
 .holiday-banner[data-holiday="pink"] {
+    padding: 0;
     background: var(--holiday-rose);
+}
+.holiday-banner a {
+    --focus-ring: var(--primary-foreground);
+    --focus-outline-offset: -3px;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: var(--space-2) var(--page-gutter);
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+}
+.holiday-banner a svg {
+    display: inline;
+    vertical-align: -0.15em;
 }
 .holiday-banner[data-holiday="halloween"] {
     background: var(--holiday-orange);
@@ -2060,7 +2091,9 @@ html[data-navigating]::before {
 .holiday-banner[data-holiday="thanksgiving"] {
     background: var(--accent-ink);
 }
-.holiday-banner[data-holiday="easter"],
 .holiday-banner[data-holiday="christmas"] {
+    background: var(--holiday-cranberry);
+}
+.holiday-banner[data-holiday="easter"] {
     background: var(--holiday-pine);
 }
