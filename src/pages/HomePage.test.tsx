@@ -102,14 +102,17 @@ describe("profile controls", () => {
         expect(container.querySelector(".biography button")).toBeNull()
         expect(container.querySelector('button[aria-label="Choose profile"]')).toBeNull()
     })
-    it("opens every project in a new tab with an external-link marker", () => {
+    it("limits external navigation to each project’s destination icon", () => {
         const cards = [...container.querySelectorAll(".project-card")]
         expect(cards).toHaveLength(getProfile("spencer").projects!.length)
         for (const card of cards) {
             const link = card.querySelector(".project-card-link")!
             expect(link.getAttribute("target")).toBe("_blank")
             expect(link.getAttribute("rel")).toContain("noopener")
-            expect(card.querySelector(".external-link-marker")).not.toBeNull()
+            expect(card.querySelector("h3")!.closest("a")).toBeNull()
+            expect(card.querySelector(".project-description")!.closest("a")).toBeNull()
+            expect(link.querySelector(".external-link-marker .lucide-external-link")).not.toBeNull()
+            expect(link.getAttribute("aria-label")).toContain(card.querySelector("h3")!.textContent)
             expect(card.querySelector(".project-category, .project-technologies")).toBeNull()
         }
     })

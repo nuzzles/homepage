@@ -395,7 +395,10 @@ describe("About and portfolio routes", () => {
         expect(container.querySelector(`a[href="/${lang}/spencer/about"]`)).not.toBeNull()
         const projectSection = container.querySelector("#projects")!
         for (const project of getProfile("spencer").projects!) {
-            expect(projectSection.querySelector(`a[href="${project.href}"]`)?.textContent).toContain(project.name)
+            const link = projectSection.querySelector(`a[href="${project.href}"]`)
+            const name = project.nameKey ? i18n.t(project.nameKey, { lng: lang }) : project.name
+            expect(link?.getAttribute("aria-label")).toContain(name)
+            expect(link?.closest(".project-card")?.querySelector("h3")?.textContent).toBe(name)
         }
         expect(projectSection.querySelectorAll(".project-card")).toHaveLength(getProfile("spencer").projects!.length)
         expect(container.querySelectorAll(".action-strip .social-strip a")).toHaveLength(2)

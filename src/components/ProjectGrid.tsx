@@ -18,8 +18,25 @@ export const ProjectGrid = ({ projects }: { projects?: readonly ProjectConfig[] 
             {items.map((project) => {
                 const name = project.nameKey ? t(project.nameKey) : project.name
                 const repository = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/?$/.exec(project.href)?.[1]
+                const destination = `${name} — ${repository ? "GitHub" : t("projects.website")}`
                 return (
                     <Card className="project-card rounded-lg" key={project.id}>
+                        <div className="project-card-content">
+                            <div className="project-card-heading">
+                                <h3>{name}</h3>
+                                {repository ? (
+                                    <ProjectStars key={repository} repository={repository} />
+                                ) : (
+                                    <Globe
+                                        size="var(--type-sm)"
+                                        className="shrink-0 text-muted-foreground"
+                                        role="img"
+                                        aria-label={t("projects.website")}
+                                    />
+                                )}
+                            </div>
+                            <p className="project-description">{t(project.descriptionKey)}</p>
+                        </div>
                         {project.feature && navigation.projects && (
                             <Button asChild variant="ghost" size="icon" className="project-writeup-link">
                                 <a
@@ -37,26 +54,19 @@ export const ProjectGrid = ({ projects }: { projects?: readonly ProjectConfig[] 
                                 </a>
                             </Button>
                         )}
-                        <a className="project-card-link" href={project.href} target="_blank" rel="noopener noreferrer">
-                            <div className="project-card-heading">
-                                <h3>{name}</h3>
-                                {repository ? (
-                                    <ProjectStars key={repository} repository={repository} />
-                                ) : (
-                                    <Globe
-                                        size="var(--type-sm)"
-                                        className="shrink-0 text-muted-foreground"
-                                        role="img"
-                                        aria-label={t("projects.website")}
-                                    />
-                                )}
-                            </div>
-                            <p className="project-description">{t(project.descriptionKey)}</p>
-                            <span className="external-link-marker" title={t("projectsPage.visitProject", { name })}>
-                                <ExternalLink aria-hidden="true" />
-                                <span className="sr-only">{t("navigation.newTab")}</span>
-                            </span>
-                        </a>
+                        <Button asChild variant="ghost" size="icon" className="project-card-link">
+                            <a
+                                href={project.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`${destination} (${t("navigation.newTab")})`}
+                                title={destination}
+                            >
+                                <span className="external-link-marker">
+                                    <ExternalLink aria-hidden="true" />
+                                </span>
+                            </a>
+                        </Button>
                     </Card>
                 )
             })}
