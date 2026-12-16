@@ -14,6 +14,8 @@ type Post = {
 }
 export const LatestPosts = () => {
     const { t, language } = useLanguage()
+    // Hugo publishes calendar dates. Keep the original day even across UTC offsets.
+    const dateFormat = new Intl.DateTimeFormat(language, { dateStyle: "medium", timeZone: "UTC" })
     const site = getConfiguredSite()
     const blog = getSpencerBlogPath(window.location.hostname, isProfileId(site) ? site : null)
     const [initialPosts] = useState<Post[] | null>(() => {
@@ -58,9 +60,7 @@ export const LatestPosts = () => {
             <ol className="latest-list">
                 {posts.map((post) => (
                     <li key={post.url}>
-                        <time dateTime={post.date}>
-                            {new Intl.DateTimeFormat(language, { dateStyle: "medium" }).format(new Date(post.date))}
-                        </time>
+                        <time dateTime={post.date}>{dateFormat.format(new Date(post.date.slice(0, 10)))}</time>
                         <div>
                             <h3 lang="en">
                                 <a href={post.url}>{post.title}</a>
