@@ -6,6 +6,11 @@
     border-radius: var(--focus-radius);
 }
 
+.language-trigger,
+.language-option {
+    --focus-radius: var(--control-radius);
+}
+
 /* Radix focuses tiles on hover; pointer movement must not show keyboard focus. */
 :root .narration-speed-menu[data-input-method="pointer"] [role="menuitemradio"]:focus-visible,
 :root .language-menu[data-input-method="pointer"] .language-option:focus-visible {

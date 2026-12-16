@@ -118,7 +118,8 @@ and distinguish Spencer's contribution from the team's achievements.
 - Preserve visible keyboard focus, 44px control targets, reduced-motion support,
   and logical spacing for Persian RTL layouts. The language menu uses a globe trigger, a dark open state, a translated heading,
   and spacious native-language choices with a check for the current language. Keep
-  all three languages visible in the menu, with the shared square keyboard-focus treatment.
+  all three languages visible in the menu. Match the trigger hover fill to unselected language tiles.
+  Keep the trigger and tiles rounded under keyboard focus with the shared 2px outline.
 - Résumé and How I Work use `ProfileDocumentLink` beneath the page title to link to
   the other document with translated “See my resume” / “See how I work” text. Link to How I Work below Resume
   in Spencer’s shared footer and from the résumé page; keep it out of the homepage hero. How I Work uses the shared Markdown reading layout,
