@@ -17,7 +17,7 @@ beforeEach(async () => {
                 {
                     title: "Published post",
                     url: "/blog/published.html",
-                    date: "2026-09-14T00:00:00Z",
+                    date: "2026-09-14T00:00:00+12:00",
                     description: "An actual feed entry.",
                 },
                 { title: "Unsafe URL", url: "javascript:alert(1)", date: "2026-09-14", description: "Invalid" },
@@ -142,6 +142,7 @@ describe("profile controls", () => {
     it("loads published posts and rejects URLs outside the blog", () => {
         expect(fetch).toHaveBeenCalledWith("/blog/latest.json", expect.any(Object))
         expect(container.querySelector(".latest-list")?.textContent).toContain("Published post")
+        expect(container.querySelector(".latest-list time")?.textContent).toBe("Sep 14, 2026")
         expect(container.querySelector(".latest-list")?.textContent).not.toContain("Unsafe URL")
         for (const link of container.querySelectorAll(".latest-section a")) {
             expect(link.getAttribute("target")).toBeNull()
