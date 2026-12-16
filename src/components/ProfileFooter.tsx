@@ -42,7 +42,7 @@ export const ProfileFooter = ({ compact = false }: { compact?: boolean }) => {
                     <Button
                         type="button"
                         variant="ghost"
-                        className="min-h-13 w-full max-w-80 justify-between gap-6 whitespace-normal rounded-none border-t border-foreground p-0 text-start text-base text-foreground hover:bg-transparent hover:[&>span]:underline [&_svg]:size-[22px]"
+                        className="footer-back-to-top min-h-13 w-full max-w-80 justify-between gap-6 whitespace-normal p-0 text-start text-base text-foreground hover:bg-transparent hover:[&>span]:underline [&_svg]:size-[22px]"
                         aria-label={t("footer.backToTop")}
                         onClick={() => {
                             window.scrollTo({ top: 0, behavior: "instant" })

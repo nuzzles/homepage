@@ -40,7 +40,9 @@ and stepped animations remain part of this site’s identity.
 | Controls / panels / portrait radius | 10px / 12px / 24px                             |
 | Minimum control target              | 44px                                           |
 
-Social-bar cells retain square corners. Blog/About navigation uses an underline for
+Links and standalone controls use the 10px control radius by default, including
+header and footer navigation. Keep shared dividers straight and let carousel buttons
+follow their image panels. Social-bar cells retain square corners. Blog/About navigation uses an underline for
 hover and active states. The name squiggle wiggles on hover/focus, and all animation
 respects reduced-motion preferences. Persian uses a dedicated font, natural tracking,
 logical spacing, and a more generous heading line height.

@@ -49,6 +49,9 @@
         margin: 0;
         min-width: 0;
     }
+    :where(a, button, summary, select, [role="button"], [role="menuitem"], input[type="submit"], input[type="button"]) {
+        border-radius: var(--control-radius);
+    }
     button,
     a {
         -webkit-tap-highlight-color: transparent;
@@ -460,6 +463,16 @@ html[data-navigating]::before {
     color: var(--foreground);
     font-size: 1.8rem;
     margin-bottom: var(--space-1);
+}
+/* Keep the divider straight independently of the button outline. */
+.footer-back-to-top {
+    position: relative;
+}
+.footer-back-to-top::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--space-2)) 0 auto;
+    border-top: 1px solid var(--foreground);
 }
 .footer-credit {
     display: flex;
@@ -1133,21 +1146,21 @@ html[data-navigating]::before {
 }
 .project-writeup-link {
     position: absolute;
-    inset-inline-end: 40px;
+    inset-inline-end: 36px;
     bottom: 0;
     z-index: 1;
     width: auto;
     max-width: calc(100% - 44px);
     height: 44px;
-    padding: 0;
-    align-items: end;
-    border-radius: 0;
+    padding: var(--space-1);
+    align-items: center;
     --focus-outline-offset: -2px;
 }
 .project-writeup-link:hover {
     background: transparent;
 }
 .project-writeup-marker {
+    border-radius: inherit;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1277,6 +1290,12 @@ html[data-navigating]::before {
     font-weight: 700;
     text-transform: none;
     margin: 0;
+}
+/* Contents links share a continuous rule on their leading edge. */
+.about-contents a,
+.reading-contents a {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
 }
 .about-contents a {
     display: flex;
@@ -1436,6 +1455,9 @@ html[data-navigating]::before {
     }
     .section-heading {
         display: block;
+    }
+    .section-heading > a {
+        margin-top: var(--space-2);
     }
     .section-heading > p {
         margin-top: var(--space-4);
@@ -1931,9 +1953,12 @@ html[data-navigating]::before {
     margin: 0;
     list-style: none;
 }
-.search-results a,
+.search-results li,
 .search-status {
     border-top: 1px solid var(--border-color);
+}
+.search-results a,
+.search-status {
     padding: var(--space-4) var(--space-5);
 }
 .search-results a {
