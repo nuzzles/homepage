@@ -675,7 +675,6 @@ html:has(.narration-controls) { scroll-padding-bottom: calc(var(--space-20) + en
 @keyframes narration-menu-close {
     to { opacity: 0; transform: scale(0.97); }
 }
-.narration-speed-menu:focus-visible { --focus-radius: var(--panel-radius); }
 .narration-speed-menu .narration-speed-label {
     min-height: 0;
     padding: var(--space-2) var(--space-3) var(--space-1);

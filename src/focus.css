@@ -3,19 +3,12 @@
 :root :is(a, button, input, select, textarea, summary, [tabindex], [contenteditable="true"]):focus-visible {
     outline: var(--focus-width) solid var(--focus-ring);
     outline-offset: var(--focus-outline-offset, var(--focus-offset));
-    border-radius: var(--focus-radius);
-}
-
-.language-trigger,
-.language-option {
-    --focus-radius: var(--control-radius);
 }
 
 /* Radix focuses tiles on hover; pointer movement must not show keyboard focus. */
 :root .narration-speed-menu[data-input-method="pointer"] [role="menuitemradio"]:focus-visible,
 :root .language-menu[data-input-method="pointer"] .language-option:focus-visible {
     outline: none;
-    border-radius: var(--control-radius);
 }
 
 /* Underline the input without shifting the text. Keep the outline in forced colors. */
@@ -42,7 +35,6 @@
     stroke: var(--focus-ring);
     stroke-width: var(--focus-width);
     vector-effect: non-scaling-stroke;
-    rx: 0;
 }
 
 /* Native blog dialogs and Radix project dialogs share their visual tokens. */
