@@ -1085,15 +1085,12 @@ html[data-navigating]::before {
 .project-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-inline-start: 1px solid var(--color-border);
-    border-top: 1px solid var(--color-border);
+    gap: var(--space-4);
 }
 .project-card {
     position: relative;
-    padding: var(--space-6) var(--space-6) 52px;
-    background: var(--card);
-    border-inline-end: 1px solid var(--color-border);
-    border-bottom: 1px solid var(--color-border);
+    display: grid;
+    min-width: 0;
     transition: background-color 160ms;
 }
 .project-card:hover {
@@ -1137,20 +1134,18 @@ html[data-navigating]::before {
     text-box: trim-both cap alphabetic;
 }
 .project-card-link {
-    display: block;
-}
-.project-card-link::after {
-    content: "";
-    position: absolute;
-    inset: 0;
+    min-width: 0;
+    padding: var(--space-5) var(--space-5) var(--space-16);
+    border-radius: inherit;
+    overflow-wrap: anywhere;
 }
 .project-writeup-link {
     position: absolute;
-    inset-inline-end: 36px;
-    bottom: 0;
+    inset-inline-end: 52px;
+    bottom: var(--space-2);
     z-index: 1;
     width: auto;
-    max-width: calc(100% - 44px);
+    max-width: calc(100% - 60px);
     height: 44px;
     padding: var(--space-1);
     align-items: center;
@@ -1183,8 +1178,9 @@ html[data-navigating]::before {
 }
 .external-link-marker {
     position: absolute;
-    inset-inline-end: 0;
-    bottom: 0;
+    inset-inline-end: var(--space-3);
+    bottom: var(--space-3);
+    border-radius: var(--control-radius);
     display: grid;
     place-items: center;
     width: 36px;
@@ -1469,9 +1465,6 @@ html[data-navigating]::before {
     .latest-list > li {
         grid-template-columns: minmax(0, 1fr);
         gap: 10px;
-    }
-    .project-card {
-        padding: var(--space-5) var(--space-6) var(--space-12);
     }
     .about-layout {
         display: block;

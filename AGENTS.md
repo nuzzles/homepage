@@ -154,7 +154,8 @@ and distinguish Spencer's contribution from the team's achievements.
   Show Draft and Opinion badges beneath each title; blog titles and excerpts remain English.
   Project cards contain
   only a title, description, and boxed external-link indicator and open in new tabs.
-  The external-link marker uses the shared yellow accent, a 36px square, and a 22px icon.
+  Use separated cards with the shared panel radius and matching keyboard focus.
+  The external-link marker uses the shared yellow accent, a rounded 36px box, and a 22px icon.
 - Spencer's former blog About URL redirects to his site About page. Keep the blog's
   ownership, contribution, and license information on that translated page.
 

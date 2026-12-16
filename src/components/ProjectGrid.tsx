@@ -19,7 +19,7 @@ export const ProjectGrid = ({ projects }: { projects?: readonly ProjectConfig[] 
                 const name = project.nameKey ? t(project.nameKey) : project.name
                 const repository = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/?$/.exec(project.href)?.[1]
                 return (
-                    <Card className="project-card rounded-none border-0" key={project.id}>
+                    <Card className="project-card rounded-lg" key={project.id}>
                         {project.feature && navigation.projects && (
                             <Button asChild variant="ghost" size="icon" className="project-writeup-link">
                                 <a
