@@ -190,6 +190,11 @@ html[data-navigating]::before {
     background: transparent;
     box-shadow: none;
 }
+@media (hover: hover) {
+    .language-trigger:hover {
+        background: var(--color-accent);
+    }
+}
 .language-trigger[data-state="open"] {
     background: var(--foreground);
     border-color: var(--foreground);
