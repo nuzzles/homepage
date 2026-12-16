@@ -258,7 +258,7 @@
         "results": "Résultats de recherche",
         "keyboard": "Utilisez les flèches haut et bas pour choisir un résultat, puis appuyez sur Entrée pour l’ouvrir.",
         "label": "Rechercher",
-        "placeholder": "Rechercher des pages et articles",
+        "placeholder": "Rechercher",
         "close": "Fermer la recherche",
         "loading": "Recherche en cours…",
         "empty": "Aucun résultat.",

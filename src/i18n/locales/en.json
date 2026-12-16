@@ -258,7 +258,7 @@
         "results": "Search results",
         "keyboard": "Use the up and down arrows to choose a result, then press Enter to open it.",
         "label": "Search",
-        "placeholder": "Search pages and posts",
+        "placeholder": "Search this site",
         "close": "Close search",
         "loading": "Searching…",
         "empty": "No results found.",
