@@ -45,7 +45,7 @@ export const ProfileSocials = ({
                         </a>
                     )}
                     <EmailDialog key={profile.id} encodedEmail={profile.encodedEmail}>
-                        <Button variant="ghost" className="rounded-none hover:bg-transparent">
+                        <Button variant="ghost" className="hover:bg-transparent">
                             <FontAwesomeIcon icon={faEnvelope} aria-hidden="true" />
                             <span>{t("home.revealEmail")}</span>
                         </Button>
