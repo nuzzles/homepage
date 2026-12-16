@@ -89,7 +89,8 @@ export const HomePage = ({ preview, holiday }: { preview?: Preview; holiday?: Ho
                                     i18nKey="home.greeting"
                                     values={{ name: profile.firstName }}
                                     components={{ highlight: <MarkerUnderline /> }}
-                                />{"\u00a0"}
+                                />
+                                {"\u00a0"}
                                 <span className="greeting-wave" aria-hidden="true">
                                     👋
                                 </span>
