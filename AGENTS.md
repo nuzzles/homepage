@@ -152,9 +152,11 @@ and distinguish Spencer's contribution from the team's achievements.
   post feed, with the five newest posts and a date, title, and description in each row. Local development and deployed dev include drafts
   with a translated Draft badge; staging and production exclude drafts, and future-dated posts stay excluded.
   Show Draft and Opinion badges beneath each title; blog titles and excerpts remain English.
-  Project cards contain
-  only a title, description, and boxed external-link indicator and open in new tabs.
-  The external-link marker uses the shared yellow accent, a 36px square, and a 22px icon.
+  Project cards use the shared panel radius and separate, rounded controls.
+  Keep the title, star count, description, and card background noninteractive.
+  Only the external-link button and optional Learn more link open new tabs.
+  Darken the yellow button on hover and preserve visible keyboard focus on each control.
+  The external-link marker uses the shared yellow accent, a rounded 36px box, and a 22px icon.
 - Spencer's former blog About URL redirects to his site About page. Keep the blog's
   ownership, contribution, and license information on that translated page.
 

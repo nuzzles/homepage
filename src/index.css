@@ -1085,24 +1085,12 @@ html[data-navigating]::before {
 .project-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-inline-start: 1px solid var(--color-border);
-    border-top: 1px solid var(--color-border);
+    gap: var(--space-4);
 }
 .project-card {
     position: relative;
-    padding: var(--space-6) var(--space-6) 52px;
-    background: var(--card);
-    border-inline-end: 1px solid var(--color-border);
-    border-bottom: 1px solid var(--color-border);
-    transition: background-color 160ms;
-}
-.project-card:hover {
-    background: var(--muted);
-}
-.project-card:hover h3,
-.project-card:has(:focus-visible) h3 {
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
+    display: grid;
+    min-width: 0;
 }
 .project-card-heading {
     display: flex;
@@ -1136,26 +1124,27 @@ html[data-navigating]::before {
 .project-stars-count {
     text-box: trim-both cap alphabetic;
 }
-.project-card-link {
-    display: block;
+.project-card-content {
+    min-width: 0;
+    padding: var(--space-5) var(--space-5) var(--space-16);
+    overflow-wrap: anywhere;
 }
-.project-card-link::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-}
+.project-card-link,
 .project-writeup-link {
     position: absolute;
-    inset-inline-end: 36px;
-    bottom: 0;
-    z-index: 1;
-    width: auto;
-    max-width: calc(100% - 44px);
+    inset-inline-end: var(--space-2);
+    bottom: var(--space-2);
+    width: 44px;
     height: 44px;
     padding: var(--space-1);
-    align-items: center;
     --focus-outline-offset: -2px;
 }
+.project-writeup-link {
+    inset-inline-end: 52px;
+    width: auto;
+    max-width: calc(100% - 60px);
+}
+.project-card-link:hover,
 .project-writeup-link:hover {
     background: transparent;
 }
@@ -1182,15 +1171,19 @@ html[data-navigating]::before {
     }
 }
 .external-link-marker {
-    position: absolute;
-    inset-inline-end: 0;
-    bottom: 0;
+    border-radius: var(--control-radius);
     display: grid;
     place-items: center;
     width: 36px;
     height: 36px;
     background: var(--accent-yellow);
     color: var(--foreground);
+    transition: background-color 200ms ease-in-out;
+}
+@media (hover: hover) {
+    .project-card-link:hover .external-link-marker {
+        background-color: color-mix(in srgb, var(--accent-yellow) 86%, var(--foreground));
+    }
 }
 .external-link-marker svg {
     width: 22px;
@@ -1469,9 +1462,6 @@ html[data-navigating]::before {
     .latest-list > li {
         grid-template-columns: minmax(0, 1fr);
         gap: 10px;
-    }
-    .project-card {
-        padding: var(--space-5) var(--space-6) var(--space-12);
     }
     .about-layout {
         display: block;

@@ -115,14 +115,18 @@
     align-items: start;
     gap: var(--space-6) var(--layout-gap);
     padding-block: var(--space-8) var(--space-12);
-    border-top: 1px solid var(--border-color);
-    border-start-start-radius: 0;
-    border-start-end-radius: 0;
+    border-radius: var(--panel-radius);
     color: inherit;
     text-decoration: none;
 }
-.editorial-spread:first-child {
-    border-top: 0;
+.editorial-spread + .editorial-spread {
+    position: relative;
+}
+.editorial-spread + .editorial-spread::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    border-top: 1px solid var(--border-color);
 }
 .editorial-spread > * {
     min-width: 0;
