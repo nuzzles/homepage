@@ -132,6 +132,13 @@ html[data-navigating]::before {
     text-decoration: underline;
     text-underline-offset: 3px;
 }
+@media (hover: hover) {
+    .biography a:hover,
+    .about-link a:hover {
+        text-decoration-color: var(--link-hover);
+        text-decoration-thickness: 2px;
+    }
+}
 .affiliation {
     display: inline-flex;
     align-items: baseline;
@@ -1958,6 +1965,7 @@ html[data-navigating]::before {
 .profile-hero:is([data-theme="halloween"], [data-theme="new-year"]) .hero-copy {
     --foreground: var(--primary-foreground);
     --primary: var(--primary-foreground);
+    --link-hover: var(--accent-yellow);
     color: var(--foreground);
 }
 .profile-hero:is([data-theme="halloween"], [data-theme="new-year"]) .affiliation-icon img {
