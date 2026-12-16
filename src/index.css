@@ -1041,6 +1041,25 @@ html[data-navigating]::before {
 .section-heading > a svg {
     width: 16px;
 }
+@media (hover: hover) {
+    .section-heading > a:hover {
+        color: var(--link-hover);
+    }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .section-heading > a {
+        transition: color 150ms ease;
+    }
+    .section-heading > a svg {
+        transition: translate 150ms ease;
+    }
+    .section-heading > a:hover svg {
+        translate: var(--space-1);
+    }
+    .section-heading > a:dir(rtl):hover svg {
+        translate: calc(-1 * var(--space-1));
+    }
+}
 .project-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
