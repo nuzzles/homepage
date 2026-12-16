@@ -54,7 +54,7 @@ export const LatestPosts = () => {
             <div className="section-heading">
                 <h2 id="latest-title">{t("latest.title")}</h2>
                 <a className="text-link" href={blog}>
-                    {t("latest.more")} <ArrowRight aria-hidden="true" />
+                    {t("latest.more")} <ArrowRight aria-hidden="true" className="rtl:rotate-180" />
                 </a>
             </div>
             <ol className="latest-list">
