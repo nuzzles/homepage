@@ -113,8 +113,8 @@ and distinguish Spencer's contribution from the team's achievements.
   so the React and Hugo pages stay consistent. Colors, spacing, radii, shadows, and type scales come from `src/design-tokens.css`; do not introduce a separate blog palette or font system.
 - The blog is coupled to Spencer: keep its Hugo config, content, layouts, and assets in
   `blog/`. Do not add profile-generic blog configuration or a Sara blog.
-- Keyboard focus comes from `src/focus.css` and the shared focus tokens: a square 2px outline,
-  inset for action-bar cells and menu items. Do not add competing button rings or blog focus styles.
+- Use the shared 2px outline in `src/focus.css` and preserve each control’s existing corner radius.
+  Inset the outline for action-bar cells and menu items. Do not add competing button rings or blog focus styles.
 - Preserve visible keyboard focus, 44px control targets, reduced-motion support,
   and logical spacing for Persian RTL layouts. The language menu uses a globe trigger, a dark open state, a translated heading,
   and spacious native-language choices with a check for the current language. Keep

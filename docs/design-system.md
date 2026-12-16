@@ -49,10 +49,10 @@ Token contrast calculations: primary text on paper 17.50:1, secondary text on pa
 6.26:1, secondary text on raised surfaces 5.98:1, primary-button text 17.50:1, and
 link-hover text on paper 6.46:1. These are token checks, not a WCAG certification.
 
-Keyboard focus is shared through `src/focus.css`: a square 2px outline in the focus
-color, with a 3px gap. Action-bar cells and menu items inset the same outline to
-avoid clipping. Focused controls use square corners; buttons do not add a second
-box-shadow ring. Every action-bar item uses `SocialBarAction`.
+The shared 2px keyboard outline in `src/focus.css` follows each control’s existing
+corner radius with a 3px gap. Action-bar cells and menu items inset the outline to
+avoid clipping. The search input uses a 2px underline and restores the outline in
+forced colors. Every action-bar item uses `SocialBarAction`.
 
 About and How I work share `MarkdownReadingLayout`, including collapsible Contents,
 scroll highlighting, and translated Markdown. `ContentHeading` adds accessible `#`
@@ -63,7 +63,7 @@ shared appearance. Contents labels omit the decorative permalink character.
 The language control takes its compact trigger, dark open state, muted panel heading,
 and generous menu spacing from Anthropic’s navigation. A globe identifies language
 selection; the menu lists all native-language names and checks the current choice.
-Keep square focus outlines and the blog’s English-only tooltip.
+The trigger and tiles stay rounded on focus. The blog retains its English-only tooltip.
 
 `ContentsHeader` supplies the same title and disclosure control to React reading
 pages and Hugo output. Labels live under `contents` in the locale files. About and

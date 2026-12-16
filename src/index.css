@@ -217,10 +217,6 @@ html[data-navigating]::before {
     font-size: var(--type-sm);
     font-weight: 400;
 }
-/* Radix temporarily focuses the popup before an individual tile. */
-.language-menu:focus-visible {
-    --focus-radius: var(--panel-radius);
-}
 .language-options {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1846,9 +1842,6 @@ html[data-navigating]::before {
     color: var(--foreground);
     font-size: var(--type-body);
     box-shadow: var(--shadow-soft);
-}
-.stats-popover:focus-visible {
-    --focus-radius: var(--panel-radius);
 }
 .stats-popover-heading {
     margin: 0;
