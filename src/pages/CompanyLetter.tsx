@@ -9,7 +9,7 @@ import { useProfile } from "@/hooks/useProfile"
 import { useProfileNavigation } from "@/hooks/useProfileNavigation"
 import { MarkdownBody } from "@/components/MarkdownReadingLayout"
 
-export function ProfileLetter({ source }: { source: string }) {
+export function CompanyLetter({ source }: { source: string }) {
     usePageAnchor()
     const { t } = useLanguage()
     const { fullName } = useProfile()

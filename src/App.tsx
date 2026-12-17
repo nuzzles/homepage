@@ -15,8 +15,18 @@ import type { ProfileId } from "@/profiles"
 import { ResumePage } from "@/pages/ResumePage"
 import { NotFoundPage } from "@/pages/NotFoundPage"
 
-const DesignLetter = lazy(() => import("@/pages/DesignLetter"))
-const DeveloperLetter = lazy(() => import("@/pages/DeveloperLetter"))
+const companyLetters = getProfile("spencer").companyLetters?.map((path) => ({
+    path,
+    Letter: lazy(async () => {
+        const slug = path.slice(1)
+        const [{ CompanyLetter }, { default: source }] = await Promise.all([
+            import("@/pages/CompanyLetter"),
+            import(`./content/letters/${slug}.md?raw`),
+        ])
+        return { default: () => <CompanyLetter source={source} /> }
+    }),
+}))
+
 const HolidayPage = lazy(() => import("@/pages/HolidayPage"))
 const AboutPage = lazy(() => import("@/pages/AboutPage").then((module) => ({ default: module.AboutPage })))
 const ProjectsPage = lazy(() => import("@/pages/ProjectsPage").then((module) => ({ default: module.ProjectsPage })))
@@ -68,13 +78,8 @@ function App() {
     const profileSite = isProfileId(site) ? site : null
     const homeElement = profileSite ? <ProfileHomeRoute profileId={profileSite} /> : <ProfileSelectorPage />
 
-    const letterRoutes = () => {
-        const { designLetter, developerLetter } = getProfile("spencer")
-        return [
-            { page: designLetter, Letter: DesignLetter },
-            { page: developerLetter, Letter: DeveloperLetter },
-        ].map(({ page, Letter }) => {
-            if (!page) return null
+    const letterRoutes = () =>
+        companyLetters?.map(({ path, Letter }) => {
             const element = (
                 <ProfileProvider profileId="spencer">
                     <Letter />
@@ -89,13 +94,12 @@ function App() {
                 </>
             )
             return (
-                <Fragment key={page.path}>
-                    {profileSite === "spencer" && routes(page.path)}
-                    {isLocal && (!profileSite || profileSite === "spencer") && routes("/spencer" + page.path)}
+                <Fragment key={path}>
+                    {profileSite === "spencer" && routes(path)}
+                    {isLocal && (!profileSite || profileSite === "spencer") && routes("/spencer" + path)}
                 </Fragment>
             )
         })
-    }
 
     const holidayRoutes = (prefix = "") => {
         const page = getProfile("spencer").holidayPreview
