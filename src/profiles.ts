@@ -97,6 +97,7 @@ export interface ProfileConfig {
     lastModified: string
     howIWork?: ProfilePageConfig
     projectsPage?: ProfilePageConfig
+    companyLetters?: readonly string[]
     holidayPreview?: Pick<ProfilePageConfig, "path">
     readingList?: ProfilePageConfig
     about?: ProfilePageConfig

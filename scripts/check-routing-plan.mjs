@@ -28,6 +28,8 @@ function route(distribution, uri) {
 const allPaths = new Set(BUILD_SITES.flatMap((site) => getSitePages(site).map(({ route }) => route)))
 const preview = getProfile("spencer").holidayPreview.path
 allPaths.add(preview)
+const letters = new Set(getProfile("spencer").companyLetters)
+for (const path of letters) allPaths.add(path)
 for (const site of BUILD_SITES) {
     const { baseUrl } = getStaticSiteMetadata(site)
     const distribution = distributions.find(({ aliases }) => aliases.includes(new URL(baseUrl).hostname))
@@ -40,7 +42,8 @@ for (const site of BUILD_SITES) {
         for (const { href } of getLanguageAlternates(baseUrl, path)) {
             const pathname = new URL(href).pathname
             for (const uri of new Set([pathname.replace(/\/$/, "") || "/", pathname.replace(/\/?$/, "/")])) {
-                const expected = pages.has(path) ? "/index.html" : uri
+                const expected =
+                    site === "spencer" && letters.has(path) ? "/unlisted.html" : pages.has(path) ? "/index.html" : uri
                 assert.equal(route(distribution, uri).uri, expected, baseUrl + uri)
             }
         }

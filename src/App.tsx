@@ -15,6 +15,18 @@ import type { ProfileId } from "@/profiles"
 import { ResumePage } from "@/pages/ResumePage"
 import { NotFoundPage } from "@/pages/NotFoundPage"
 
+const companyLetters = getProfile("spencer").companyLetters?.map((path) => ({
+    path,
+    Letter: lazy(async () => {
+        const slug = path.slice(1)
+        const [{ CompanyLetter }, { default: source }] = await Promise.all([
+            import("@/pages/CompanyLetter"),
+            import(`./content/letters/${slug}.md?raw`),
+        ])
+        return { default: () => <CompanyLetter source={source} /> }
+    }),
+}))
+
 const HolidayPage = lazy(() => import("@/pages/HolidayPage"))
 const AboutPage = lazy(() => import("@/pages/AboutPage").then((module) => ({ default: module.AboutPage })))
 const ProjectsPage = lazy(() => import("@/pages/ProjectsPage").then((module) => ({ default: module.ProjectsPage })))
@@ -65,6 +77,29 @@ function App() {
     const isLocal = isLocalProfileHostname(window.location.hostname)
     const profileSite = isProfileId(site) ? site : null
     const homeElement = profileSite ? <ProfileHomeRoute profileId={profileSite} /> : <ProfileSelectorPage />
+
+    const letterRoutes = () =>
+        companyLetters?.map(({ path, Letter }) => {
+            const element = (
+                <ProfileProvider profileId="spencer">
+                    <Letter />
+                </ProfileProvider>
+            )
+            const routes = (path: string) => (
+                <>
+                    <Route path={path} element={element} />
+                    {["/en", "/fr", "/fa"].map((prefix) => (
+                        <Route key={prefix} path={prefix + path} element={<Navigate to={path} replace />} />
+                    ))}
+                </>
+            )
+            return (
+                <Fragment key={path}>
+                    {profileSite === "spencer" && routes(path)}
+                    {isLocal && (!profileSite || profileSite === "spencer") && routes("/spencer" + path)}
+                </Fragment>
+            )
+        })
 
     const holidayRoutes = (prefix = "") => {
         const page = getProfile("spencer").holidayPreview
@@ -176,6 +211,7 @@ function App() {
                 <main className="app-shell">
                     <Suspense fallback={null}>
                         <Routes>
+                            <Route element={<LocalizedLayout lang="en" persist={false} />}>{letterRoutes()}</Route>
                             <Route element={<PreferredLanguageLayout />}>
                                 {howIWorkRoutes()}
                                 {readingListRoutes()}

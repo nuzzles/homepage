@@ -1,6 +1,7 @@
 function handler(event) {
     var request = event.request;
     var pages = ${paths};
+    var unlisted = ${unlisted_paths};
     var languages = ${language_prefixes};
     var readingList = ${reading_list_path};
     var path = request.uri.replace(/\/$/, "") || "/";
@@ -16,7 +17,7 @@ function handler(event) {
         };
     }
     if (pages.indexOf(page) >= 0) {
-        request.uri = "/index.html";
+        request.uri = unlisted.indexOf(page) >= 0 ? "/unlisted.html" : "/index.html";
     }
     return request;
 }
