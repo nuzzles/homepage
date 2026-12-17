@@ -29,7 +29,7 @@ afterEach(async () => {
 
 const render = async (path: string) => {
     window.history.replaceState({}, "", path)
-    await act(async () => root.render(<App />))
+    await act(async () => root.render(<App key={path} />))
     await act(() => vi.dynamicImportSettled())
 }
 
@@ -62,6 +62,25 @@ describe("rendered search metadata", () => {
             expect(links.map((link) => [link.hreflang, link.href]).sort()).toEqual(alternates)
         }
     )
+
+    it.each(["/why-anthropic", "/why-openai"])("keeps %s unlisted and specific to Spencer", async (path) => {
+        expect(getSitemapXml("spencer")).not.toContain(path)
+        localStorage.setItem("preferredLanguage", "fa")
+        for (const prefix of ["", "/en", "/fr", "/fa"]) {
+            await render(prefix + path)
+            expect(window.location.pathname).toBe(path)
+            expect(document.documentElement.lang).toBe("en-US")
+            expect(localStorage.getItem("preferredLanguage")).toBe("fa")
+            expect(container.querySelector('button[aria-label="English Only"]')).not.toBeNull()
+            expect(container.querySelector("#letter-title")).not.toBeNull()
+            expect(document.head.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex, follow")
+            expect(document.head.querySelector('link[rel="canonical"], link[hreflang]')).toBeNull()
+            expect(container.querySelector(`a[href$="${path}"]`)).toBeNull()
+        }
+        document.documentElement.dataset.site = "sara"
+        await render(path)
+        expect(container.querySelector("#letter-title")).toBeNull()
+    })
 
     it("replaces metadata on navigation and excludes error pages from canonical clusters", async () => {
         await render("/fr/about")

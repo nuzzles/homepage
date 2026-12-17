@@ -8,6 +8,8 @@
             "stg": "spencer-stg.imbleau.com",
             "prod": "spencer.imbleau.com"
         },
+        "designLetter": { "path": "/why-anthropic" },
+        "developerLetter": { "path": "/why-openai" },
         "holidayPreview": { "path": "/holidays" },
         "heroIllustration": {
             "src": "/images/couple-portrait.webp",

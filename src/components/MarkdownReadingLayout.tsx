@@ -39,6 +39,20 @@ const headings: Components = {
     ),
 }
 
+export const MarkdownBody = ({
+    body,
+    prefix,
+    components,
+}: {
+    body: string
+    prefix: string
+    components?: Components
+}) => (
+    <Markdown remarkPlugins={[remarkGfm, [remarkHeadingIds, { prefix }]]} components={{ ...components, ...headings }}>
+        {body}
+    </Markdown>
+)
+
 export const MarkdownReadingLayout = ({
     sections,
     introduction,
@@ -53,14 +67,6 @@ export const MarkdownReadingLayout = ({
     components?: Components
 }) => {
     const { language } = useLanguage()
-    const renderMarkdown = (body: string, prefix: string) => (
-        <Markdown
-            remarkPlugins={[remarkGfm, [remarkHeadingIds, { prefix }]]}
-            components={{ ...components, ...headings }}
-        >
-            {body}
-        </Markdown>
-    )
     return (
         <div className="about-layout">
             <div className="markdown-sidebar">
@@ -74,13 +80,13 @@ export const MarkdownReadingLayout = ({
             >
                 {introduction && (
                     <div id={introductionId} className="markdown-introduction">
-                        {renderMarkdown(introduction, "introduction")}
+                        <MarkdownBody body={introduction} prefix="introduction" components={components} />
                     </div>
                 )}
                 {sections.map(({ id, title, body }) => (
                     <section id={id} key={id}>
                         <ContentHeading anchorId={id}>{title}</ContentHeading>
-                        {renderMarkdown(body, id)}
+                        <MarkdownBody body={body} prefix={id} components={components} />
                     </section>
                 ))}
             </article>

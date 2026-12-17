@@ -6,7 +6,13 @@ import { useLanguage } from "@/hooks/useLanguage"
 import { useProfile } from "@/hooks/useProfile"
 import { useProfileNavigation } from "@/hooks/useProfileNavigation"
 
-export const ProfileHeader = ({ current = "home" }: { current?: "home" | "about" | "blog" | "none" }) => {
+export const ProfileHeader = ({
+    current = "home",
+    englishOnly = current === "blog",
+}: {
+    current?: "home" | "about" | "blog" | "none"
+    englishOnly?: boolean
+}) => {
     const { t } = useLanguage()
     const profile = useProfile()
     const { home, about, blog, reloadDocument } = useProfileNavigation()
@@ -32,7 +38,7 @@ export const ProfileHeader = ({ current = "home" }: { current?: "home" | "about"
                 )}
                 {profile.id === "spencer" && <SiteSearch />}
             </nav>
-            <LanguageSwitcher englishOnly={current === "blog"} />
+            <LanguageSwitcher englishOnly={englishOnly} />
         </header>
     )
 }

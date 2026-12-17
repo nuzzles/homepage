@@ -4,13 +4,13 @@ import { useLanguage } from "@/hooks/useLanguage"
 import type { SupportedLanguage } from "@/i18n/i18n"
 import { savePreferredLanguage } from "@/i18n/languagePreference"
 
-export const LocalizedLayout = ({ lang }: { lang: SupportedLanguage }) => {
+export const LocalizedLayout = ({ lang, persist = true }: { lang: SupportedLanguage; persist?: boolean }) => {
     const { setLanguage } = useLanguage()
 
     useEffect(() => {
-        savePreferredLanguage(lang)
+        if (persist) savePreferredLanguage(lang)
         setLanguage(lang)
-    }, [lang, setLanguage])
+    }, [lang, persist, setLanguage])
 
     return <Outlet />
 }
