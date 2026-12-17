@@ -4,7 +4,7 @@ Iâ€™m optimistic enough about AI to want it involved in my everyday life. Thatâ€
 
 ## Mission over hype
 
-The AI space is full of noise and work that isn't based on human needs. Anthropic is the only AI company that is aligned with my mission of helping humans thrive _safely_. Those are first-class concerns at Anthropic, and to me.
+No AI lab can ensure a good future alone, and the AI space is full of noise and work that isn't based on human needs. Anthropic is the only AI company that is aligned with my mission of helping humans thrive _safely_. Those are first-class concerns at Anthropic, and to me.
 
 ## Ethics matter
 
