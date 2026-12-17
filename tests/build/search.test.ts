@@ -1,4 +1,5 @@
 import { expect, it } from "vitest"
+import profiles from "../../profiles.json"
 import { buildSearch, profileRecords } from "../../scripts/search"
 
 it.each(["en", "fr", "fa"])("indexes public About accounts and the biography in %s", async (language) => {
@@ -6,6 +7,13 @@ it.each(["en", "fr", "fa"])("indexes public About accounts and the biography in 
     const about = records.find((record) => record.url === `/${language}/about`)
     for (const term of ["Calendly", "simbleau", "@nuzzles", "Nominal"]) {
         expect(about?.content).toContain(term)
+    }
+})
+
+it.each(["en", "fr", "fa"])("excludes company letters from %s search results", async (language) => {
+    const records = await profileRecords(language, "")
+    for (const path of profiles.spencer.companyLetters) {
+        expect(records.some(({ url }) => url.endsWith(path))).toBe(false)
     }
 })
 

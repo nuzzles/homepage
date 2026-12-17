@@ -7,9 +7,11 @@ locals {
   }
   language_prefixes = [for language in jsondecode(file("${path.module}/../src/i18n/languages.json")) : language.urlPrefix]
   # Both the cache behaviors and their function use the same per-site page inventory.
+  unlisted_paths = { for site in keys(local.sites) : site => try(local.profile_config[site].companyLetters, []) }
   spa_paths = {
     for site in keys(local.sites) : site => concat(
       ["/"],
+      local.unlisted_paths[site],
       site == "selector" ? [] : ["/resume"],
       [for page in try(local.profile_config[site], {}) : page.path if can(page.path)],
       [for project in try(local.profile_config[site].projects, []) :
@@ -52,6 +54,7 @@ resource "aws_cloudfront_function" "spa_router" {
   comment = "Resolve direct requests for client-side website routes."
   publish = true
   code = templatefile("${path.module}/functions/spa-router.js", {
+    unlisted_paths    = jsonencode(local.unlisted_paths[each.key])
     paths             = jsonencode(local.spa_paths[each.key])
     language_prefixes = jsonencode(local.language_prefixes)
     reading_list_path = jsonencode(local.reading_list_paths[each.key])

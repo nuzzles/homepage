@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
 import { readFile, writeFile } from "node:fs/promises"
 import { resolve } from "node:path"
-import { notFoundDocument } from "./src/notFoundDocument.ts"
+import { notFoundDocument, unlistedDocument } from "./src/notFoundDocument.ts"
 import { getRobotsTxt, getSitemapXml, getStaticSiteMetadata, isBuildSite, type BuildSite } from "./src/siteMetadata.ts"
 import { getProfile, PROFILE_CARD_IMAGE_SIZES, PROFILE_ENTRIES, PROFILE_HERO_IMAGE_SIZES } from "./src/profiles.ts"
 
@@ -116,6 +116,9 @@ const sitePlugin = (site: BuildSite, documentSite: BuildSite | "local"): Plugin 
             const directory = options.dir ?? "dist"
             const html = await readFile(resolve(directory, "index.html"), "utf8")
             await writeFile(resolve(directory, "404.html"), notFoundDocument(html))
+            if (site !== "selector" && getProfile(site).companyLetters?.length) {
+                await writeFile(resolve(directory, "unlisted.html"), unlistedDocument(html))
+            }
         },
     }
 }
