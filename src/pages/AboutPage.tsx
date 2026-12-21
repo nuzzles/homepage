@@ -1,3 +1,4 @@
+import { DailyPainting } from "@/components/DailyPainting"
 import { BiographyText } from "@/components/ProfileBiography"
 import { MarkdownReadingLayout } from "@/components/MarkdownReadingLayout"
 import { AfterHydration } from "@/components/AfterHydration"
@@ -61,6 +62,7 @@ export const AboutPage = () => {
                                     </figcaption>
                                 </figure>
                             )
+                        if (children === "::painting") return <DailyPainting />
                         if (children === "::identity")
                             return (
                                 <table className="identity-table">

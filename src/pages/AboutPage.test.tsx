@@ -13,6 +13,7 @@ const translations = { en, fr, fa }
 let root: Root
 let container: HTMLDivElement
 beforeEach(async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }))
     localStorage.clear()
     document.cookie = "preferredLanguage=; Path=/; Max-Age=0"
     await i18n.changeLanguage("en")
@@ -225,6 +226,35 @@ describe("About and portfolio routes", () => {
             expect(link.getAttribute("rel")).toContain("noopener")
         }
     )
+
+    it.each(languages)("shows the dated medium painting in the %s credits", async (lang) => {
+        const image = "https://api.imbleau.art/today.jpg?year=2026&month=12&day=21"
+        const art = { title: "Pink Blessing Marsh", alt_text: "A creek through golden grass", image }
+        const request = vi.fn(async () => Response.json(art))
+        vi.stubGlobal("fetch", request)
+        await render("spencer", `/${lang}/about`)
+        expect(request).toHaveBeenCalledWith("https://api.imbleau.art/today.json", expect.anything())
+        const credits = container.querySelector("#credit")!
+        expect(credits.querySelector('a[href="https://imbleau.art/about"]')?.textContent).toBeTruthy()
+        expect(credits.querySelector("figcaption")?.textContent).toBe(art.title)
+        const painting = credits.querySelector("img")!
+        expect(painting.src).toBe(image + "&size=720")
+        expect(painting.alt).toBe(art.alt_text)
+
+        await act(async () => {
+            painting.dispatchEvent(new Event("error"))
+        })
+        expect(credits.querySelector("figure")).toBeNull()
+        expect(credits.querySelector('a[href="https://imbleau.art/today"]')).not.toBeNull()
+    })
+
+    it("keeps the thank-you and gallery links when no painting is available", async () => {
+        await render("spencer", "/about")
+        const credit = container.querySelector('#credit a[href="https://imbleau.art/about"]')!.closest("p")!
+        expect(credit.textContent).toBe("Thank you to my Mom for continuing to paint. Here's her painting of the day.")
+        expect(credit.querySelector('a[href="https://imbleau.art/today"]')).not.toBeNull()
+        expect(container.querySelector("#credit figure")).toBeNull()
+    })
 
     it("collapses and expands the contents with an accessible toggle", async () => {
         await render("local", "/en/spencer/about")

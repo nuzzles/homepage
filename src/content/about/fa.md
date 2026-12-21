@@ -34,6 +34,10 @@
 
 از همسرم، [سارا](https://sara.imbleau.com/)، صمیمانه سپاسگزارم.
 
+از [مامانم](https://imbleau.art/about) ممنونم که همچنان نقاشی می‌کشد. این هم [نقاشی امروز او](https://imbleau.art/today).
+
+::painting
+
 آیکون‌های شخصیت Clawd در پایین صفحه اثر [Icons8](https://icons8.com/icons/set/anthropic-claude) هستند.
 
 چیدمان این وب‌سایت تا حد زیادی از وب‌سایت [Den](https://den.dev/) الهام گرفته است.
