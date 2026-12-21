@@ -34,7 +34,7 @@ The text of this blog is licensed under [CC BY 4.0](https://creativecommons.org/
 
 Special thanks to my wife, [Sara](https://sara.imbleau.com/).
 
-Thank you to [my Mom](https://imbleau.art/about) for continuing to paint. Here's her [painting of the day](https://imbleau.art/today).
+Thank you to my mom, [RoseLynn](https://imbleau.art/about), for continuing to paint. Here's her [painting of the day](https://imbleau.art/today).
 
 ::painting
 
