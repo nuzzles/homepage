@@ -34,7 +34,7 @@
 
 از همسرم، [سارا](https://sara.imbleau.com/)، صمیمانه سپاسگزارم.
 
-از [مامانم](https://imbleau.art/about) ممنونم که همچنان نقاشی می‌کشد. این هم [نقاشی امروز او](https://imbleau.art/today).
+از مامانم، [رزلین](https://imbleau.art/about)، ممنونم که همچنان نقاشی می‌کشد. این هم [نقاشی امروز او](https://imbleau.art/today).
 
 ::painting
 

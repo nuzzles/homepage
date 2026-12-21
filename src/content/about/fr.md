@@ -34,7 +34,7 @@ Les textes de ce blog sont sous licence [CC BY 4.0](https://creativecommons.org/
 
 Un merci tout particulier à ma femme, [Sara](https://sara.imbleau.com/).
 
-Merci à [ma maman](https://imbleau.art/about) de continuer à peindre. Voici son [tableau du jour](https://imbleau.art/today).
+Merci à ma maman, [RoseLynn](https://imbleau.art/about), de continuer à peindre. Voici son [tableau du jour](https://imbleau.art/today).
 
 ::painting
 
