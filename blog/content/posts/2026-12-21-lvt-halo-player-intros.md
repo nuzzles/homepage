@@ -1,5 +1,5 @@
 ---
-title: "Using Bevy for live broadcast computer graphics"
+title: "Bevy for Broadcast (LVT Halo)"
 description: "How I built LVT Stage for Halo broadcasts, tested Bevy’s experimental ray tracing on an M1 Max, and shipped the player intros to LVT on Windows."
 date: 2026-12-21
 url: lvt-halo-player-intros/
