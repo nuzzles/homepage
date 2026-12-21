@@ -34,6 +34,10 @@ Les textes de ce blog sont sous licence [CC BY 4.0](https://creativecommons.org/
 
 Un merci tout particulier à ma femme, [Sara](https://sara.imbleau.com/).
 
+Merci à [ma maman](https://imbleau.art/about) de continuer à peindre. Voici son [tableau du jour](https://imbleau.art/today).
+
+::painting
+
 Les icônes de la mascotte Clawd dans le pied de page sont réalisées par [Icons8](https://icons8.com/icons/set/anthropic-claude).
 
 La mise en page de ce site s’inspire largement de celle de [Den](https://den.dev/).
