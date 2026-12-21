@@ -1,5 +1,5 @@
 ---
-title: "Building LVT Halo’s player intros in Bevy"
+title: "Using Bevy for live broadcast computer graphics"
 description: "How I built LVT Stage for Halo broadcasts, tested Bevy’s experimental ray tracing on an M1 Max, and shipped the player intros to LVT on Windows."
 date: 2026-12-21
 url: lvt-halo-player-intros/
@@ -30,6 +30,8 @@ draft: true
 </figure>
 
 TODO - Human writing. Start with the pitch to LVT for live LAN minimaps and credit Den and Okom for releasing Cartographer. Then say what you set out to try with LVT Stage and what you owned from prototype through delivery.
+
+TODO - Human writing. Add one sentence about your earlier work on live telemetry and Earth digital twin graphics for New Shepard and New Glenn. [Blue Origin live broadcast](https://spencer.imbleau.com/projects/blue-origin-broadcast)
 
 ## 1. Lighting eight Spartans
 
