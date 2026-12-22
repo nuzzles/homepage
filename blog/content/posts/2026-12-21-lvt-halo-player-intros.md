@@ -4,7 +4,6 @@ description: "Using Bevy for live broadcast graphics, in coordination with LVT P
 date: 2026-12-21
 url: bevy-for-broadcast-lvt/
 tags: [halo, rust, graphics]
-draft: true
 ---
 
 <figure class="evidence-figure">
