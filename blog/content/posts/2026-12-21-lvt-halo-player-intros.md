@@ -31,18 +31,18 @@ draft: true
 
 The video above shows the final result of a tool called LVT Stage, built with [Bevy](https://bevy.org) in about a week with AI assistance.
 
-Following [my blog on Reverse-engineering Halo: Infinite's Theater films](/blog/ai/rust/2026/09/14/halo-infinite-theater-format-astra.html), it was my opinion that Halo Theater can be reverse engineered with AI now. Halo Theater is "solved," so I reached out individually to LVT Productions (the largest grassroots eSports host in Halo) to see how I could volunteer my technical support on Halo broadcast work.
+After writing [my blog on Reverse-engineering Halo: Infinite's Theater films](/blog/ai/rust/2026/09/14/halo-infinite-theater-format-astra.html), I was of the opinion that Halo Theater can be reverse engineered with AI now. Halo Theater is "solved," so I reached out individually to LVT Productions (the largest grassroots eSports host in Halo) to see how I could volunteer my technical support on Halo broadcast work.
 
 ## The community AI rush
 
-We talked about making a replay tool for casters, and I connected with some other technical community interested in Halo. I connected with Den, Okom, HaloQuery, and a handful of other people in the technical community. This turned into an AI rush of technical contributors all strip-mining the game in different directions for technical findings, some with broadcast potential.
+We talked about making a replay tool for casters, and I connected with others in the technical community interested in Halo. I connected with Den, Okom, HaloQuery, and a handful of other people in the technical community. This turned into an AI rush of technical contributors all strip-mining the game in different directions for technical findings, some with broadcast potential.
 
-- [Den and Okom released Cartographer, a live minimap HUD for broadcast that was aired during an LVT Lan](https://www.reddit.com/r/CompetitiveHalo/comments/1xxhqgv/shoutout_to_uopenspartan_for_the_map_overlay_in/).
+- [Den and Okom released Cartographer, a live minimap HUD for broadcast that was aired during an LVT LAN](https://www.reddit.com/r/CompetitiveHalo/comments/1xxhqgv/shoutout_to_uopenspartan_for_the_map_overlay_in/).
 - [HaloQuery added a Theater replay tool](https://haloquery.com/#replays), and [LevelUp added a Theater replay tool](https://www.reddit.com/r/CompetitiveHalo/comments/1xdfzyt/levelup_i_decoded_halo_infinites_theater_films_so/) too.
 - [I released LVT Stage](https://www.reddit.com/r/CompetitiveHalo/comments/1ydsfhk/lvt_halo_unveils_cool_new_player_intro_graphics/).
 - [I released a Rust Film parser to halo_api](https://github.com/nuzzles/halo_api) with [benchmarks](https://nuzzles.github.io/halo_api/).
 - [Den discovered MMR data in the Halo: Infinite client](https://github.com/OpenSpartan/mmr).
-- [TasteThePainbow released an 3d armory and Theater replay tool](https://github.com/llampwall/hindsight).
+- [TasteThePainbow released a 3D armory and Theater replay tool](https://github.com/llampwall/hindsight).
 
 For some time, I did distract myself with _yet another_ Theater replay tool. I thought mine could be more optimized for broadcast with large photo cards and fun effects, but I stopped when a better idea came.
 
@@ -56,13 +56,13 @@ Originally, I was writing my own Halo Theater tool, which looked a little like t
 
 The thought was that we could have a replay "magic wall" for post-game highlights, but I quickly found out some issues with that. For one, Halo: Infinite's LAN games don't upload films to the Halo Studios API, which lowers the usefulness to online tournaments only. Secondly, I didn't want to be the fourth person in the group making a Theater replay tool.
 
-I went back to LVT, and we worked together on the idea for a new pre-intro cinematic tool that would become "LVT Stage". I began working on reverse-engineering the spartan models with help from the community. Using a similar technique to [the first blog](/blog/ai/rust/2026/09/14/halo-infinite-theater-format-astra.html), I was able to fully realize rigged spartans with an AI companion.
+I went back to LVT, and we worked together on the idea for a new pre-intro cinematic tool that would become "LVT Stage". I began working on reverse-engineering the spartan models with help from the community. Using a technique similar to the one in [the first blog](/blog/ai/rust/2026/09/14/halo-infinite-theater-format-astra.html), I was able to fully realize rigged spartans with an AI companion.
 
 ![Spartan preview and profiling breakdown from before the bake was optimized.]({{% asset "assets/lvt-stage/spartan-bake-baseline.png" %}})
 
-The Spartan extraction tool was rapidly prototyped with ThreeJS and some Rust scripts to extract. A year ago I would've called this the "hard part done". Now, with AI, the hard part is shipping - and now we just have less than a week to finish the stage. No pressure!
+The Spartan extraction tool was rapidly prototyped with ThreeJS and some Rust scripts to extract the models. A year ago, I would've called this the "hard part done." Now, with AI, the hard part is shipping, and now we just have less than a week to finish the stage. No pressure!
 
-Now to working on the final solution, with [Bevy](https://bevy.org)!
+Now to work on the final solution with [Bevy](https://bevy.org)!
 
 ## Transition to Bevy
 
@@ -70,8 +70,8 @@ Bevy is my favorite technology for generating live graphics.
 
 - Bevy has a mature render pipeline, which is necessary for modern, impressive graphics (more on this below).
 - Bevy is a code-first game engine in Rust, which is easy to reason with for humans and agents.
-- I think Rust is generally better with agentic coding because it is compiled, typed, and memory safe. Generally, if I was going to pick a language where I am producing for a live audience - Rust is still that choice for me. I don't love the feeling of a "hanging guillotine" during production that I still get with other languages (especially Python).
-- Lastly, experience. I created computer graphics for [Blue Origin's live broadcast](https://spencer.imbleau.com/projects/blue-origin-broadcast) in Bevy with very low AI in late 2024, and it was still a joy to work with.
+- I think Rust is generally better with agentic coding because it is compiled, typed, and memory safe. Generally, if I were going to pick a language to produce for a live audience, Rust would still be that choice for me. I don't love the feeling of a "hanging guillotine" during production that I still get with other languages (especially Python).
+- Lastly, experience. I created computer graphics for [Blue Origin's live broadcast](https://spencer.imbleau.com/projects/blue-origin-broadcast) in Bevy with very little AI assistance in late 2024, and it was still a joy to work with.
 
 ## The shipping process
 
@@ -81,7 +81,7 @@ Turning this prototype into a production-ready offering had some real challenges
 
     ![Purple-armored Spartan next to a debug build profiling panel showing a 17.70-second bake.]({{% asset "assets/lvt-stage/spartan-bake-debug-purple-armor.png" %}})
 
-    I won't go deep on this topic, but AI was able to measure and optimize performance with human-assistance (me) from an average of 20 seconds to 5 seconds, about four times as fast. 5 seconds seemed acceptable.
+    I won't go deep on this topic, but AI was able to measure and optimize performance with human assistance (me) from an average of 20 seconds to 5 seconds, about four times as fast. Five seconds seemed acceptable.
 
     **Release build timings**
 
@@ -104,32 +104,32 @@ Turning this prototype into a production-ready offering had some real challenges
     | Request, polling and browser overhead |       8 ms |     0.2% |
     | **Total wall-clock time**             | **4.69 s** | **100%** |
 
-- **ThreeJS looked rough**. ThreeJS doesn't have good support for raytraced lighting and volumentric fog. The correct way to do this is with dedicated hardware in the GPU, with software graphics API support. ThreeJS (and WebGPU) lacks stability here - Which is unforunate because of the difference it can make.
+- **ThreeJS looked rough**. ThreeJS doesn't have good support for ray-traced lighting and volumetric fog. The correct way to do this is with dedicated hardware in the GPU, with software graphics API support. ThreeJS (and WebGPU) lacks stability here, which is unfortunate because of the difference it can make.
 
     | Before · No ray tracing                                                                                                                   | After · Ray tracing                                                                                                                                       |
     | ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
     | ![Two Spartan teams lined up on the circular stage under neutral lighting.]({{% asset "assets/lvt-stage/stage-standard-lighting.png" %}}) | ![The same stage with ray-traced lighting and red and blue lights marking the two teams.]({{% asset "assets/lvt-stage/stage-ray-traced-lighting.png" %}}) |
 
-My solution actually was to use these features, but it required the host to run the application as native.
+My solution actually was to use these features, but it required the host to run the application natively.
 
-- **I had no Windows PC**. This one is a bit funny, but I have no windows PC to run Halo: Infinite on. How was I going to get the mesh files? I actually contemplated going to BestBuy that night and buying a pre-built PC for this reason.
+- **I had no Windows PC**. This one is a bit funny, but I have no Windows PC to run Halo: Infinite on. How was I going to get the mesh files? I actually contemplated going to BestBuy that night and buying a pre-built PC for this reason.
 
     ![Windows 11 installer running inside a VMware Fusion virtual machine.]({{% asset "assets/lvt-stage/windows-11-vm-install.png" %}})
 
-    But I was able to virtualize a windows machine, download the (free) version with Halo: Infinite's files on it, and...
+    But I was able to virtualize a Windows machine, download the (free) version with Halo: Infinite's files on it, and...
 
     ![Halo Infinite launch error on the virtual Windows desktop.]({{% asset "assets/lvt-stage/halo-infinite-vm-launch-error.png" %}})
 
-    I could never get Halo: Infinite to launch, but it didn't actually matter. The files on the PC were actually all that was needed to mine for armor meshes and extract the 3d bits I needed. I ended up copying the steam installation to my Mac the stage worked by pointing to your installation directory.
+    I could never get Halo: Infinite to launch, but it didn't actually matter. The files on the PC were actually all that was needed to mine for armor meshes and extract the 3d bits I needed. I ended up copying the Steam installation to my Mac. The stage worked once I pointed it to the installation directory.
 
 ## My changing thoughts on AI
 
 As I work with AI every day, I am noticing things change, especially my own opinion on the technology.
 
-First, it seems clear that while code can be fully automated at this point, optimizing and maintaining code are not. New features and ideas are not. Maintaining understanding of the technical landscape is not. Open source maintenance and community is not. Understanding your customers is not.
+First, it seems clear that while code can be fully automated at this point, optimizing and maintaining code are not fully automated. New features and ideas are not. Maintaining understanding of the technical landscape is not. Open source maintenance and community are not. Understanding your customers is not.
 
 I'm pretty excited about what AI can do, especially because the things it cannot do happen to be the things I enjoy doing the most.
 
 ## Stepping away from Halo
 
-I was incredibly moved by the fact someone posted this clip to Reddit at all, and the response it received. Unfortunately, Halo is declining, and we're in a lull for viewership. I think good things are on the horizon, but for now I think I can close this chapter and engulf myself in solving another problem I'm proud of.
+I was incredibly moved by the fact that someone posted this clip to Reddit at all and by the response it received. Unfortunately, Halo is declining, and we're in a lull for viewership. I think good things are on the horizon, but for now I think I can close this chapter and engulf myself in solving another problem I'm proud of.
