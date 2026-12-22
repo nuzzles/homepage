@@ -211,7 +211,7 @@ describe("Hugo migration", () => {
         expect(redirect.querySelector('meta[http-equiv="refresh"]').content).toBe("0; url=/blog/tags/")
         expect(readFileSync(join(output, "sitemap.xml"), "utf8")).not.toContain("categories.html")
         const links = [...html("tags/index.html").querySelectorAll(".tag-directory a")]
-        expect(links.map((link) => link.id)).toEqual(["tag-ai", "tag-graphics", "tag-opinion", "tag-rust"])
+        expect(links.map((link) => link.id)).toEqual(["tag-ai", "tag-graphics", "tag-halo", "tag-opinion", "tag-rust"])
         for (const link of links) {
             const path = link.getAttribute("href").replace(/^\/blog\//, "")
             const archive = html(path + "index.html")
