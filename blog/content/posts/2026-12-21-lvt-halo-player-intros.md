@@ -81,7 +81,7 @@ Turning this prototype into a production-ready offering had some real challenges
 
     ![Purple-armored Spartan next to a debug build profiling panel showing a 17.70-second bake.]({{% asset "assets/lvt-stage/spartan-bake-debug-purple-armor.png" %}})
 
-    I won't go deep on this topic, but AI was able to measure and optimize performance with human assistance (me) from an average of 20 seconds to 5 seconds, about four times as fast. Five seconds seemed acceptable.
+    A debug-build capture above took ~18 seconds, so I used AI to help profile the baker, then limited reads to the pages the model needed and parallelized material baking. The release-build with optimizations took ~5 seconds. Around five seconds seemed acceptable for broadcast operators.
 
     **Release build timings**
 
@@ -104,13 +104,13 @@ Turning this prototype into a production-ready offering had some real challenges
     | Request, polling and browser overhead |       8 ms |     0.2% |
     | **Total wall-clock time**             | **4.69 s** | **100%** |
 
-- **ThreeJS looked rough**. ThreeJS doesn't have good support for ray-traced lighting and volumetric fog. The correct way to do this is with dedicated hardware in the GPU, with software graphics API support. ThreeJS (and WebGPU) lacks stability here, which is unfortunate because of the difference it can make.
+- **ThreeJS looked rough**. I moved the stage to native Bevy so I could use Solari for ray-traced lighting. A separate volumetric fog pass adds the floor haze and makes the spotlight beams visible.
+
+    Hiccup: On my M1 Max, Solari requested 5,000 material sampler slots at startup. Metal exposed 1,024 per shader stage, so I filed the issue upstream and used a local Solari fork to test for the broadcast PC. If you're interested in the exact blocker I faced, here's [Bevy issue #26782](https://github.com/bevyengine/bevy/issues/26782).
 
     | Before · No ray tracing                                                                                                                   | After · Ray tracing                                                                                                                                       |
     | ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
     | ![Two Spartan teams lined up on the circular stage under neutral lighting.]({{% asset "assets/lvt-stage/stage-standard-lighting.png" %}}) | ![The same stage with ray-traced lighting and red and blue lights marking the two teams.]({{% asset "assets/lvt-stage/stage-ray-traced-lighting.png" %}}) |
-
-My solution actually was to use these features, but it required the host to run the application natively.
 
 - **I had no Windows PC**. This one is a bit funny, but I have no Windows PC to run Halo: Infinite on. How was I going to get the mesh files? I actually contemplated going to BestBuy that night and buying a pre-built PC for this reason.
 
@@ -121,6 +121,8 @@ My solution actually was to use these features, but it required the host to run 
     ![Halo Infinite launch error on the virtual Windows desktop.]({{% asset "assets/lvt-stage/halo-infinite-vm-launch-error.png" %}})
 
     I could never get Halo: Infinite to launch, but it didn't actually matter. The files on the PC were actually all that was needed to mine for armor meshes and extract the 3d bits I needed. I ended up copying the Steam installation to my Mac. The stage worked once I pointed it to the installation directory.
+
+    I packaged the native app in a Windows x64 ZIP and sent it to LVT. We tested back and forth and eventually tuned performance and raytraced denoising for a stable framerate.
 
 ## My changing thoughts on AI
 
