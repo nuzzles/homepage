@@ -58,9 +58,7 @@ The thought was that we could have a replay "magic wall" for post-game highlight
 
 I went back to LVT, and we worked together on the idea for a new pre-intro cinematic tool that would become "LVT Stage". I began working on reverse-engineering the spartan models with help from the community. Using a similar technique to [the first blog](/blog/ai/rust/2026/09/14/halo-infinite-theater-format-astra.html), I was able to fully realize rigged spartans with an AI companion.
 
-| Example 1                                                                                                                                      | Example 2                                                                                                                                             |
-| ---------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ![Early Spartan preview showing gold-trimmed armor and a timing breakdown.]({{% asset "assets/lvt-stage/spartan-prototype-gold-armor.png" %}}) | ![Early Spartan preview showing gray armor, a blue visor, and a timing breakdown.]({{% asset "assets/lvt-stage/spartan-prototype-blue-visor.png" %}}) |
+![Spartan preview and profiling breakdown from before the bake was optimized.]({{% asset "assets/lvt-stage/spartan-bake-baseline.png" %}})
 
 The Spartan extraction tool was rapidly prototyped with ThreeJS and some Rust scripts to extract. A year ago I would've called this the "hard part done". Now, with AI, the hard part is shipping - and now we just have less than a week to finish the stage. No pressure!
 
@@ -81,38 +79,30 @@ Turning this prototype into a production-ready offering had some real challenges
 
 - **Spartans took too long to load and rig**. Broadcast operators are already managing 50 things, and they don't need to worry about this too.
 
-    | Example 1                                                                                                                                  | Example 2                                                                                                                                                          |
-    | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-    | ![Spartan preview and profiling breakdown from before the bake was optimized.]({{% asset "assets/lvt-stage/spartan-bake-baseline.png" %}}) | ![Purple-armored Spartan next to a debug build profiling panel showing a 17.70-second bake.]({{% asset "assets/lvt-stage/spartan-bake-debug-purple-armor.png" %}}) |
+    ![Early Spartan preview showing gold-trimmed armor and a timing breakdown.]({{% asset "assets/lvt-stage/spartan-prototype-gold-armor.png" %}})
 
     I won't go deep on this topic, but AI was able to measure and optimize performance with human-assistance (me) from an average of 20 seconds to 5 seconds, about four times as fast. 5 seconds seemed acceptable.
 
-      <table class="blog-bake-timings">
-          <caption>Release build timings</caption>
-          <thead>
-              <tr><th scope="col">Phase</th><th scope="col">Time</th><th scope="col">Share</th></tr>
-          </thead>
-          <tbody>
-              <tr class="timing-subtotal"><th scope="row">Networking subtotal</th><td colspan="2">1.04 s</td></tr>
-              <tr><th scope="row">Fetch customization</th><td>1.04 s</td><td>22.3%</td></tr>
-              <tr class="timing-subtotal"><th scope="row">Server subtotal</th><td colspan="2">3.58 s</td></tr>
-              <tr><th scope="row">Catalog definitions</th><td>549 ms</td><td>11.7%</td></tr>
-              <tr><th scope="row">Reading game files</th><td>1.61 s</td><td>34.3%</td></tr>
-              <tr><th scope="row">Decompressing assets</th><td>164 ms</td><td>3.5%</td></tr>
-              <tr><th scope="row">Texture decoding</th><td>229 ms</td><td>4.9%</td></tr>
-              <tr><th scope="row">Material baking</th><td>551 ms</td><td>11.8%</td></tr>
-              <tr><th scope="row">PNG compression</th><td>174 ms</td><td>3.7%</td></tr>
-              <tr><th scope="row">Spartan assembly</th><td>279 ms</td><td>6.0%</td></tr>
-              <tr><th scope="row">Encoding GLB</th><td>22 ms</td><td>0.5%</td></tr>
-              <tr><th scope="row">Server overhead</th><td>0 ms</td><td>0.0%</td></tr>
-              <tr class="timing-subtotal"><th scope="row">Client subtotal</th><td colspan="2">0.06 s</td></tr>
-              <tr><th scope="row">Downloading GLB (72 MB)</th><td>57 ms</td><td>1.2%</td></tr>
-              <tr><th scope="row">Request, polling and browser overhead</th><td>8 ms</td><td>0.2%</td></tr>
-          </tbody>
-          <tfoot>
-              <tr><th scope="row">Total wall-clock time</th><td>4.69 s</td><td>100%</td></tr>
-          </tfoot>
-      </table>
+    **Release build timings**
+
+    | Phase                                 |       Time |    Share |
+    | ------------------------------------- | ---------: | -------: |
+    | Networking subtotal                   |     1.04 s |        — |
+    | Fetch customization                   |     1.04 s |    22.3% |
+    | Server subtotal                       |     3.58 s |        — |
+    | Catalog definitions                   |     549 ms |    11.7% |
+    | Reading game files                    |     1.61 s |    34.3% |
+    | Decompressing assets                  |     164 ms |     3.5% |
+    | Texture decoding                      |     229 ms |     4.9% |
+    | Material baking                       |     551 ms |    11.8% |
+    | PNG compression                       |     174 ms |     3.7% |
+    | Spartan assembly                      |     279 ms |     6.0% |
+    | Encoding GLB                          |      22 ms |     0.5% |
+    | Server overhead                       |       0 ms |     0.0% |
+    | Client subtotal                       |     0.06 s |        — |
+    | Downloading GLB (72 MB)               |      57 ms |     1.2% |
+    | Request, polling and browser overhead |       8 ms |     0.2% |
+    | **Total wall-clock time**             | **4.69 s** | **100%** |
 
 - **ThreeJS looked rough**. ThreeJS doesn't have good support for raytraced lighting and volumentric fog. The correct way to do this is with dedicated hardware in the GPU, with software graphics API support. ThreeJS (and WebGPU) lacks stability here - Which is unforunate because of the difference it can make.
 
