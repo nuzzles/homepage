@@ -178,6 +178,11 @@ body {
     border: 1px solid var(--border-color);
 }
 
+/* Give lazy responsive images a concrete width while keeping smaller images intrinsic. */
+.post-content img[srcset] {
+    width: 100%;
+}
+
 .post-content iframe {
     display: block;
     width: 100%;

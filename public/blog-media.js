@@ -143,7 +143,9 @@ for (const link of document.querySelectorAll("[data-youtube-video]")) {
         event.preventDefault()
         const frame = document.createElement("iframe")
         frame.className = "video-embed"
-        frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(link.dataset.youtubeVideo)}?autoplay=1`
+        const params = new URLSearchParams({ autoplay: "1" })
+        if (link.dataset.youtubeStart) params.set("start", link.dataset.youtubeStart)
+        frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(link.dataset.youtubeVideo)}?${params}`
         frame.title = link.textContent.trim()
         frame.allow = "autoplay; encrypted-media; picture-in-picture"
         frame.allowFullscreen = true
