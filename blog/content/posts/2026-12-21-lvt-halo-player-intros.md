@@ -79,7 +79,7 @@ Turning this prototype into a production-ready offering had some real challenges
 
 - **Spartans took too long to load and rig**. Broadcast operators are already managing 50 things, and they don't need to worry about this too.
 
-    ![Early Spartan preview showing gold-trimmed armor and a timing breakdown.]({{% asset "assets/lvt-stage/spartan-prototype-gold-armor.png" %}})
+    ![Purple-armored Spartan next to a debug build profiling panel showing a 17.70-second bake.]({{% asset "assets/lvt-stage/spartan-bake-debug-purple-armor.png" %}})
 
     I won't go deep on this topic, but AI was able to measure and optimize performance with human-assistance (me) from an average of 20 seconds to 5 seconds, about four times as fast. 5 seconds seemed acceptable.
 
