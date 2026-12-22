@@ -50,7 +50,7 @@ For some time, I did distract myself with _yet another_ Theater replay tool. I t
 
 Originally, I was writing my own Halo Theater tool, which looked a little like this.
 
-| Movement trails                                                                                                                                                    | Replay timeline                                                                                                                                          |
+| Example 1                                                                                                                                                          | Example 2                                                                                                                                                |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | ![Overhead Theater replay prototype showing player positions, view cones, and movement trails.]({{% asset "assets/lvt-stage/theater-replay-player-trails.png" %}}) | ![Overhead Theater replay prototype with team markers, view cones, and playback controls.]({{% asset "assets/lvt-stage/theater-replay-timeline.png" %}}) |
 
@@ -58,7 +58,7 @@ The thought was that we could have a replay "magic wall" for post-game highlight
 
 I went back to LVT, and we worked together on the idea for a new pre-intro cinematic tool that would become "LVT Stage". I began working on reverse-engineering the spartan models with help from the community. Using a similar technique to [the first blog](/blog/ai/rust/2026/09/14/halo-infinite-theater-format-astra.html), I was able to fully realize rigged spartans with an AI companion.
 
-| Gold armor                                                                                                                                     | Blue visor                                                                                                                                            |
+| Example 1                                                                                                                                      | Example 2                                                                                                                                             |
 | ---------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | ![Early Spartan preview showing gold-trimmed armor and a timing breakdown.]({{% asset "assets/lvt-stage/spartan-prototype-gold-armor.png" %}}) | ![Early Spartan preview showing gray armor, a blue visor, and a timing breakdown.]({{% asset "assets/lvt-stage/spartan-prototype-blue-visor.png" %}}) |
 
