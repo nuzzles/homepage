@@ -23,6 +23,17 @@ if (command !== "build" && command !== "dev") {
     fail("Usage: node scripts/blog.mjs <build|dev>")
 }
 
+function devPort(name, fallback) {
+    const value = process.env[name] ?? fallback
+    if (!/^[1-9]\d{0,4}$/.test(value) || Number(value) > 65535) {
+        fail(`${name} must be a port between 1 and 65535.`)
+    }
+    return value
+}
+
+const siteDevPort = command === "dev" ? devPort("HOMEPAGE_DEV_PORT", "5173") : null
+const viteDevArgs = ["exec", "vite", "--host", "127.0.0.1", "--port", siteDevPort, "--strictPort"]
+
 const requestedSite = process.env.HOMEPAGE_SITE
 const spencer = profiles.spencer
 const source = join(root, "blog")
@@ -43,7 +54,7 @@ if ((command === "build" && requestedSite !== "spencer") || requestedSite === "s
         console.log("Only Spencer's site builds the blog; skipping Hugo.")
         process.exit(0)
     }
-    const child = run("pnpm", ["exec", "vite"])
+    const child = run("pnpm", viteDevArgs)
     process.on("SIGINT", () => child.kill("SIGINT"))
     process.on("SIGTERM", () => child.kill("SIGTERM"))
     child.on("error", (error) => fail(error.message))
@@ -262,6 +273,8 @@ if (command === "build") {
 } else {
     const isJointSite = !requestedSite || requestedSite === "selector"
     const publicBasePath = isJointSite ? "/spencer/blog" : "/blog"
+    const blogDevPort = devPort("HOMEPAGE_BLOG_DEV_PORT", "4001")
+    if (blogDevPort === siteDevPort) fail("The homepage and Hugo need different development ports.")
     const children = []
     let stopping = false
 
@@ -275,16 +288,16 @@ if (command === "build") {
 
     const viteEnvironment = {
         ...process.env,
-        HOMEPAGE_BLOG_PROXIES: JSON.stringify({ [publicBasePath]: "http://127.0.0.1:4001" }),
+        HOMEPAGE_BLOG_PROXIES: JSON.stringify({ [publicBasePath]: `http://127.0.0.1:${blogDevPort}` }),
     }
-    const vite = run("pnpm", ["exec", "vite"], { env: viteEnvironment })
+    const vite = run("pnpm", viteDevArgs, { env: viteEnvironment })
     children.push(vite)
 
     {
         // Static assets preserve their source timestamps. Keep the live server output
         // out of the OS temporary directory, where old files can be reclaimed.
         const destination = join(devDirectory, "public")
-        const publicUrl = "http://localhost:5173"
+        const publicUrl = `http://127.0.0.1:${siteDevPort}`
         const homepageUrl = `${publicUrl}${isJointSite ? "/spencer" : ""}`
         const config = getHugoConfig(publicUrl, homepageUrl, publicBasePath)
         const args = [
@@ -295,12 +308,15 @@ if (command === "build") {
             destination,
             "--config",
             config,
+            "--baseURL",
+            `${publicUrl}${publicBasePath}/`,
             "--bind",
             "127.0.0.1",
             "--port",
-            "4001",
+            blogDevPort,
             "--appendPort=false",
-            "--disableLiveReload",
+            "--liveReloadPort",
+            siteDevPort,
             "--cacheDir",
             join(devDirectory, "cache"),
             "--noHTTPCache",
