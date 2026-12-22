@@ -1,8 +1,8 @@
 ---
-title: "Bevy for Broadcast (LVT Halo)"
-description: "Using Bevy for live broadcast graphics, in coordination with LVT Productions' Halo broadcasts."
+title: "Bevy for Broadcast"
+description: "How I built live graphics for Blue Origin and LVT Halo with Bevy."
 date: 2026-12-21
-url: bevy-for-broadcast-lvt/
+url: bevy-for-broadcast/
 tags: [halo, rust, graphics]
 ---
 
@@ -23,114 +23,90 @@ tags: [halo, rust, graphics]
         Your browser does not support embedded video. <a href="{{< asset "assets/lvt-stage/lvt-stage.mp4" >}}">Watch the LVT Halo player intros.</a>
     </video>
     <figcaption id="lvt-stage-caption">
-        LVT Halo's broadcast introduces eight Spartans on a stage with red and blue floor fog. Clip shared by u/crispycornpops.
+        Broadcast graphics created by Spencer Imbleau, aired on LVT Halo.
         <a href="https://www.reddit.com/r/CompetitiveHalo/comments/1ydsfhk/lvt_halo_unveils_cool_new_player_intro_graphics/">See the clip and discussion on r/CompetitiveHalo.</a>
     </figcaption>
 </figure>
 
-The video above shows the final result of a tool called LVT Stage, built with [Bevy](https://bevy.org) in about a week with AI assistance.
+The video above shows the final result of a tool called LVT Stage, built with Bevy in about a week with AI assistance.
 
-After writing [my blog on Reverse-engineering Halo: Infinite's Theater films](/blog/ai/rust/2026/09/14/halo-infinite-theater-format-astra.html), I was of the opinion that Halo Theater can be reverse engineered with AI now. Halo Theater is "solved," so I reached out individually to LVT Productions (the largest grassroots eSports host in Halo) to see how I could volunteer my technical support on Halo broadcast work.
+I’ve used Bevy for two very different live broadcasts now: Blue Origin's rocket launches, and Halo eSports.
 
-## The community AI rush
+## What is Bevy?
 
-We talked about making a replay tool for casters, and I connected with others in the technical community interested in Halo. I connected with Den, Okom, HaloQuery, and a handful of other people in the technical community. This turned into an AI rush of technical contributors all strip-mining the game in different directions for technical findings, some with broadcast potential.
+_[Bevy](https://bevy.org)_ is my favorite game engine for generating live graphics.
 
-- [Den and Okom released Cartographer, a live minimap HUD for broadcast that was aired during an LVT LAN](https://www.reddit.com/r/CompetitiveHalo/comments/1xxhqgv/shoutout_to_uopenspartan_for_the_map_overlay_in/).
-- [HaloQuery added a Theater replay tool](https://haloquery.com/#replays), and [LevelUp added a Theater replay tool](https://www.reddit.com/r/CompetitiveHalo/comments/1xdfzyt/levelup_i_decoded_halo_infinites_theater_films_so/) too.
-- [I released LVT Stage](https://www.reddit.com/r/CompetitiveHalo/comments/1ydsfhk/lvt_halo_unveils_cool_new_player_intro_graphics/).
-- [I released a Rust Film parser to halo_api](https://github.com/nuzzles/halo_api) with [benchmarks](https://nuzzles.github.io/halo_api/).
-- [Den discovered MMR data in the Halo: Infinite client](https://github.com/OpenSpartan/mmr).
-- [TasteThePainbow released a 3D armory and Theater replay tool](https://github.com/llampwall/hindsight).
+- Bevy is the darling game engine of the Rust ecosystem, by stars on GitHub.
+- Bevy has a mature render pipeline, which is necessary for modern, impressive graphics.
+- Bevy is code-first, which is easy on humans and agents.
 
-For some time, I did distract myself with _yet another_ Theater replay tool. I thought mine could be more optimized for broadcast with large photo cards and fun effects, but I stopped when a better idea came.
+## Blue Origin
 
-## Starting prototypes
+The first time I used Bevy in production, it was high-stakes with my company's reputation on the line. For my job at Blue Origin, I had to fly our company's billion-dollar vehicle in a digital twin when we lost line-of-sight to the vehicle with cameras.
 
-Originally, I was writing my own Halo Theater tool, which looked a little like this.
+No pressure!
 
-| Example 1                                                                                                                                                          | Example 2                                                                                                                                                |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ![Overhead Theater replay prototype showing player positions, view cones, and movement trails.]({{% asset "assets/lvt-stage/theater-replay-player-trails.png" %}}) | ![Overhead Theater replay prototype with team markers, view cones, and playback controls.]({{% asset "assets/lvt-stage/theater-replay-timeline.png" %}}) |
+This request came in 2024, before AI was good, and I had to make the digital twin in about a month. Thankfully, I could choose whatever language and tech stack I wanted as long as it was done correctly and on time - I was the sole graphics developer for this project.
 
-The thought was that we could have a replay "magic wall" for post-game highlights, but I quickly found out some issues with that. For one, Halo: Infinite's LAN games don't upload films to the Halo Studios API, which lowers the usefulness to online tournaments only. Secondly, I didn't want to be the fourth person in the group making a Theater replay tool.
+My thought process at the time was to use Bevy because Rust always gave me comfort. Unlike many other languages, I never felt like there was a hanging guillotine when I demo in front of a live audience. As the saying goes - "if it compiles, it works" (bad advice, but generall true with Rust).
 
-I went back to LVT, and we worked together on the idea for a new pre-intro cinematic tool that would become "LVT Stage". I began working on reverse-engineering the spartan models with help from the community. Using a technique similar to the one in [the first blog](/blog/ai/rust/2026/09/14/halo-infinite-theater-format-astra.html), I was able to fully realize rigged spartans with an AI companion.
+The result you may have seen:
 
-![Spartan preview and profiling breakdown from before the bake was optimized.]({{% asset "assets/lvt-stage/spartan-bake-baseline.png" %}})
+{{< youtube id="KXysNxbGdCg" title="New Glenn NG-1 broadcast showing the Earth digital twin" start=7228 >}}
 
-The Spartan extraction tool was rapidly prototyped with ThreeJS and some Rust scripts to extract the models. A year ago, I would've called this the "hard part done." Now, with AI, the hard part is shipping, and now we just have less than a week to finish the stage. No pressure!
+If you're curious to know more, I have a [project page about the broadcast work](https://spencer.imbleau.com/projects/blue-origin-broadcast).
 
-Now to work on the final solution with [Bevy](https://bevy.org)!
+## LVT Halo
 
-## Transition to Bevy
+I recently wrote a [blog on Reverse-engineering Halo: Infinite's Theater films](/blog/ai/rust/2026/09/14/halo-infinite-theater-format-astra.html), and I concluded that Halo can be reverse engineered with AI. Since Halo is "solved," I could get anything out of the game I wanted and use it in broadcast.
 
-Bevy is my favorite technology for generating live graphics.
+I reached out to LVT Productions (the largest grassroots eSports host in Halo) to see how I could volunteer my technical support on Halo broadcast work, given that Halo has a special place in my heart.
 
-- Bevy has a mature render pipeline, which is necessary for modern, impressive graphics (more on this below).
-- Bevy is a code-first game engine in Rust, which is easy to reason with for humans and agents.
-- I think Rust is generally better with agentic coding because it is compiled, typed, and memory safe. Generally, if I were going to pick a language to produce for a live audience, Rust would still be that choice for me. I don't love the feeling of a "hanging guillotine" during production that I still get with other languages (especially Python).
-- Lastly, experience. I created computer graphics for [Blue Origin's live broadcast](https://spencer.imbleau.com/projects/blue-origin-broadcast) in Bevy with very little AI assistance in late 2024, and it was still a joy to work with.
+## My workflow
 
-## The shipping process
+Since I am at a higher freedom to talk about how I did broadcast work for LVT, I will explain the entire product built with LVT.
 
-Turning this prototype into a production-ready offering had some real challenges:
+### Prototyping
 
-- **Spartans took too long to load and rig**. Broadcast operators are already managing 50 things, and they don't need to worry about this too.
+Let's start with TypeScript and Rust. These two languages are generally how I work now - I very rarely find myself reaching for anything else these days.
 
-    ![Purple-armored Spartan next to a debug build profiling panel showing a 17.70-second bake.]({{% asset "assets/lvt-stage/spartan-bake-debug-purple-armor.png" %}})
+TypeScript is generally my prototyping language - AI loves to reach for [ThreeJS](https://threejs.org/) and [React](https://react.dev/) - which I don't discourage for projects like this. For LVT, this started as a TypeScript prototype where I could enter a gamertag and inspect the player’s equipped Spartan. A Rust baker produced a textured GLB, and Three.js let me orbit it in the browser. TypeScript compiles fast and I could QA as a human while providing followups.
 
-    A debug-build capture above took ~18 seconds, so I used AI to help profile the baker, then limited reads to the pages the model needed and parallelized material baking. The release-build with optimizations took ~5 seconds. Around five seconds seemed acceptable for broadcast operators.
+![The Three.js Spartan preview showing gold-trimmed armor beside a bake timing breakdown.]({{% asset "assets/lvt-stage/spartan-bake-baseline.png" %}})
 
-    **Release build timings**
+Once I have the technical unknowns removed, I translate to Rust. I see this step as "free" with late-2026 AI.
 
-    | Phase                                 |       Time |    Share |
-    | ------------------------------------- | ---------: | -------: |
-    | Networking subtotal                   |     1.04 s |        — |
-    | Fetch customization                   |     1.04 s |    22.3% |
-    | Server subtotal                       |     3.58 s |        — |
-    | Catalog definitions                   |     549 ms |    11.7% |
-    | Reading game files                    |     1.61 s |    34.3% |
-    | Decompressing assets                  |     164 ms |     3.5% |
-    | Texture decoding                      |     229 ms |     4.9% |
-    | Material baking                       |     551 ms |    11.8% |
-    | PNG compression                       |     174 ms |     3.7% |
-    | Spartan assembly                      |     279 ms |     6.0% |
-    | Encoding GLB                          |      22 ms |     0.5% |
-    | Server overhead                       |       0 ms |     0.0% |
-    | Client subtotal                       |     0.06 s |        — |
-    | Downloading GLB (72 MB)               |      57 ms |     1.2% |
-    | Request, polling and browser overhead |       8 ms |     0.2% |
-    | **Total wall-clock time**             | **4.69 s** | **100%** |
+The reason we move to Rust (and Bevy) here is because of (1) performance, (2) stability, and (3) capability.
 
-- **ThreeJS looked rough**. I moved the stage to native Bevy so I could use Solari for ray-traced lighting. A separate volumetric fog pass adds the floor haze and makes the spotlight beams visible.
+- Performance is higher in Rust.
+- Memory usage is more consistent in Rust, and you are less likely to see frame hiccups.
+- Bevy has a mature rendering capabilities, such as support for ray-traced lighting, WESL shaders, and more. Occasionally [you may run into hiccups](https://github.com/bevyengine/bevy/issues/26782), but Bevy is ready.
 
-    Hiccup: On my M1 Max, Solari requested 5,000 material sampler slots at startup. Metal exposed 1,024 per shader stage, so I filed the issue upstream and used a local Solari fork to test for the broadcast PC. If you're interested in the exact blocker I faced, here's [Bevy issue #26782](https://github.com/bevyengine/bevy/issues/26782).
+You won't be able to get something like ray-traced lighting working well in a web browser generally, or have good performance. It matters.
 
-    | Before · No ray tracing                                                                                                                   | After · Ray tracing                                                                                                                                       |
-    | ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-    | ![Two Spartan teams lined up on the circular stage under neutral lighting.]({{% asset "assets/lvt-stage/stage-standard-lighting.png" %}}) | ![The same stage with ray-traced lighting and red and blue lights marking the two teams.]({{% asset "assets/lvt-stage/stage-ray-traced-lighting.png" %}}) |
+| Standard lighting                                                                                                                             | Ray-traced lighting                                                                                                                          |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![The LVT Stage control panel beside two Spartan teams under neutral lighting.]({{% asset "assets/lvt-stage/stage-standard-lighting.png" %}}) | ![The control panel beside the stage with red and blue ray-traced lighting.]({{% asset "assets/lvt-stage/stage-ray-traced-lighting.png" %}}) |
 
-- **I had no Windows PC**. This one is a bit funny, but I have no Windows PC to run Halo: Infinite on. How was I going to get the mesh files? I actually contemplated going to BestBuy that night and buying a pre-built PC for this reason.
+### Performance Iterations
 
-    ![Windows 11 installer running inside a VMware Fusion virtual machine.]({{% asset "assets/lvt-stage/windows-11-vm-install.png" %}})
+Once I am in Bevy and Rust, performance starts to matter - we are out of the prototyping phase. It was at this time the measured 20 second turnaround on building a spartan was a glaring issue for broadcast crew.
 
-    But I was able to virtualize a Windows machine, download the (free) version with Halo: Infinite's files on it, and...
+Thankfully, AI is great at measuring and improving the performance of your applications if well-prompted. I would call this a "semi-automated" facet of AI right now. It will generally not come out well optimized by default.
 
-    ![Halo Infinite launch error on the virtual Windows desktop.]({{% asset "assets/lvt-stage/halo-infinite-vm-launch-error.png" %}})
+I recommend measuring everything that matters, especially frame rate, but also things like how long it takes to generate a change (e.g. swap out the players' models).
 
-    I could never get Halo: Infinite to launch, but it didn't actually matter. The files on the PC were actually all that was needed to mine for armor meshes and extract the 3d bits I needed. I ended up copying the Steam installation to my Mac. The stage worked once I pointed it to the installation directory.
+### Crew controls
 
-    I packaged the native app in a Windows x64 ZIP and sent it to LVT. We tested back and forth and eventually tuned performance and raytraced denoising for a stable framerate.
+I put the Bevy viewport in one window and the crew controls in another.
+This separation allows the viewport to be captured cleanly. The controls are where the crew can make changes. The controls for LVT Stage are shown below as an example.
 
-## My changing thoughts on AI
+![LVT Stage crew controls on the left and the broadcast viewport on the right.]({{% asset "assets/lvt-stage/crew-controls-and-stage-viewport.png" %}})
 
-As I work with AI every day, I am noticing things change, especially my own opinion on the technology.
+**Be careful what you put in the controls!** It is important that the controls are simple for broadcast operators. It is a core tenant of mine that whatever goes in the crew controls is heavily scrutinized for simplicity. Broadcast operators already have a lot to deal with, and they don't need more on their plate.
 
-First, it seems clear that while code can be fully automated at this point, optimizing and maintaining code are not fully automated. New features and ideas are not. Maintaining understanding of the technical landscape is not. Open source maintenance and community are not. Understanding your customers is not.
+I also include dirty change management. In the LVT Stage application, crew can edit a roster while the current lineup stays visible. It doesn't change until they hit Apply, and Bevy keeps drawing that lineup while the replacements load. If a load fails, the current render stays up.
 
-I'm pretty excited about what AI can do, especially because the things it cannot do happen to be the things I enjoy doing the most.
+## TLDR
 
-## Stepping away from Halo
-
-I was incredibly moved by the fact that someone posted this clip to Reddit at all and by the response it received. Unfortunately, Halo is declining, and we're in a lull for viewership. I think good things are on the horizon, but for now I think I can close this chapter and engulf myself in solving another problem I'm proud of.
+I use AI to get through the first questions quickly. Can I get the data? Can I draw something useful with it? Then I use Bevy to build a split app the crew will capture and operate. For custom 3D broadcast graphics in the AI era, Bevy is the runtime I’d choose.

@@ -113,3 +113,18 @@ describe("shared blog image viewing", () => {
         expect(dialog.open).toBe(false)
     })
 })
+
+describe("blog YouTube video previews", () => {
+    it.each([
+        ["", "https://www.youtube-nocookie.com/embed/video-id?autoplay=1"],
+        [' data-youtube-start="7228"', "https://www.youtube-nocookie.com/embed/video-id?autoplay=1&start=7228"],
+    ])("activates playback using the optional start time", async (startAttribute, expectedURL) => {
+        document.querySelector(".post-content").innerHTML =
+            `<a href="https://www.youtube.com/watch?v=video-id" data-youtube-video="video-id"${startAttribute}>Broadcast</a>`
+        await import("../../public/blog-media.js")
+        document.querySelector("[data-youtube-video]").click()
+        const player = document.querySelector("iframe")
+        expect(player.src).toBe(expectedURL)
+        expect(player.title).toBe("Broadcast")
+    })
+})

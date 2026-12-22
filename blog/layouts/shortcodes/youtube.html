@@ -1,6 +1,7 @@
 {{- $id := .Get "id" -}}
 {{- $title := .Get "title" | default .Page.Title -}}
-<a class="video-preview" href="https://www.youtube.com/watch?v={{ $id }}" data-narration="" data-youtube-video="{{ $id }}" aria-label="Play {{ $title }}">
+{{- $start := .Get "start" -}}
+<a class="video-preview" href="https://www.youtube.com/watch?v={{ $id }}{{ with $start }}&amp;t={{ . }}s{{ end }}" data-narration="" data-youtube-video="{{ $id }}"{{ with $start }} data-youtube-start="{{ . }}"{{ end }} aria-label="Play {{ $title }}">
     <img src="/video-posters/{{ $id }}.webp" alt="" width="960" height="540" loading="lazy" />
     <span class="video-preview-title">{{ $title }}</span>
 </a>
