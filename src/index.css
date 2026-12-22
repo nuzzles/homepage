@@ -142,11 +142,19 @@ html[data-navigating]::before {
         text-decoration-thickness: 2px;
     }
 }
-.affiliation {
+.affiliation,
+.affiliation-with-punctuation {
     display: inline-flex;
-    align-items: baseline;
-    gap: 0.25em;
     max-width: 100%;
+}
+.affiliation {
+    align-items: baseline;
+    min-width: 0;
+    gap: 0.25em;
+}
+.affiliation-with-punctuation {
+    /* Place punctuation on the label's last line if the label itself wraps. */
+    align-items: end;
 }
 .affiliation-icon {
     display: inline-flex;

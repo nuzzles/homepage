@@ -19,6 +19,7 @@ export const BiographyText = () => {
     const { t } = useLanguage()
     const profileId = useProfile().id
     const links = {
+        punctuated: <span className="affiliation-with-punctuation" />,
         rust: (
             <AffiliationLink
                 href="https://rust-lang.org/governance/people/nuzzles/"
