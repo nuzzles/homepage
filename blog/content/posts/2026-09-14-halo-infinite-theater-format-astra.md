@@ -2,7 +2,7 @@
 title: "Reverse-engineering Halo: Infinite's Theater films"
 description: "How I used controlled recordings, Astra, and a reconstructed replay to decode Halo Infinite's Theater format and check the results against gameplay."
 date: 2026-09-14
-tags: ["ai", "rust"]
+tags: ["ai", "halo", "rust"]
 stylesheets:
     - /assets/css/halo-theater.css
 image:

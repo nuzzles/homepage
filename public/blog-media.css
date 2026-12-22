@@ -282,3 +282,17 @@
     color: var(--muted-foreground);
     font-size: 0.9rem;
 }
+
+.post-content table:has(> tbody > tr > td > img) {
+    table-layout: fixed;
+}
+
+.post-content td:has(> img) {
+    padding: var(--space-2);
+    vertical-align: top;
+}
+
+.post-content td > img {
+    width: 100%;
+    margin: 0;
+}
