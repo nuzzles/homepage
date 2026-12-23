@@ -1,7 +1,8 @@
 ---
 title: "Bevy for Broadcast"
-description: "How I built live graphics for Blue Origin and LVT Halo with Bevy."
+description: "How I built broadcast graphics for Blue Origin and LVT Halo with Bevy."
 date: 2026-12-21
+lastmod: 2026-12-23
 url: bevy-for-broadcast/
 tags: [halo, rust, graphics]
 ---
@@ -28,7 +29,7 @@ tags: [halo, rust, graphics]
     </figcaption>
 </figure>
 
-The video above shows the final result of a tool called LVT Stage, built with Bevy in about a week with AI assistance.
+The video above shows the final result of a tool called LVT Stage, built with [Bevy](https://bevy.org) in about a week with AI assistance.
 
 I’ve used Bevy for two very different live broadcasts, one for Blue Origin's rocket launches and the other for Halo esports.
 
@@ -42,13 +43,13 @@ _[Bevy](https://bevy.org)_ is my favorite game engine for generating live graphi
 
 ## Blue Origin
 
-The first time I used Bevy in production, it was high-stakes with my company's reputation on the line. For my job at Blue Origin, I had to fly our company's billion-dollar vehicle in a digital twin when our cameras lost line of sight to the vehicle.
+The first time I used Bevy in production, I had about a month to figure out how to fly our company's billion-dollar vehicle in a digital twin on a live broadcast.
 
 No pressure!
 
-This request came in 2024, before AI was good, and I had to make the digital twin in about a month. Thankfully, I could choose whatever language and tech stack I wanted as long as it was done correctly and on time. I was the sole graphics developer for this project.
+This request came to me in 2024, before AI was good, and I had to make the digital twin in about a month. Thankfully, I could choose whatever language and technology I wanted to.
 
-My thought process at the time was to use Bevy because Rust always gave me comfort. When I gave live demos in Rust, I never felt like there was a hanging guillotine, as I did with many other languages. As the saying goes, "If it compiles, it works" (bad advice, but generally true with Rust).
+My thought process at the time was to use Bevy because of familiarity and safety. Rust gave me comfort - When I gave live demos in Rust, I never felt like there was a hanging guillotine, as I did with many other languages. As the saying goes, "If it compiles, it works" (bad advice, but generally true with Rust).
 
 You may have seen the result in the broadcast.
 
@@ -62,51 +63,148 @@ I recently wrote a [blog on Reverse-engineering Halo: Infinite's Theater films](
 
 I reached out to LVT Productions (the largest grassroots esports host in Halo) to see how I could volunteer my technical support on Halo broadcast work, given that Halo has a special place in my heart.
 
+We eventually settled on pre-intro cinematics being a need, and I would begin work on it before their LAN tournament.
+
 ## My workflow
 
-Since I have more freedom to talk about how I did broadcast work for LVT, I will explain the entire product built with LVT.
+There are lessons I carried over from Blue Origin to LVT when it comes to building broadcast graphics.
+
+I will talk about validating early, preparing for the worst, building crew controls, and performance, and wrap this up with my honest assessment on Bevy (for broadcast).
 
 ### Prototyping
 
-Let's start with TypeScript and Rust. These two languages are generally how I work now. I very rarely find myself reaching for anything else these days.
+First, I want to say that I changed how I prototype this 2026. When I built the Blue Origin prototype, it was all Rust, but I learned that development loop was slow (mostly) due to compile times, and things have changed - namely AI.
 
-TypeScript is generally my prototyping language. AI loves to reach for [Three.js](https://threejs.org/) and [React](https://react.dev/), which I don't discourage for projects like this. For LVT, this started as a TypeScript prototype where I could enter a gamertag and inspect the player’s equipped Spartan. A Rust baker produced a textured GLB, and Three.js let me orbit it in the browser. TypeScript compiles fast, and I could QA the results as a human while providing follow-ups.
+TypeScript is generally my graphics prototyping language now. AI loves to reach for [Three.js](https://threejs.org/) and [React](https://react.dev/) anyway, and I don't discourage that for projects like this.
 
-![The Three.js Spartan preview showing gold-trimmed armor beside a bake timing breakdown.]({{% asset "assets/lvt-stage/spartan-bake-baseline.png" %}})
+For LVT Halo, this started as a TypeScript prototype where I could enter a gamertag and inspect the player’s equipped Spartan. The website tool was stood up in minutes, and I could begin to validate the idea.
 
-Once I have the technical unknowns removed, I translate to Rust. I see this step as "free" with late-2026 AI.
+![My Spartan in the Three.js prototype.]({{% asset "assets/lvt-stage/spartan-bake-baseline.png" %}})
 
-We move to Rust (and Bevy) here for (1) performance, (2) stability, and (3) capability.
+This prototype was two pieces:
+
+- A Rust assembly service that retrieves the player's customization asset IDs, retrieves it from game files, assembles it into a final GLB file
+- A Three.js viewer for orbiting.
+
+Since we needed to work on the game files, the assembler started in Rust, but when we move the viewer into Bevy (later), it would all run in the same process.
+
+The viewer took seconds to setup with AI, and Typescript's quick compiling gave me a tight dev loop and allowed me to iterate on issues with the spartans (poses, assembly, etc.).
+
+## Translating to Bevy
+
+Once I have the technical unknowns removed, I translate to Rust and Bevy. I personally see this step as "free" with late-2026 AI, although mileage may vary.
+
+I move to Rust (and Bevy) here for (1) performance, (2) stability, and (3) capability.
 
 - Performance is higher in Rust.
 - Memory usage is more consistent in Rust, and you are less likely to see frame hiccups.
 - Bevy has mature rendering capabilities, such as support for ray-traced lighting, WESL shaders, and more. Occasionally [you may run into hiccups](https://github.com/bevyengine/bevy/issues/26782), but Bevy is ready.
 
-Generally, you won't be able to get something like ray-traced lighting working well in a web browser or get good performance. It matters.
+### Graphics
+
+Part of switching to Bevy is about better graphics capabilities and performance. You won't be able to get ray-traced lighting working well in a web browser or get good performance, and that matters.
 
 | Standard lighting                                                                                                                             | Ray-traced lighting                                                                                                                          |
 | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | ![The LVT Stage control panel beside two Spartan teams under neutral lighting.]({{% asset "assets/lvt-stage/stage-standard-lighting.png" %}}) | ![The control panel beside the stage with red and blue ray-traced lighting.]({{% asset "assets/lvt-stage/stage-ray-traced-lighting.png" %}}) |
 
-### Performance iterations
+Bevy has a real-time ray-traced lighting system, _Solari_, that I am using here. Unfortunately, my M1 Max is missing native hardware support for this to work well this. This is one of the important reasons you need to understand the hardware being used by broadcast.
 
-Once I am in Bevy and Rust, performance starts to matter. We are out of the prototyping phase. It was at this time that the measured 20-second turnaround for building a Spartan was a glaring issue for the broadcast crew.
+#### Compatability note
 
-Thankfully, AI is great at measuring and improving the performance of your applications if well prompted. I would call this a "semi-automated" facet of AI right now. It will generally not come out well optimized by default.
+On my M1 Max, I found Solari won't even run due to a [5,000 sampler slot bind group requirement](https://github.com/bevyengine/bevy/issues/26782). I had to manage a fork to trick Solari into supporting my machine, which gave me a stellar 20 FPS, but at least I could see the result.
 
-I recommend measuring everything that matters, especially frame rate, but also things like how long it takes to generate a change (e.g., swapping out the players' models).
+Double check with broadcast they will support your graphics conditions - in my case, it meant validating their broadcast machine was newer hardware with RT cores.
+
+Either way, I built options for Low and Medium graphic settings that didn't use raytracing. You can see why I'd want a fallback for a 60 FPS show.
+
+### Performance
+
+Performance matters in production, and most broadcasts will be 60fps at 1080p resolution (confirm if you are doing 4k).
+
+At 60 FPS I have about 16.7 milliseconds to draw a frame. The crew also cares about how many seconds they have to wait between typing a gamertag and putting that player on air.
+
+### LVT Stage Example
+
+One performance issue I needed to fix immediately was 20-second wallclock time from gamertag to 3d spartan. Generally, I profile important user loops like this: time between gamertag submit to 3d on screen.
+
+| Server work                 | Original | Optimized |
+| --------------------------- | -------: | --------: |
+| Material baking             |   4.11 s |   ≈0.62 s |
+| Asset decompression         |   1.33 s |   ≈0.29 s |
+| PNG compression             |   0.55 s |   ≈0.24 s |
+| First observed server build |  14.02 s |    6.78 s |
+
+
+I also found the most expensive bottlenecks and found ways to optimize them.
+
+There was leftover assumptions from the  typescript prototype - I was compressing all those textures into PNGs just to decompress them again - seemed a little silly now that everything is in the same language (Rust). I dropped the GLB from the native path, and the assembler hands over vertices and pixel data directly to Bevy.
+
+I was also able to reduce file search: Of the **2,381** resource pages available for the body, my spartan's highest-detail mesh needed **34**. I minimzed file read to just the pages containing the vertices and indices I needed.
+
+I also split the texture work across threads with [Rayon](https://docs.rs/rayon/) and compressed the four material maps in parallel.
+
+Several other changes were made, such as reusing metadata and parallelizing fetches, but I stopped when I reached ~5 wallclock time. For my crew, that was acceptable.
 
 ### Crew controls
 
-I put the Bevy viewport in one window and the crew controls in another.
-This separation allows the viewport to be captured cleanly. The controls are where the crew can make changes. The controls for LVT Stage are shown below as an example.
+Whenever I begin a broadcast application, I start with a split window layout, with both windows belonging to one Bevy app.
+
+The 3d viewport is the primary window, and crew controls (using [egui](https://egui.rs)) are the second.
+
+This separation allows the viewport to be captured cleanly, and I want the crew to be able to click around in my application while it's on air.
 
 ![LVT Stage crew controls on the left and the broadcast viewport on the right.]({{% asset "assets/lvt-stage/crew-controls-and-stage-viewport.png" %}})
 
-**Be careful what you put in the controls!** It is important that the controls are simple for broadcast operators. It is a core tenet of mine that whatever goes in the crew controls is heavily scrutinized for simplicity. Broadcast operators already have a lot to deal with, and they don't need more on their plate.
+**Be careful what you put in the controls!** It is important that the controls are simple for broadcast operators. Whatever goes in the crew controls needs to be heavily scrutinized for simplicity. Broadcast operators already have fifty things to deal with, and they don't need more on their plate.
 
-I also include dirty change management. In the LVT Stage application, the crew can edit a roster while the current lineup stays visible. It doesn't change until they hit Apply, and Bevy keeps drawing that lineup while the replacements load. If a load fails, the current render stays up.
+#### Code Example
 
-## TLDR
+The slightly confusing part is that my primary **egui context** belongs to my secondary **Bevy window**. Here's the relevant setup, simplified for Bevy 0.20 and `bevy_egui` 0.43.
 
-I use AI to get through the first questions quickly. Can I get the data? Can I draw something useful with it? Then I use Bevy to build a split app the crew will capture and operate. For custom 3D broadcast graphics in the AI era, Bevy is the runtime I’d choose.
+```rust
+<todo: add fn main setup for 3d bevy app>
+
+fn setup_panel(mut commands: Commands, mut egui: ResMut<EguiGlobalSettings>) {
+    egui.auto_create_primary_context = false;
+
+    let panel = commands
+        .spawn(Window {
+            title: "Crew controls".into(),
+            ..default()
+        })
+        .id();
+
+    commands.spawn((
+        Camera2d,
+        RenderTarget::Window(WindowRef::Entity(panel)),
+        PrimaryEguiContext,
+    ));
+}
+```
+
+Generally be careful about your schedules. Ensure your rendering performance isn't tanking egui, and vise-versa. I usually have separate schedules for the crew controls and feed.
+
+### Change management
+
+I also encourage dirty change tracking and transactional applies. In the LVT Stage application, I treat all the roster edits in one **Apply** as a group.
+
+The crew can edit a roster while the current lineup stays visible. Nothing will change until they hit Apply, and Bevy keeps drawing the former lineup while the replacements load. If a load fails, the current render stays up.
+
+## Prepare for the worst
+
+Say the crew wants to change two players and clears the third slot. The service is able to resolve the first Spartan immediately, but the second gamertag has a typo and the lookup fails.
+
+My attitude going into a broadcast is that nothing can go wrong in production.
+
+That failure should be easy to understand for frew, easy to recover from, and avoid side effects.
+
+From a code standpoint, `#![forbid(unsafe_code)]` is encouraged in your own crates where you can. Double-check it. Triple-check it. Test it 1,000 times.
+
+Make sure the tests make sense. For this scenario, I spawn two empty entities in a Bevy `App`, put them on the roster, simulate a failed lookup and call `app.update()` once. Then I check that both original entities are still alive, the pending change is gone and the error message names the player who failed lookup.
+
+## Would I use Bevy again? {#tldr}
+
+Yes. I can write a test for a bad gamertag without opening a window, then run that same roster system in an application drawing eight Spartans on a ray-traced stage. I really like that about Bevy.
+
+I'd like to see Solari handle hardware limits like the one on my M1 Max out of the box. And my test for better rendering is pretty simple. I want to move the camera down that entire row of Spartans at 60 FPS and see the light move across their armor without the highlights crawling.
