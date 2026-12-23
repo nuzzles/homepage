@@ -13,7 +13,7 @@ Treat Spencer as the author and Codex as an editor and technical collaborator. P
 
 - **Draft:** Work from Spencer's notes, claims, artifacts, or rough prose. Establish the point quickly and organize around concrete evidence rather than an essay-shaped introduction.
 - **Proofread:** Make the smallest edits that produce grammatical, spelling, punctuation, and usage correctness. Preserve intentional fragments, contractions, technical vocabulary, pacing, and jokes. Separate factual or structural concerns from copy edits.
-- **Publication review:** Audit every major claim, its reader-visible evidence, graphics or demo, accessibility, links, and SEO metadata. Do not declare a post ready while a major claim lacks support.
+- **Publication review:** Audit every major claim, its reader-visible evidence, graphics or demo, accessibility, links, and SEO metadata. [Review the custom Open Graph card](references/writing-standard.md#open-graph-review) for every post, even when the metadata is unchanged. Do not declare a post ready while a major claim lacks support or the card is missing or unverified. In a review-only request, recommend a specific visual and crop.
 
 ## Human-writing outlines
 

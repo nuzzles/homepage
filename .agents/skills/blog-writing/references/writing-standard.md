@@ -97,9 +97,9 @@ date: YYYY-MM-DD
 lastmod: YYYY-MM-DD
 tags: [rust, graphics]
 image:
-    path: /assets/representative-image.png
-    width: 1280
-    height: 640
+    path: /assets/opengraph/post-title.png
+    width: 1200
+    height: 630
     alt: A specific description of the preview image
 ---
 ```
@@ -111,13 +111,20 @@ Apply these rules:
 - Make the filename date and `date` agree. Use `lastmod` only for a meaningful later revision.
 - Write a unique description that reads naturally in search results, usually about 120–160 characters. Do not reuse another post's description.
 - Use a small number of stable, accurate tags; they also contribute post keywords.
-- Use a representative page image when one exists. Otherwise rely on the configured site-wide social image.
+- Give every post a custom Open Graph image. Hugo generates a title-and-portrait fallback when `image` is missing, so a valid `og:image` URL alone cannot establish that the artwork is ready.
 - Keep exactly one clear page title and a logical heading hierarchy beneath it.
 - Use descriptive link text and image alt text; do not stuff keywords into either.
 - Link to relevant earlier posts or the canonical homepage when useful, not mechanically.
 - Let the shared Hugo head template and sitemap renderer generate canonical URLs, social metadata, author data, and sitemap entries.
 
 For a production check from the repository root, run `pnpm setup:hugo` and `HOMEPAGE_SITE=spencer pnpm build`, then inspect the generated `<head>` and sitemap. A full profile build is appropriate when post assets or shared site integration changed.
+
+## Open Graph review
+
+1. Choose a visual that identifies the subject at a glance. Start with the post's screenshots, renders, video frames, or plots. For a text-only post, plan an illustration specific to the topic. If artwork is missing, suggest a concrete composition and flag it before publication.
+2. Follow [Blog sharing images](../../../../docs/blog-development.md#blog-sharing-images). Preserve the original asset. Compose the title in Source Serif 4 on a 1200×630 crop and leave room for Hugo's gradient, IM logo, and author name. Store the artwork in `blog/assets/opengraph/` and check the front matter path, source dimensions, and descriptive alt text.
+3. Open the built page's actual `og:image` PNG at full size and at 320px wide. Check that the subject is recognizable, the title matches the post and is legible, and the shared footer appears once without obscuring key details.
+4. Verify that `og:image`, `twitter:image`, and the article JSON-LD `image` share the same absolute URL. Check the PNG against the declared 1200×630 dimensions and both social alt tags against the artwork. Include the rendered preview or a link to it in the review.
 
 ## Ready-to-publish checklist
 
@@ -127,5 +134,6 @@ For a production check from the repository root, run `pnpm setup:hugo` and `HOME
 - Every major claim has a credible source and reader-visible evidence or is explicitly bounded.
 - Plots, diagrams, screenshots, and demos are interpretable, tested, accessible, and attributed.
 - Code and commands are correct for the stated versions and environment.
-- Title, description, dates, tags, optional image metadata, heading structure, and links are correct.
+- Title, description, dates, tags, heading structure, and links are correct.
+- The custom Open Graph card passed visual review at full size and 320px wide, and its metadata matches the rendered image.
 - The English-only post builds successfully and appears in the generated sitemap.
