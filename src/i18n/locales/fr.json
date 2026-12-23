@@ -70,7 +70,7 @@
         "andA": "et un",
         "biographies": {
             "spencer": {
-                "introduction": "Je suis membre du personnel technique chez <blue>Blue Origin</blue> et <punctuated><nominal>Nominal</nominal>.</punctuated> Je suis <punctuated><mcp>membre du projet MCP</mcp>,</punctuated> <punctuated><rust>membre de l’équipe Rust</rust>,</punctuated> <punctuated><linebender>copropriétaire de Linebender</linebender>,</punctuated> <bevy>membre du projet Bevy</bevy> et <punctuated><trunk>mainteneur principal de Trunk</trunk>.</punctuated>",
+                "introduction": "Je suis membre du personnel technique chez <blue>Blue Origin</blue> et <nominal>Nominal</nominal>. Je suis <mcp>membre du projet MCP</mcp>, <rust>membre de l’équipe Rust</rust>, <linebender>copropriétaire de Linebender</linebender>, <bevy>membre du projet Bevy</bevy> et <trunk>mainteneur principal de Trunk</trunk>.",
                 "details": ""
             },
             "sara": {

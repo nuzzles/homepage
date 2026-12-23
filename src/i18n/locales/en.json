@@ -70,7 +70,7 @@
         "andA": "and a",
         "biographies": {
             "spencer": {
-                "introduction": "I am a member of technical staff at <blue>Blue Origin</blue> and <punctuated><nominal>Nominal</nominal>.</punctuated> I am an <punctuated><mcp>MCP member</mcp>,</punctuated> a <punctuated><rust>Rust team member</rust>,</punctuated> a <punctuated><linebender>Linebender co-owner</linebender>,</punctuated> a <punctuated><bevy>Bevy member</bevy>,</punctuated> and a <punctuated><trunk>Trunk core maintainer</trunk>.</punctuated>",
+                "introduction": "I am a member of technical staff at <blue>Blue Origin</blue> and <nominal>Nominal</nominal>. I am an <mcp>MCP member</mcp>, a <rust>Rust team member</rust>, a <linebender>Linebender co-owner</linebender>, a <bevy>Bevy member</bevy>, and a <trunk>Trunk core maintainer</trunk>.",
                 "details": ""
             },
             "sara": {
