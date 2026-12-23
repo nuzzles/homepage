@@ -4,6 +4,7 @@ description: "The NVIDIA Tools Exension SDK (NVTX) has a lot to offer for GPU an
 date: 2022-06-19
 tags: ["rust", "graphics"]
 image:
+    precomposed: true
     path: /assets/opengraph/nvidia-profiler-trace.png
     width: 1200
     height: 630

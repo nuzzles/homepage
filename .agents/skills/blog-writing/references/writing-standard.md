@@ -122,8 +122,8 @@ For a production check from the repository root, run `pnpm setup:hugo` and `HOME
 ## Open Graph review
 
 1. Choose a visual that identifies the subject at a glance. Start with the post's screenshots, renders, video frames, or plots. For a text-only post, plan an illustration specific to the topic. If artwork is missing, suggest a concrete composition and flag it before publication.
-2. Follow [Blog sharing images](../../../../docs/blog-development.md#blog-sharing-images). Preserve the original asset. Compose the title in Source Serif 4 on a 1200×630 crop and leave room for Hugo's gradient, IM logo, and author name. Store the artwork in `blog/assets/opengraph/` and check the front matter path, source dimensions, and descriptive alt text.
-3. Open the built page's actual `og:image` PNG at full size and at 320px wide. Check that the subject is recognizable, the title matches the post and is legible, and the shared footer appears once without obscuring key details.
+2. Use the [Halo Theater layout](../../../../docs/blog-development.md#blog-sharing-images) for every new card. Preserve the original asset and supply a clean background in `blog/assets/opengraph/`. Leave the typography, shading, and footer to Hugo. Check the front matter path, source dimensions, and descriptive alt text.
+3. Open the built page's actual `og:image` PNG at full size and at 320px wide. Compare it with Halo Theater. The tags and month sit above the left-aligned serif title on a dark fade. Check the wording, contrast, and crop. Make sure the subject is recognizable and the shared author footer appears once.
 4. Verify that `og:image`, `twitter:image`, and the article JSON-LD `image` share the same absolute URL. Check the PNG against the declared 1200×630 dimensions and both social alt tags against the artwork. Include the rendered preview or a link to it in the review.
 
 ## Ready-to-publish checklist

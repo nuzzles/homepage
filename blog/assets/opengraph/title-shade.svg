@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+    <desc>Shade the title area of a blog photograph, fading out to the right and below the last line.</desc>
+    <defs>
+        <linearGradient id="shade">
+            <stop stop-color="#000" stop-opacity=".74" />
+            <stop offset=".48" stop-color="#000" stop-opacity=".64" />
+            <stop offset=".8" stop-color="#000" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="fade" x2="0" y2="1">
+            <stop offset=".75" stop-color="#fff" />
+            <stop offset="1" stop-color="#fff" stop-opacity="0" />
+        </linearGradient>
+        <mask id="bottom">
+            <rect width="1200" height="400" fill="url(#fade)" />
+        </mask>
+    </defs>
+    <rect width="1200" height="400" fill="url(#shade)" mask="url(#bottom)" />
+</svg>

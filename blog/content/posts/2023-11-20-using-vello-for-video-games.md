@@ -5,6 +5,7 @@ date: 2023-11-20
 lastmod: 2024-01-15
 tags: ["rust", "graphics"]
 image:
+    precomposed: true
     path: /assets/opengraph/vong-closeup.png
     width: 1200
     height: 630
