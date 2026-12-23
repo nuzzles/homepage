@@ -90,11 +90,11 @@ Since I needed to work with local game files, I wrote the assembler in Rust from
 
 Once I've resolved the technical unknowns, I translate to Rust and Bevy. I personally see the step of translating prototype code to Rust as "free" with late-2026 AI, although your mileage may vary.
 
-I move to native Rust (and Bevy) here for (1) Bevy's rendering capabilities, (2) the ease of separating crew controls from the broadcast, and (3) native performance.
+I move to native Rust (and Bevy) here for (1) Bevy's rendering capabilities, (2) the ease of separating crew controls from the broadcast, and (3) predictable frame times.
 
 - Bevy has mature rendering capabilities, such as ray-traced lighting and WESL shaders.
 - I can put the crew controls in a separate window and still have both windows share one Bevy world.
-- I feel generally more comfortable with Rust's runtime performance being consistent and not causing a hiccup in frame time.
+- Rust gives me control over memory, which is comforting when I need to render a frame in under 16.7 milliseconds (60 FPS).
 
 ### Upgrading graphics
 
