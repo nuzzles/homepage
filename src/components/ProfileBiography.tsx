@@ -6,11 +6,11 @@ import { useProfile } from "@/hooks/useProfile"
 import { useLanguage } from "@/hooks/useLanguage"
 
 const AffiliationLink = ({ href, icon, children }: { href: string; icon: ReactNode; children?: ReactNode }) => (
-    <a href={href} className="affiliation" target="_blank" rel="noopener noreferrer">
-        <span aria-hidden="true" className="affiliation-icon">
+    <a href={href} className="inline-icon-link" target="_blank" rel="noopener noreferrer">
+        <span aria-hidden="true" className="inline-link-icon affiliation-icon">
             {icon}
         </span>
-        <span className="min-w-0">{children}</span>
+        {children}
     </a>
 )
 const affiliationIcon = (name: string) => <img src={`/images/affiliations/${name}.svg`} alt="" />

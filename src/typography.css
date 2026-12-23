@@ -67,6 +67,22 @@
     margin-bottom: var(--space-6);
 }
 
+/* Keep prose links inline so their labels wrap with the surrounding punctuation. */
+.inline-icon-link {
+    display: inline;
+    position: relative;
+    padding-inline-start: 1.25em;
+}
+
+.inline-icon-link > .inline-link-icon {
+    display: flex;
+    position: absolute;
+    inset-block-start: 0.12em;
+    inset-inline-start: 0;
+    inline-size: 1em;
+    block-size: 1em;
+}
+
 :is(.about-prose, .post-content) :is(ul, ol):not(.about-project-list) {
     padding-inline-start: var(--space-8);
     margin-block: 0 var(--space-6);
