@@ -5,6 +5,11 @@ date: 2026-12-21
 lastmod: 2026-12-23
 url: bevy-for-broadcast/
 tags: [halo, rust, graphics]
+image:
+    path: /assets/opengraph/bevy-for-broadcast.png
+    width: 1200
+    height: 630
+    alt: “Bevy for Broadcast” above two teams of Halo Spartans facing off on a blue and red stage
 ---
 
 <figure class="evidence-figure">

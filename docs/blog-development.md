@@ -94,23 +94,35 @@ When changing the Python dependencies in `scripts/narrate.py`, run
 
 ## Blog sharing images
 
-Hugo generates a 1200×630 PNG for each post from its title, tags (or Opinion tag), and
-publication month. The template uses Source Serif 4 titles, DM Sans metadata, Spencer's portrait,
-and the shared black IM logo. A warm gradient rises from the bottom behind the author name.
-It wraps titles using the font's character widths and reduces the
-type size when needed. Images have content-based URLs and are shared by Open Graph, X, and article
-structured data. Archive pages retain the shared Imbleau banner.
+Use the Halo Theater layout for new posts. Supply a clean screenshot, video frame, or illustration
+in `blog/assets/opengraph/`. Set the post's `image` fields as in Bevy for Broadcast.
 
-An `image` front-matter block replaces the title and portrait with a photo or screenshot, including
-the Halo Theater image. Store the source in `blog/assets/` and use `/assets/filename.png` as its `path`.
-Hugo crops it to 1200×630 and adds the same gradient, logo, and author name; the source stays unchanged.
+```yaml
+image:
+    path: /assets/opengraph/bevy-for-broadcast.png
+    width: 1200
+    height: 630
+    alt: “Bevy for Broadcast” above two teams of Halo Spartans facing off on a blue and red stage
+```
+
+Hugo center-crops the source to 1200×630 and shades the upper left. It draws the tags and
+publication month in DM Sans above a left-aligned Source Serif 4 title. Both start 64px from
+the left edge. The title wraps within 600px and shrinks from 56px for longer titles. Keep the
+subject clear of this area and the shared IM logo and author name on the warm bottom gradient.
+Check the generated PNG at full size and 320px wide.
+
+The original Halo Theater, NVIDIA, and Vello artwork already includes text. Those posts use
+`image.precomposed: true` to add only the author footer. Posts without an image keep the portrait
+fallback. Archive pages retain the shared Imbleau banner. Open Graph, X, and article structured
+data share the same content-based image URL.
+
 To shorten only the text drawn in an image, add `opengraph: { title: "Shorter image title" }`.
 This does not change the article heading or metadata title. No manual export is needed; run
 `HOMEPAGE_SITE=spencer pnpm dev` or the normal profile build to preview the resulting `og:image` URL.
 
 The reusable layout lives in `blog/layouts/partials/opengraph/`. Its artwork and font resources live
-in `blog/assets/opengraph/`: `base.svg` is the editable source for `base.png`, and `footer.svg` is the
-source for the transparent `footer.png` shared by all post images. The palette was exported from
+in `blog/assets/opengraph/`. The editable sources for the portrait, title shading, and footer are
+`base.svg`, `title-shade.svg`, and `footer.svg`. The palette was exported from
 `src/design-tokens.css`; the embedded portrait
 and monogram come from `public/images/me-384.webp` and `public/logo.svg`. Update the SVG and PNG together
 when changing the static artwork. The TrueType fonts are medium-weight instances of the installed

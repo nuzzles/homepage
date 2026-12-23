@@ -14,16 +14,29 @@
     {{- end -}}
 {{- end -}}
 {{- $image = $image.Filter (images.Overlay $footer 0 0) -}}
-{{- if not .Params.image -}}
-    {{- $title := .Params.opengraph.title | default .Title | plainify | htmlUnescape -}}
-    {{- $size := 84 -}}
-    {{- $lines := slice -}}
-    {{- range slice 84 80 76 72 68 64 60 56 52 48 44 40 36 32 28 24 -}}
-        {{- $size = . -}}
-        {{- $lines = partial "opengraph/wrap.html" (dict "text" $title "size" $size "maxWidth" 704 "widths" $widths) -}}
-        {{- if le (mul (len $lines) (mul $size 1.12)) 330 }}{{ break }}{{ end -}}
+{{- if not .Params.image.precomposed -}}
+    {{- $style := dict
+        "sizes" (slice 84 80 76 72 68 64 60 56 52 48 44 40 36 32 28 24)
+        "width" 704 "height" 330 "lineHeight" 1.12
+        "titleY" 148 "titleColor" $colors.foreground
+        "metaY" 60 "metaSize" 24 "metaColor" (index $colors "muted-foreground") -}}
+    {{- if .Params.image -}}
+        {{- /* Match the Halo Theater card on full-bleed artwork. */ -}}
+        {{- $style = dict
+            "sizes" (slice 56 52 48 44 40 36 32 28 24)
+            "width" 600 "height" 210 "lineHeight" 1.18
+            "titleY" 90 "titleColor" $colors.background
+            "metaY" 48 "metaSize" 22 "metaColor" $colors.background -}}
     {{- end -}}
-    {{- if gt (mul (len $lines) (mul $size 1.12)) 330 -}}
+    {{- $title := .Params.opengraph.title | default .Title | plainify | htmlUnescape -}}
+    {{- $size := 0 -}}
+    {{- $lines := slice -}}
+    {{- range $style.sizes -}}
+        {{- $size = . -}}
+        {{- $lines = partial "opengraph/wrap.html" (dict "text" $title "size" $size "maxWidth" $style.width "widths" $widths) -}}
+        {{- if le (mul (len $lines) (mul $size $style.lineHeight)) $style.height }}{{ break }}{{ end -}}
+    {{- end -}}
+    {{- if gt (mul (len $lines) (mul $size $style.lineHeight)) $style.height -}}
         {{- errorf "Open Graph title is too long for %s; set a shorter opengraph.title in front matter" .File.Path -}}
     {{- end -}}
 
@@ -39,11 +52,16 @@
     {{- end -}}
     {{- if in (.Params.tags | default slice) "opinion" }}{{ $category = "Opinion" }}{{ end -}}
     {{- $metadata := printf "%s  /  %s" $category (.Date.Format "January 2006") -}}
-    {{- $image = $image.Filter (images.Text $metadata (dict "font" $sans "size" 24 "color" (index $colors "muted-foreground") "x" 64 "y" 60)) -}}
-
-    {{- $step := int (mul $size 1.12) -}}
+    {{- $step := int (mul $size $style.lineHeight) -}}
+    {{- if .Params.image -}}
+        {{- /* The bottom 100px of the shade fade out below the last title line. */ -}}
+        {{- $shade := resources.Get "opengraph/title-shade.png" -}}
+        {{- $bottom := add $style.titleY (mul (len $lines) $step) -}}
+        {{- $image = $image.Filter (images.Overlay $shade 0 (sub $bottom 300)) -}}
+    {{- end -}}
+    {{- $image = $image.Filter (images.Text $metadata (dict "font" $sans "size" $style.metaSize "color" $style.metaColor "x" 64 "y" $style.metaY)) -}}
     {{- range $index, $line := $lines -}}
-        {{- $image = $image.Filter (images.Text $line (dict "font" $serif "size" $size "color" $colors.foreground "x" 64 "y" (add 148 (mul $index $step)))) -}}
+        {{- $image = $image.Filter (images.Text $line (dict "font" $serif "size" $size "color" $style.titleColor "x" 64 "y" (add $style.titleY (mul $index $step)))) -}}
     {{- end -}}
 {{- end -}}
 {{- $image = $image.Filter (images.Text site.Params.fullName (dict "font" $serif "size" 30 "color" $colors.foreground "x" 132 "y" 553)) -}}

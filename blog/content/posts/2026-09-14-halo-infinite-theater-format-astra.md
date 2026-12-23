@@ -6,6 +6,7 @@ tags: ["ai", "halo", "rust"]
 stylesheets:
     - /assets/css/halo-theater.css
 image:
+    precomposed: true
     path: /assets/opengraph/halo-theater-title.png
     width: 1200
     height: 630
