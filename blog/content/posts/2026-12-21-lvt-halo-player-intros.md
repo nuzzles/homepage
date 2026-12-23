@@ -33,6 +33,8 @@ The video above shows the final result of a tool called LVT Stage, built with [B
 
 I've used Bevy for two very different live broadcasts, one for Blue Origin's rocket launches and the other for Halo esports.
 
+I've been asked a few times how I put these broadcasts together. I figured I'd share my workflow, what I've learned, and how I'd approach my next broadcast.
+
 ## What is Bevy?
 
 _[Bevy](https://bevy.org)_ is a game engine, but also my favorite framework for generating live graphics.
@@ -67,7 +69,7 @@ We eventually agreed that LVT needed pre-intro cinematics and that I'd start wor
 
 ## My workflow on LVT Stage {#my-workflow}
 
-I brought a few lessons from my Blue Origin broadcast to LVT Halo.
+I brought a few lessons from my Blue Origin broadcast to LVT Halo. If I were starting another broadcast tomorrow, I'd follow roughly the same workflow I used for LVT Stage.
 
 ### Prototyping
 
@@ -235,11 +237,11 @@ fn setup_panel(mut commands: Commands, mut egui: ResMut<EguiGlobalSettings>) {
 
 </details>
 
-I separate the Bevy schedules for the crew controls and the broadcast feed. Ideally, you should go a step further and give crew controls their own UI thread so that an expensive frame in the broadcast feed doesn't lock up or jeopardize the crew controls (and the other way around). Threading is sticky subject on web, and Web Workers can't directly manipulate the DOM.
+I separate the Bevy schedules for the crew controls and the broadcast feed. Ideally, you should go a step further and give crew controls their own UI thread so that an expensive frame in the broadcast feed doesn't lock up or jeopardize the crew controls (and the other way around). Threading is a sticky subject on the web, and Web Workers can't directly manipulate the DOM.
 
 ### Preparing for change
 
-Say the crew changes two players and clears a third slot. The service resolves the first Spartan immediately, but the second gamertag has a typo and the lookup fails.
+One of the first questions I have for the broadcast crew is what they need to change while we're live. Say the crew changes two players and clears a third slot. The service resolves the first Spartan immediately, but the second gamertag has a typo and the lookup fails.
 
 The crew should be able to understand what went wrong and recover easily. The failed lookup shouldn't have any side effects.
 
