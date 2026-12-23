@@ -116,7 +116,7 @@ Double-check with the broadcast crew that their hardware supports your graphics 
 
 Either way, I built Low and Medium graphics presets that don't use ray tracing. These gave the crew a fallback if RT couldn't sustain a 60 FPS show.
 
-### Performance requirements
+### Performance requirements {#performance-iterations}
 
 Optimize for your requirements. Most broadcasts run at 1080p and 60 FPS. Confirm the frame rate and if you're broadcasting in 4K. At 60 FPS, you have about 16.7 milliseconds to draw a frame. The crew also cares about how many seconds they have to wait between typing a gamertag and putting that player on air.
 
