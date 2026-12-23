@@ -65,24 +65,24 @@ I reached out to LVT Productions (the largest grassroots esports host in Halo) t
 
 We eventually agreed that LVT needed pre-intro cinematics and that I'd start working on them before their LAN tournament.
 
-## My workflow
+## My workflow on LVT Stage {#my-workflow}
 
 I brought a few lessons from my Blue Origin broadcast to LVT Halo.
 
 ### Prototyping
 
-At Blue Origin, I prototyped everything in Rust, but I've since changed how I prototype. Rust's slow compile times were slowing down my dev loop. Recently I started using TypeScript as my graphics prototyping language. AI loves to reach for [Three.js](https://threejs.org/) and [React](https://react.dev/) anyway, and I don't discourage that for projects like this.
+At Blue Origin, I prototyped everything in Rust, but I've since changed how I prototype. Rust's compile times slowed down my dev loop. Recently I started using TypeScript as my graphics prototyping language. AI loves to reach for [Three.js](https://threejs.org/) and [React](https://react.dev/) anyway, and I don't discourage that for projects like this.
 
-For LVT Halo, I started with a TypeScript prototype that let me enter a gamertag and inspect the player's equipped spartan. The viewer took seconds to set up with AI, and TypeScript's fast compile times gave me a tight dev loop as I worked through issues with the spartans' poses and assembly.
+For LVT Halo, I started with a TypeScript prototype that let me enter a gamertag and inspect the player's equipped Spartan. The viewer took seconds to set up with AI, and TypeScript's fast compile times gave me a tight dev loop as I worked through issues with the Spartans' poses and assembly.
 
 ![My Spartan in the Three.js prototype.]({{% asset "assets/lvt-stage/spartan-bake-baseline.png" %}})
 
 The prototype had two parts.
 
-- A Rust spartan assembly service that retrieved the player's customization asset IDs, read the corresponding assets from the game files, and assembled them into a GLB file.
-- A Three.js spartan viewer that let me submit a gamertag and orbit the resulting file.
+- A Rust Spartan assembly service that retrieved the player's customization asset IDs, read the corresponding assets from the game files, and assembled them into a GLB file.
+- A Three.js Spartan viewer that let me submit a gamertag and orbit the resulting model.
 
-{{< mermaid file="/assets/diagrams/lvt-stage-prototype.mermaid" title="From gamertag to spartan" description="The viewer sends a gamertag to Rust. Rust looks up the equipped items, reads the matching meshes and textures from disk, and sends a textured GLB back to Three.js." >}}
+{{< mermaid file="/assets/diagrams/lvt-stage-prototype.mermaid" title="From gamertag to Spartan" description="The viewer sends a gamertag to Rust. Rust looks up the equipped items, reads the matching meshes and textures from disk, and sends a textured GLB back to Three.js." >}}
 
 Since I needed to work with local game files, I wrote the assembler in Rust from the start. When I later moved the viewer into Bevy, both would end up in the same process.
 
@@ -90,11 +90,11 @@ Since I needed to work with local game files, I wrote the assembler in Rust from
 
 Once I've resolved the technical unknowns, I translate to Rust and Bevy. I personally see the step of translating prototype code to Rust as "free" with late-2026 AI, although your mileage may vary.
 
-I move to native Rust (and Bevy) here for (1) performance, (2) stability, and (3) capability.
+I move to native Rust (and Bevy) here for (1) Bevy's rendering capabilities, (2) the ease of separating crew controls from the broadcast, and (3) native performance.
 
-- Performance opportunities are higher with threading and native runtime.
-- Memory usage is more consistent in Rust, and you are less likely to see frame hiccups.
 - Bevy has mature rendering capabilities, such as ray-traced lighting and WESL shaders.
+- I can put the crew controls in a separate window and still have both windows share one Bevy world.
+- I feel generally more comfortable with Rust's runtime performance being consistent and not causing a hiccup in frame time.
 
 ### Upgrading graphics
 
@@ -102,7 +102,7 @@ Currently in Bevy, you won't be able to easily get ray-traced lighting in a web 
 
 | Standard lighting                                                                                                                             | Ray-traced lighting                                                                                                                          |
 | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| ![The LVT Stage control panel beside two spartan teams under neutral lighting.]({{% asset "assets/lvt-stage/stage-standard-lighting.png" %}}) | ![The control panel beside the stage with red and blue ray-traced lighting.]({{% asset "assets/lvt-stage/stage-ray-traced-lighting.png" %}}) |
+| ![The LVT Stage control panel beside two Spartan teams under neutral lighting.]({{% asset "assets/lvt-stage/stage-standard-lighting.png" %}}) | ![The control panel beside the stage with red and blue ray-traced lighting.]({{% asset "assets/lvt-stage/stage-ray-traced-lighting.png" %}}) |
 
 Here I'm using Bevy's real-time ray-traced lighting system, _Solari_. Unfortunately, my M1 Max lacks hardware acceleration for ray tracing. That's one reason you need to know what hardware the broadcast crew uses.
 
@@ -120,10 +120,10 @@ Optimize for your requirements. Most broadcasts run at 1080p and 60 FPS. Confirm
 
 #### LVT Stage example
 
-One performance issue I needed to fix immediately was the 20-second wait between submitting a gamertag and seeing a 3D spartan on screen. I generally measure wall-clock time for important user interactions like this one.
+One performance issue I needed to fix immediately was the 20-second wait between submitting a gamertag and seeing a 3D Spartan on screen. I generally measure wall-clock time for important user interactions like this one.
 
-<table class="timing-table" data-narration="In the debug build, my spartan took 20.40 seconds to appear in the browser. Texture decoding, material baking, and PNG compression accounted for 14.06 seconds of that time.">
-    <caption>Building a spartan in the prototype. The three highlighted steps took 14.06 seconds, or 69% of the total.</caption>
+<table class="timing-table" data-narration="My Spartan took 20.40 seconds to appear in the browser. Texture decoding, material baking, and PNG compression accounted for 14.06 seconds of that time.">
+    <caption>Building a Spartan in the prototype. The three highlighted steps took 14.06 seconds, or 69% of the total.</caption>
     <thead>
         <tr><th scope="col">Step</th><th scope="col">Time</th></tr>
     </thead>
@@ -149,13 +149,13 @@ One performance issue I needed to fix immediately was the 20-second wait between
 
 Of all highlighted bottlenecks, one was a holdover from the TypeScript prototype. I was compressing all those textures into PNGs just to decompress them again. That seemed a little silly now that everything was in Rust. I dropped the GLB from the native path, and the assembler now hands vertices and pixel data directly to Bevy.
 
-Of over 2,300 resource pages available for the body, the highest-detail mesh for a spartan needed just 34. I limited file reads to the pages containing the vertices and indices I needed.
+Of over 2,300 resource pages available for the body, the highest-detail mesh for a Spartan needed just 34. I limited file reads to the pages containing the vertices and indices I needed.
 
 I also split the expensive work across threads with [Rayon](https://docs.rs/rayon/) when possible. I made a few other changes, but I stopped when the wall-clock time was down under five seconds. For my crew, that was acceptable.
 
 ### Crew controls
 
-Whenever I build a broadcast application, I start with two windows in one Bevy app. The 3D viewport is in the primary window, and the crew controls (built with [egui](https://egui.rs)) are the second.
+Whenever I build a broadcast application, I start with two windows in one Bevy app. The 3D viewport is in the primary window, and the crew controls (built with [egui](https://egui.rs)) are in the second.
 
 That way, the crew can capture the viewport cleanly and still click around in my application while it's on air.
 
@@ -163,7 +163,7 @@ That way, the crew can capture the viewport cleanly and still click around in my
 
 **Be careful what you put in the controls!** I scrutinize every control I add to keep things simple for broadcast operators. Broadcast operators already have fifty things to deal with, and they don't need more on their plate.
 
-I will also mention this is considerably easier to do in a native application, because I don't need to content with popup blockers and synchronizing state between browser tabs.
+I will also mention this is considerably easier to do in a native application, because I don't need to contend with popup blockers and synchronizing state between browser tabs.
 
 #### Code example
 
@@ -239,7 +239,7 @@ I separate the Bevy schedules for the crew controls and the broadcast feed. Idea
 
 ### Preparing for change
 
-Say the crew changes two players and clears a third slot. The service resolves the first spartan immediately, but the second gamertag has a typo and the lookup fails.
+Say the crew changes two players and clears a third slot. The service resolves the first Spartan immediately, but the second gamertag has a typo and the lookup fails.
 
 The crew should be able to understand what went wrong and recover easily. The failed lookup shouldn't have any side effects.
 
@@ -249,7 +249,7 @@ My attitude going into a broadcast is that **nothing can go wrong in production*
 
 As a practical tip, I encourage `#![forbid(unsafe_code)]` in your own crates where you can, and rehearsing often. Double-check it. Triple-check it. Test it 1,000 times.
 
-Below is a simplified test example, where `Stage` is the Bevy resource that holds the live lineup and pending edits, with an explicit `app.update()`.
+Below is a simplified test example, where `Stage` is the Bevy resource that holds the live lineup and pending edits, with an explicit `app.update()`. For simplicity, assume both lookups finish synchronously during that update.
 
 <details class="code-example" data-narration="">
 <summary>View roster test code</summary>
