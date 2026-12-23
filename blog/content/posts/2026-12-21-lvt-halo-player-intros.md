@@ -9,7 +9,7 @@ image:
     path: /assets/opengraph/bevy-for-broadcast.png
     width: 1200
     height: 630
-    alt: “Bevy for Broadcast” over a close-up of a teal Halo helmet with a white V
+    alt: “Bevy for Broadcast” above two teams of Halo Spartans facing off on a blue and red stage
 ---
 
 <figure class="evidence-figure">
