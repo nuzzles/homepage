@@ -1,0 +1,35 @@
+---
+config:
+  sequence:
+    mirrorActors: false
+    width: 96
+    height: 42
+    actorMargin: 24
+    messageMargin: 24
+    diagramMarginX: 8
+    diagramMarginY: 8
+---
+sequenceDiagram
+    accTitle: From gamertag to Spartan
+    accDescr {
+        The user enters a gamertag in the Three.js viewer. The Rust service
+        looks up the equipped asset IDs through the Halo API, reads the
+        matching meshes and textures from local game files, and returns
+        a textured GLB. The viewer displays the Spartan.
+    }
+
+    actor U as User
+    participant V as Three.js viewer
+    participant R as Rust service
+    participant H as Halo API
+    participant F as File system
+
+    U->>+V: Enter gamertag
+    V->>+R: Build Spartan
+    R->>+H: Get equipped items
+    H-->>-R: Asset IDs
+    R->>+F: Read game files
+    F-->>-R: Meshes and textures
+    R->>R: Assemble GLB
+    R-->>-V: Textured GLB
+    V-->>-U: Show Spartan
