@@ -9,7 +9,7 @@ image:
     path: /assets/opengraph/bevy-for-broadcast.png
     width: 1200
     height: 630
-    alt: “Bevy for Broadcast” above eight Halo Spartans on the red and blue halves of the LVT Stage
+    alt: “Bevy for Broadcast” over a close-up of a teal Halo helmet with a white V
 ---
 
 <figure class="evidence-figure">
