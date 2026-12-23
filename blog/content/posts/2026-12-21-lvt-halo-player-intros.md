@@ -86,13 +86,13 @@ The prototype had two parts.
 - A Rust spartan assembly service that retrieved the player's customization asset IDs, read the corresponding assets from the game files, and assembled them into a GLB file.
 - A Three.js spartan viewer that let me submit a gamertag and orbit the resulting file.
 
-<todo: prototype diagram>
+{{< mermaid file="/assets/diagrams/lvt-stage-prototype.mermaid" title="From gamertag to Spartan" description="The viewer sends a gamertag to Rust. Rust looks up the equipped items, reads the matching meshes and textures from disk, and sends a textured GLB back to Three.js." >}}
 
 Since I needed to work with file-system game files, I wrote the assembler in Rust from the start. When I later moved the viewer into Bevy, both would end up in the same process.
 
-### Translating to Bevy
+### Moving to Bevy
 
-Once I've resolved the technical unknowns, I translate to Rust and Bevy. I personally see this step as "free" with late-2026 AI, although your mileage may vary.
+Once I've resolved the technical unknowns, I translate to Rust and Bevy. I personally see the step of translating prototype code to Rust as "free" with late-2026 AI, although your mileage may vary.
 
 I move to Rust (and Bevy) here for (1) performance, (2) stability, and (3) capability.
 
@@ -100,7 +100,7 @@ I move to Rust (and Bevy) here for (1) performance, (2) stability, and (3) capab
 - Memory usage is more consistent in Rust, and you are less likely to see frame hiccups.
 - Bevy has mature rendering capabilities, such as ray-traced lighting and WESL shaders.
 
-### Graphics
+### Upgrading graphics
 
 As stated, part of switching to Bevy is about better graphics capabilities and performance. You won't be able to get ray-traced lighting working well in a web browser or get good performance, and that matters.
 
@@ -118,7 +118,7 @@ Double-check with the broadcast crew that their hardware supports your graphics 
 
 Either way, I built Low and Medium graphics presets that don't use ray tracing. These were also fallback to ensure a 60 FPS show.
 
-### Performance
+### Performance requirements
 
 Performance matters in production, and most broadcasts run at 1080p and 60 FPS. Confirm the frame rate and if you're broadcasting in 4K. At 60 FPS, you have about 16.7 milliseconds to draw a frame. The crew also cares about how many seconds they have to wait between typing a gamertag and putting that player on air.
 
@@ -128,7 +128,30 @@ One performance issue I needed to fix immediately was the 20-second wait between
 
 Here were the initial findings:
 
-<todo: table of initial timings, with highlighted rows of bottlenecks>
+<table class="timing-table" data-narration="In the debug build, my Spartan took 20.40 seconds to appear in the browser. Texture decoding, material baking, and PNG compression accounted for 14.06 seconds of that time.">
+    <caption>Building a spartan in the debug prototype. The three highlighted steps took 14.06 seconds, or 69% of the total.</caption>
+    <thead>
+        <tr><th scope="col">Step</th><th scope="col">Time</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>Halo API customization</td><td>1.77 s</td></tr>
+        <tr><td>Catalog definitions</td><td>910 ms</td></tr>
+        <tr><td>Reading game files</td><td>498 ms</td></tr>
+        <tr><td>Asset decompression</td><td>1.28 s</td></tr>
+        <tr><td><strong>Texture decoding</strong></td><td><strong>6.37 s</strong></td></tr>
+        <tr><td><strong>Material baking</strong></td><td><strong>5.23 s</strong></td></tr>
+        <tr><td><strong>PNG compression</strong></td><td><strong>2.46 s</strong></td></tr>
+        <tr><td>Spartan assembly</td><td>540 ms</td></tr>
+        <tr><td>GLB encoding</td><td>24 ms</td></tr>
+        <tr><td>Server overhead</td><td>1 ms</td></tr>
+        <tr><td>GLB download</td><td>65 ms</td></tr>
+        <tr><td>Preparing the 3D preview</td><td>936 ms</td></tr>
+        <tr><td>Request, polling, and browser overhead</td><td>320 ms</td></tr>
+    </tbody>
+    <tfoot>
+        <tr><th scope="row">Total wall-clock time</th><td><strong>20.40 s</strong></td></tr>
+    </tfoot>
+</table>
 
 Of all highlighted bottlenecks, one was a holdover from the TypeScript prototype. I was compressing all those textures into PNGs just to decompress them again. That seemed a little silly now that everything was in Rust. I dropped the GLB from the native path, and the assembler now hands vertices and pixel data directly to Bevy.
 
@@ -148,10 +171,53 @@ That way, the crew can capture the viewport cleanly and still click around in my
 
 #### Code example
 
-The slightly confusing part is that my primary **egui context** belongs to my secondary **Bevy window**. Here's the relevant setup, simplified for Bevy 0.20 and `bevy_egui` 0.43.
+The slightly confusing part is that my primary egui context belongs to my secondary Bevy window. Here's the relevant setup, simplified for Bevy 0.20 and `bevy_egui` 0.43.
+
+<details class="code-example" data-narration="">
+<summary>View two-window setup code</summary>
 
 ```rust
-<todo: add fn main setup for 3d bevy app>
+use bevy::{camera::RenderTarget, prelude::*, window::WindowRef};
+use bevy_egui::{
+    EguiContexts, EguiGlobalSettings, EguiPlugin,
+    EguiPrimaryContextPass, PrimaryEguiContext, egui,
+};
+
+fn main() {
+    App::new()
+        .add_plugins((DefaultPlugins, EguiPlugin::default()))
+        .add_systems(Startup, (setup_stage, setup_panel))
+        .add_systems(EguiPrimaryContextPass, crew_controls)
+        .run();
+}
+
+fn setup_stage(
+    mut commands: Commands,
+    mut meshes: ResMut<Assets<Mesh>>,
+    mut materials: ResMut<Assets<StandardMaterial>>,
+) {
+    commands.spawn((
+        Camera3d::default(),
+        Transform::from_xyz(2., 2., 4.).looking_at(Vec3::ZERO, Vec3::Y),
+    ));
+    commands.spawn((PointLight::default(), Transform::from_xyz(2., 4., 2.)));
+    commands.spawn((
+        Mesh3d(meshes.add(Cuboid::default())),
+        MeshMaterial3d(materials.add(StandardMaterial::default())),
+    ));
+}
+
+fn crew_controls(
+    mut contexts: EguiContexts,
+    mut cube: Single<&mut Transform, With<Mesh3d>>,
+    mut angle: Local<f32>,
+) -> Result {
+    egui::Window::new("Stage").show(contexts.ctx_mut()?, |ui| {
+        ui.add(egui::Slider::new(&mut *angle, 0.0..=360.0).text("Yaw"));
+    });
+    cube.rotation = Quat::from_rotation_y(angle.to_radians());
+    Ok(())
+}
 
 fn setup_panel(mut commands: Commands, mut egui: ResMut<EguiGlobalSettings>) {
     egui.auto_create_primary_context = false;
@@ -171,6 +237,8 @@ fn setup_panel(mut commands: Commands, mut egui: ResMut<EguiGlobalSettings>) {
 }
 ```
 
+</details>
+
 **Separate your schedules**. Make sure rendering isn't tanking egui's performance and vice versa. I utilize separate schedules for the crew controls and the broadcast feed so that crew can change graphic modes without rendering jeopardizing the UI's responsiveness.
 
 ### Change management
@@ -179,7 +247,7 @@ I also encourage dirty change tracking and transactional applies. In the LVT Sta
 
 The crew can edit a roster while the current lineup stays visible. Nothing changes on stage until they hit **Apply**, and Bevy keeps drawing the current lineup while the replacements load. If a load fails, the current render stays up.
 
-## Prepare for the worst
+### Prepare for the worst
 
 **My attitude going into a broadcast is that nothing can go wrong in production.**
 
@@ -189,9 +257,38 @@ The crew should be able to understand what went wrong and recover easily. The fa
 
 I encourage `#![forbid(unsafe_code)]` in your own crates where you can, and rehearsing often. Double-check it. Triple-check it. Test it 1,000 times.
 
-Make sure the tests make sense. For this scenario, I spawn two empty entities in a Bevy `App`, put them on the roster, simulate a failed lookup, and call `app.update()` once. Then I check that both original entities are still alive, the pending change is gone, and the error message names the player whose lookup failed.
+Below is a simplified test example, where `Stage` is the Bevy resource that holds the live lineup and pending edits. I manually advance Bevy with an explicit update, and check results.
 
-<todo: minimal code test snippet>
+<details class="code-example" data-narration="">
+<summary>View roster test code</summary>
+
+```rust
+#[test]
+fn failed_lookup_keeps_the_lineup_on_air() {
+    let mut app = App::new();
+    app.add_plugins(StagePlugin);
+
+    // Start with three players on air.
+    let mut stage = Stage::default();
+    let original = stage.spawn_players(app.world_mut(), 3);
+    app.insert_resource(stage);
+
+    // The crew submits three edits together.
+    app.world_mut()
+        .resource_mut::<Stage>()
+        .apply([Replace("Nuzzles"), Replace("_invalid gamertag_"), Clear]);
+    app.update();
+
+    // Assert players remain on air.
+    let world = app.world();
+    let stage = world.resource::<Stage>();
+    assert_eq!(stage.live_lineup(world), original);
+    assert_eq!(stage.pending_changes(), 0);
+    assert!(stage.error().contains("Typo failed to load"));
+}
+```
+
+</details>
 
 ## Would I use Bevy again? {#tldr}
 

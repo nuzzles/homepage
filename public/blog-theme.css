@@ -226,10 +226,48 @@ pre code {
     border: 0;
 }
 
-table {
-    color: var(--foreground);
-    background: var(--card);
-    border: 1px solid var(--border-color);
+:is(.post-content, .stats-chart) table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+}
+
+:is(.post-content, .stats-chart) :is(th, td) {
+    padding: var(--space-2);
+    border-bottom: 1px solid var(--border-color);
+    text-align: start;
+}
+
+:is(.post-content, .stats-chart) thead {
+    border-bottom: 2px solid var(--foreground);
+}
+
+.post-content table {
+    margin-block-end: var(--space-6);
+    font-size: var(--type-body);
+    table-layout: fixed;
+}
+
+.post-content th {
+    font-weight: 600;
+}
+
+.post-content .timing-table {
+    table-layout: auto;
+}
+
+.post-content caption {
+    padding-block-end: var(--space-3);
+    text-align: start;
+    font-size: var(--type-body);
+    color: var(--muted-foreground);
+}
+
+.post-content .timing-table tr > :last-child {
+    width: 1%;
+    white-space: nowrap;
+    text-align: end;
 }
 
 .table-scroll {
@@ -241,16 +279,6 @@ table {
 
 .table-scroll table {
     margin-bottom: 0;
-}
-
-table th {
-    color: var(--background);
-    background: var(--link-color);
-    border-color: var(--foreground);
-}
-
-table td {
-    border-color: var(--border-color);
 }
 
 .back-to-top {
@@ -439,8 +467,8 @@ table td {
 .page-content a:hover { text-decoration: underline; }
 .post-content a { text-decoration: underline; }
 .post-content pre { overflow-x: auto; }
-.post-content table { border-collapse: collapse; width: 100%; }
-.post-content th, .post-content td { padding: 12px; border: 1px solid var(--border-color); }
+.post-content .code-example { margin-block-end: var(--space-6); }
+.post-content .code-example pre { margin-block: var(--space-2) 0; }
 .archive-posts, .post-timeline ol, .post-tags ul { padding: 0; }
 .contents-links ul { list-style: none; padding: 0; margin: 0; }
 .contents-links ul ul a { padding-inline-start: 24px; }
@@ -499,12 +527,12 @@ table td {
 .stats-bar { position: absolute; bottom: 0; left: 15%; width: 70%; height: var(--bar-height); background: var(--accent-yellow); }
 .stats-x-label { position: absolute; top: 100%; left: 0; width: 100%; padding-top: var(--space-3); color: var(--muted-foreground); font-size: var(--type-sm); line-height: 1.4; text-align: center; white-space: nowrap; }
 .stats-chart-data { margin-top: var(--space-4); }
-.stats-chart-data summary { display: list-item; width: fit-content; min-height: var(--control-height); padding-block: var(--space-2); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
-.stats-chart table { background: transparent; border: 0; width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.stats-chart th, .stats-chart td { border-bottom: 1px solid var(--border-color); padding: var(--space-3) var(--space-2); }
-.stats-chart th { color: var(--foreground); background: transparent; text-align: start; font-weight: 500; }
-.stats-chart thead { border-bottom: 2px solid var(--foreground); }
-.stats-chart td { text-align: end; }
+.code-example summary,
+.stats-chart-data summary { display: list-item; width: fit-content; min-height: var(--control-height); padding-block: var(--space-2); cursor: pointer; text-underline-offset: 4px; }
+.code-example summary:is(:hover, :focus-visible),
+.stats-chart-data summary { text-decoration: underline; }
+.stats-chart tbody th { font-weight: 500; }
+.stats-chart tr > :last-child { text-align: end; }
 .stats-method { margin: 0; }
 @media (min-width: 600px) {
     .stats-totals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
