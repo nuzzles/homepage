@@ -1,0 +1,28 @@
+name: Verify daily painting in Chrome
+on:
+  push:
+    branches: [simbleau/daily-painting-browser-check]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node
+      - run: pnpm install --frozen-lockfile
+      - run: HOMEPAGE_SITE=spencer pnpm exec vite build
+      - run: npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright-core@1.58.2
+      - name: Check production and the fix with the public daily gallery
+        run: |
+          pnpm exec vite preview --host 127.0.0.1 --port 4173 --strictPort > "$RUNNER_TEMP/preview.log" 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4173/ -o /dev/null && break; sleep 1; done
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node .github/daily-review.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: painting-browser-evidence
+          path: screenshots
