@@ -199,7 +199,8 @@
             "revealEmail": "Afficher l’adresse e-mail"
         },
         "credit": {
-            "title": "Crédits"
+            "title": "Crédits",
+            "paintingUnavailable": "Impossible de charger le tableau du jour."
         }
     },
     "latest": {

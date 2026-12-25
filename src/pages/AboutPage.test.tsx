@@ -242,11 +242,15 @@ describe("About and portfolio routes", () => {
         const painting = credits.querySelector("img")!
         expect(painting.src).toBe(image + "&size=720")
         expect(painting.alt).toBe(art.alt_text)
+        expect(credits.querySelector('[role="status"]')).toBeNull()
 
         await act(async () => {
             painting.dispatchEvent(new Event("error"))
         })
         expect(credits.querySelector("figure")).toBeNull()
+        expect(credits.querySelector('[role="status"]')?.textContent).toBe(
+            translations[lang].aboutPage.credit.paintingUnavailable
+        )
         expect(credits.querySelector('a[href="https://imbleau.art/today"]')).not.toBeNull()
     })
 
@@ -260,7 +264,7 @@ describe("About and portfolio routes", () => {
         expect(container.querySelector("#credit figure img")?.getAttribute("src")).toBe(image + "&size=720")
     })
 
-    it("keeps the thank-you and gallery links when no painting is available", async () => {
+    it("shows the error beside the gallery links when the feed is unavailable", async () => {
         await render("spencer", "/about")
         const credit = container.querySelector('#credit a[href="https://imbleau.art/about"]')!.closest("p")!
         expect(credit.textContent).toBe(
@@ -268,6 +272,26 @@ describe("About and portfolio routes", () => {
         )
         expect(credit.querySelector('a[href="https://imbleau.art/today"]')).not.toBeNull()
         expect(container.querySelector("#credit figure")).toBeNull()
+        expect(container.querySelector('#credit [role="status"]')?.textContent).toBe(
+            en.aboutPage.credit.paintingUnavailable
+        )
+    })
+
+    it("waits for the feed before showing an error for unusable painting details", async () => {
+        let finishRequest!: (response: Response) => void
+        const response = new Promise<Response>((resolve) => {
+            finishRequest = resolve
+        })
+        vi.stubGlobal("fetch", () => response)
+        await render("spencer", "/about")
+        expect(container.querySelector('#credit [role="status"]')).toBeNull()
+        await act(async () =>
+            finishRequest(Response.json({ title: "Today's work", image: "https://example.com/today.jpg" }))
+        )
+        expect(container.querySelector('#credit [role="status"]')?.textContent).toBe(
+            en.aboutPage.credit.paintingUnavailable
+        )
+        expect(container.querySelector("#credit img")).toBeNull()
     })
 
     it("collapses and expands the contents with an accessible toggle", async () => {

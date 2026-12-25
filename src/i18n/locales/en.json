@@ -199,7 +199,8 @@
             "revealEmail": "Reveal email"
         },
         "credit": {
-            "title": "Credits"
+            "title": "Credits",
+            "paintingUnavailable": "Today’s painting couldn’t load."
         }
     },
     "latest": {

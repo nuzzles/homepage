@@ -199,7 +199,8 @@
             "revealEmail": "نمایش ایمیل"
         },
         "credit": {
-            "title": "قدردانی"
+            "title": "قدردانی",
+            "paintingUnavailable": "نقاشی امروز بارگذاری نشد."
         }
     },
     "latest": {
