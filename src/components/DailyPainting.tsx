@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 
 type Painting = { title: string; image: string; alt: string }
+const imageOrigins = new Set(["https://imbleau.art", "https://api.imbleau.art"])
 
 export function DailyPainting() {
     const [painting, setPainting] = useState<Painting | null>(null)
@@ -14,7 +15,7 @@ export function DailyPainting() {
                 if (typeof title !== "string" || !title.trim() || typeof image !== "string") return
                 // Keep the dated JPEG paired with its title even if it loads after midnight UTC.
                 const url = new URL(image)
-                if (url.origin !== "https://api.imbleau.art" || url.pathname !== "/today.jpg") return
+                if (!imageOrigins.has(url.origin) || url.pathname !== "/today.jpg") return
                 url.searchParams.set("size", "720")
                 if (!controller.signal.aborted) {
                     setPainting({ title, image: url.href, alt: typeof alt_text === "string" ? alt_text : "" })
