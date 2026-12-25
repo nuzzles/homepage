@@ -252,7 +252,10 @@ describe("About and portfolio routes", () => {
 
     it("still renders a dated JPEG served directly by the gallery API", async () => {
         const image = "https://api.imbleau.art/today.jpg?year=2026&month=12&day=21"
-        vi.stubGlobal("fetch", vi.fn(async () => Response.json({ title: "Pink Blessing Marsh", image })))
+        vi.stubGlobal(
+            "fetch",
+            vi.fn(async () => Response.json({ title: "Pink Blessing Marsh", image }))
+        )
         await render("spencer", "/about")
         expect(container.querySelector("#credit figure img")?.getAttribute("src")).toBe(image + "&size=720")
     })
