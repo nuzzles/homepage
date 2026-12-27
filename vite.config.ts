@@ -134,7 +134,7 @@ export default defineConfig(({ command }) => {
     const blogProxy = Object.fromEntries(
         Object.entries(blogProxyTargets).map(([path, target]) => [
             `^${path.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:/|$)`,
-            { target },
+            { target, ws: true },
         ])
     )
 

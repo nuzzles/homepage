@@ -15,6 +15,18 @@ HOMEPAGE_SITE=spencer pnpm build
 HOMEPAGE_SITE=sara pnpm build
 ```
 
+The Spencer dev server uses the live Hugo feed for Latest, including eligible drafts, and
+reloads open blog pages when Markdown is saved. The production preview uses the feed
+from its build. To keep a separate editing preview open alongside another dev server,
+choose two free loopback ports.
+
+```sh
+HOMEPAGE_SITE=spencer HOMEPAGE_DEV_PORT=49371 HOMEPAGE_BLOG_DEV_PORT=49372 pnpm dev
+```
+
+Open `http://127.0.0.1:49371/` for the homepage. The Hugo port is internal to the preview.
+The default ports are 5173 for the homepage and 4001 for Hugo.
+
 Posts are Markdown in `blog/content/posts/`. Layouts and shortcodes
 live in `blog/layouts/`; assets remain in `blog/assets/` and are
 mounted under the blog's `assets/` URL. Only `HOMEPAGE_SITE=spencer` builds Hugo; Sara and the selector build React alone. It renders `ProfileHeader` and `ProfileFooter`
