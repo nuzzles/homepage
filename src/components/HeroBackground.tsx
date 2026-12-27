@@ -64,7 +64,7 @@ export function HeroBackground({ holiday }: { holiday?: Holiday }) {
                     if (!cancelled) clean = render(canvas, gl, source)
                 })
                 .catch(() => {
-                    /* Use the theme's solid fallback. */
+                    /* Keep the CSS sky if the shader cannot load. */
                 })
         } else clean = render(canvas, gl, fragment)
         return () => {
@@ -102,10 +102,14 @@ function render(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, sourceCod
     for (const [uniform, token] of [
         ["gold", "--highlight"],
         ["ink", "--accent-ink"],
+        ["skyStart", "--sky-start"],
+        ["skyEnd", "--sky-end"],
     ]) {
+        const location = gl.getUniformLocation(program, uniform)
+        if (location === null) continue
         const rgb = styles.getPropertyValue(token).trim().slice(1).match(/../g)!
         gl.uniform3fv(
-            gl.getUniformLocation(program, uniform),
+            location,
             rgb.map((v) => parseInt(v, 16) / 255)
         )
     }
@@ -146,6 +150,7 @@ function render(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, sourceCod
         }
         last = -Infinity
         draw(motion.matches ? 0 : performance.now())
+        canvas.dataset.ready = ""
     }
     const observer = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting
@@ -176,6 +181,7 @@ function render(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, sourceCod
     }
     return () => {
         disposed = true
+        delete canvas.dataset.ready
         cancelAnimationFrame(frame)
         resize.disconnect()
         observer.disconnect()

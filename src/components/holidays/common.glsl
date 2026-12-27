@@ -1,10 +1,16 @@
 #version 300 es
 precision highp float;
 uniform vec2 size;
+uniform vec3 skyStart;
+uniform vec3 skyEnd;
 uniform float time;
 uniform vec4 copyBounds;
 in vec2 uv;
 out vec4 color;
+
+vec3 skyGradient() {
+    return mix(skyStart, skyEnd, uv.y);
+}
 
 float disk(float distance, float radius) {
     return 1. - smoothstep(radius - .8, radius + .8, distance);

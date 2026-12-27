@@ -1980,8 +1980,19 @@ html[data-navigating]::before {
     font-size: var(--type-sm);
 }
 
+.portfolio-page .profile-hero[data-theme] {
+    background-image: linear-gradient(var(--sky-start), var(--sky-end));
+}
+@media (prefers-reduced-motion: no-preference) {
+    .profile-hero[data-theme] .hero-background {
+        opacity: 0;
+    }
+    .profile-hero[data-theme] .hero-background[data-ready] {
+        opacity: 1;
+        transition: opacity 300ms ease-out;
+    }
+}
 .portfolio-page .profile-hero:is([data-theme="halloween"], [data-theme="new-year"]) {
-    background: var(--holiday-plum);
     --focus-ring: var(--primary-foreground);
 }
 .profile-hero:is([data-theme="halloween"], [data-theme="new-year"]) .hero-copy {
@@ -2006,22 +2017,37 @@ html[data-navigating]::before {
     bottom: 0;
     --wave-cut: 60%;
 }
-.profile-hero[data-theme="pink"] {
+.portfolio-page .profile-hero[data-theme="pink"] {
+    --sky-start: var(--pink-sky-start);
+    --sky-end: var(--pink-sky-end);
+    /* Approximate the moving silk wave before the ribbons load. */
+    --sky-mid: color-mix(in srgb, var(--sky-start), var(--sky-end));
+    background-image: linear-gradient(var(--sky-mid), var(--sky-end) 26%, var(--sky-start) 79%, var(--sky-mid));
     --marker-art: var(--pink-marker-art);
 }
 .profile-hero[data-theme="halloween"] {
+    --sky-start: var(--halloween-sky-start);
+    --sky-end: var(--halloween-sky-end);
     --marker-art: var(--halloween-marker-art);
 }
 .profile-hero[data-theme="thanksgiving"] {
+    --sky-start: var(--thanksgiving-sky-start);
+    --sky-end: var(--thanksgiving-sky-end);
     --marker-art: var(--thanksgiving-marker-art);
 }
 .profile-hero[data-theme="easter"] {
+    --sky-start: var(--easter-sky-start);
+    --sky-end: var(--easter-sky-end);
     --marker-art: var(--easter-marker-art);
 }
 .profile-hero[data-theme="christmas"] {
+    --sky-start: var(--christmas-sky-start);
+    --sky-end: var(--christmas-sky-end);
     --marker-art: var(--christmas-marker-art);
 }
 .profile-hero[data-theme="new-year"] {
+    --sky-start: var(--new-year-sky-start);
+    --sky-end: var(--new-year-sky-end);
     --marker-art: var(--new-year-marker-art);
 }
 .profile-hero[data-theme="christmas"]::after {

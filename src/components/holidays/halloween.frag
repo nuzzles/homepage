@@ -16,7 +16,7 @@ vec3 groundFog(vec3 sky, vec2 p, float strength) {
 }
 
 vec3 paint(vec2 p, float strength) {
-    vec3 night = mix(vec3(.152,.132,.226),vec3(.203,.179,.29),uv.y);
+    vec3 night = skyGradient();
     float seed;
     vec2 q = tile(p + vec2(time * 25., 0.), 193., seed);
     q.y += 26. * sin(seed + time);
