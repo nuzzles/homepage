@@ -2018,7 +2018,8 @@ html[data-navigating]::before {
 .profile-hero[data-theme="easter"] {
     --marker-art: var(--easter-marker-art);
 }
-.profile-hero[data-theme="christmas"] {
+.portfolio-page .profile-hero[data-theme="christmas"] {
+    background: var(--christmas-sky);
     --marker-art: var(--christmas-marker-art);
 }
 .profile-hero[data-theme="new-year"] {

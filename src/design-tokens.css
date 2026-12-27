@@ -30,6 +30,8 @@
     --holiday-orange: #ffa34d;
     --holiday-plum: #422750;
     --holiday-cranberry: #b1172d;
+    /* Match the sky in christmas.frag before WebGL draws its first frame. */
+    --christmas-sky: linear-gradient(rgb(58% 78% 91%), rgb(89% 95% 99%));
     --holiday-pine: #23594c;
     --focus-ring: #8a4935;
     --focus-width: 2px;
