@@ -13,21 +13,33 @@ function easter(year: number) {
     return new Date(year, 2, 22 + offset)
 }
 
-// Return the visible dates so the preview also reflects holiday overrides.
-export function holidayWindow(holiday: Holiday, today: Date) {
+function holidayDate(holiday: Exclude<Holiday, "pink">, today: Date) {
     const year = today.getFullYear()
-    if (holiday === "pink") return [new Date(year, 9, 1), new Date(year, 9, 27)]
-    if (holiday === "halloween") return [new Date(year, 9, 28), new Date(year, 9, 31)]
-    if (holiday === "christmas") return [new Date(year, 11, 14), new Date(year, 11, 30)]
-    if (holiday === "new-year") {
-        // On January 1 and 2 the current celebration started last December.
-        const startYear = today.getMonth() === 0 && today.getDate() <= 2 ? year - 1 : year
-        return [new Date(startYear, 11, 31), new Date(startYear + 1, 0, 2)]
+    switch (holiday) {
+        case "easter":
+            return easter(year)
+        case "halloween":
+            return new Date(year, 9, 31)
+        case "thanksgiving":
+            // US Thanksgiving is the fourth Thursday of November.
+            return new Date(year, 10, 22 + ((11 - new Date(year, 10, 1).getDay()) % 7))
+        case "christmas":
+            return new Date(year, 11, 25)
+        case "new-year":
+            // Keep the same celebration in the preview through January 2.
+            return new Date(today.getMonth() === 0 && today.getDate() <= 2 ? year : year + 1, 0, 1)
     }
-    // US Thanksgiving is the fourth Thursday of November.
-    const fourthThursday = 22 + ((11 - new Date(year, 10, 1).getDay()) % 7)
-    const end = holiday === "easter" ? easter(year) : new Date(year, 10, fourthThursday)
-    return [new Date(year, end.getMonth(), end.getDate() - 3), end]
+}
+
+// Inclusive local dates, shared by the homepage and the holiday preview.
+export function holidayWindow(holiday: Holiday, today: Date) {
+    if (holiday === "pink") return [new Date(today.getFullYear(), 9, 1), new Date(today.getFullYear(), 9, 3)]
+    const day = holidayDate(holiday, today)
+    const start = new Date(day)
+    const end = new Date(day)
+    start.setDate(day.getDate() - 1)
+    end.setDate(day.getDate() + 1)
+    return [start, end]
 }
 
 export function activeHoliday(date: Date) {
