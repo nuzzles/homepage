@@ -27,7 +27,7 @@ vec3 shell(vec2 q, float seed, float t, float count, float radius, vec3 dye) {
 }
 
 vec3 paint(vec2 p, float strength) {
-    vec3 sky = mix(vec3(.032,.046,.127),vec3(.11,.155,.286),uv.y);
+    vec3 sky = skyGradient();
     float seed;
     vec2 star = tile(p,47.,seed) + 19.*sin(vec2(seed,seed*2.7));
     sky += vec3(.95,.91,.78) * disk(length(star),1.) * (.29+.23*sin(1.6*time+seed))*strength;

@@ -9,7 +9,7 @@ float crystal(vec2 q) {
 }
 
 vec3 paint(vec2 p, float strength) {
-    vec3 sky = mix(vec3(.58,.78,.91),vec3(.89,.95,.99),uv.y);
+    vec3 sky = skyGradient();
     vec3 base = sky;
     float seed;
     vec2 q = tile(p - vec2(time * 6.,time * 21.),129.,seed);

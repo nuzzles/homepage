@@ -1,6 +1,6 @@
 // A folded blade with a raised midrib, curving secondary veins and lobed edges.
 vec3 paint(vec2 p, float strength) {
-    vec3 bg = mix(vec3(1.,.96,.84),vec3(.97,.79,.62),uv.y);
+    vec3 bg = skyGradient();
     vec3 sky = bg;
     float seed;
     vec2 q = tile(p - vec2(time * 11.,time * 19.), 151.,seed);

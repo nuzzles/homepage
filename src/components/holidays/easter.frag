@@ -1,5 +1,5 @@
 vec3 paint(vec2 p, float strength) {
-    vec3 sky = mix(vec3(.81,.93,1.),vec3(.99,.94,.83),uv.y);
+    vec3 sky = skyGradient();
     float seed;
     vec2 q = tile(p + vec2(time * 7., 0.), 157., seed);
     q.x += 18.*sin(seed);

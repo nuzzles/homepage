@@ -28,11 +28,21 @@
     --danger: #a33b32;
     --holiday-rose: #94365f;
     --holiday-orange: #ffa34d;
-    --holiday-plum: #422750;
     --holiday-cranberry: #b1172d;
-    /* Match the sky in christmas.frag before WebGL draws its first frame. */
-    --christmas-sky: linear-gradient(rgb(58% 78% 91%), rgb(89% 95% 99%));
     --holiday-pine: #23594c;
+    /* Shared by the first paint and the WebGL holiday backgrounds. */
+    --easter-sky-start: #cfedff;
+    --easter-sky-end: #fcf0d4;
+    --pink-sky-start: #fff6f7;
+    --pink-sky-end: #ffdee9;
+    --halloween-sky-start: #27223a;
+    --halloween-sky-end: #342e4a;
+    --thanksgiving-sky-start: #fff5d6;
+    --thanksgiving-sky-end: #f7c99e;
+    --christmas-sky-start: #94c7e8;
+    --christmas-sky-end: #e3f2fc;
+    --new-year-sky-start: #080c20;
+    --new-year-sky-end: #1c2849;
     --focus-ring: #8a4935;
     --focus-width: 2px;
     --focus-offset: 3px;

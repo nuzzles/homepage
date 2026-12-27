@@ -8,7 +8,7 @@ vec3 satin(float across, float along) {
 vec3 paint(vec2 p, float strength) {
     float opacity = .29 * strength;
     float silk = uv.y + .11 * sin(uv.x * 6. + time * .36);
-    vec3 bg = mix(vec3(1.,.966,.968), vec3(1.,.87,.915), .5 + .5 * sin(silk * 6.));
+    vec3 bg = mix(skyStart, skyEnd, .5 + .5 * sin(silk * 6.));
     float seed;
     vec2 q = tile(p + vec2(0., time * 7.), 184., seed);
     q += vec2(19.*sin(seed),24.*cos(seed));
