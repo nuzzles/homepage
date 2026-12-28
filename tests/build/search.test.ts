@@ -5,7 +5,7 @@ import { buildSearch, profileRecords } from "../../scripts/search"
 it.each(["en", "fr", "fa"])("indexes public About accounts and the biography in %s", async (language) => {
     const records = await profileRecords(language, "")
     const about = records.find((record) => record.url === `/${language}/about`)
-    for (const term of ["Calendly", "simbleau", "@nuzzles", "Nominal"]) {
+    for (const term of ["Calendly", "simbleau", "@nuzzles", "Blue Origin"]) {
         expect(about?.content).toContain(term)
     }
 })

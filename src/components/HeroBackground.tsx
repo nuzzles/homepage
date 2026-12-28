@@ -15,7 +15,7 @@ async function logoTexture() {
     const tile = 128
     const atlas = document.createElement("canvas")
     // Match the biography, including its WebAssembly mark for Trunk.
-    const names = ["blue-origin.png", "nominal.svg", "rust", "mcp.svg", "bevy.svg", "linebender.svg", "wasm.svg"]
+    const names = ["blue-origin.png", "rust", "mcp.svg", "bevy.svg", "linebender.svg", "wasm.svg"]
     atlas.width = tile * names.length
     atlas.height = tile
     const ctx = atlas.getContext("2d")!
