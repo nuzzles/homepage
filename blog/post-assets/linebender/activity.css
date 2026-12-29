@@ -1,0 +1,122 @@
+.lb-history {
+    font: var(--type-sm)/1.4 var(--font-body);
+    font-variant-numeric: tabular-nums;
+    padding-block: var(--space-4);
+    border-block: 2px solid var(--foreground);
+}
+.lb-history .lb-month,
+.lb-history .lb-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+}
+.lb-history .lb-month strong {
+    font: 600 1.35rem/1.3 var(--font-display);
+}
+.lb-history input[type="range"] {
+    width: 100%;
+    margin: 0;
+    min-height: var(--control-height);
+    accent-color: var(--accent-ink);
+    cursor: pointer;
+}
+.lb-history .lb-label {
+    font-weight: 600;
+    margin-top: var(--space-3);
+}
+.lb-history .lb-label strong {
+    font-size: 1.15rem;
+    color: var(--accent-ink);
+}
+.lb-history .lb-plot,
+.lb-history .lb-years {
+    position: relative;
+    margin: var(--space-4) var(--space-2) 0 3rem;
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+}
+.lb-history .lb-plot {
+    height: clamp(7rem, 15vw, 10rem);
+}
+.lb-history .lb-plot > span {
+    position: absolute;
+    width: 100%;
+    border-top: 1px solid var(--border-color);
+}
+.lb-history .lb-plot > span::before {
+    content: attr(data-tick);
+    white-space: nowrap;
+    position: absolute;
+    right: calc(100% + var(--space-2));
+    transform: translateY(-50%);
+}
+.lb-history .lb-plot svg {
+    position: absolute;
+    inset: 0;
+    color: var(--accent-ink);
+    overflow: visible;
+}
+.lb-history .lb-plot i {
+    position: absolute;
+    left: var(--month, 100%);
+    height: 100%;
+    border-left: 1px solid var(--foreground);
+    pointer-events: none;
+}
+.lb-history .lb-plot i::before {
+    content: "";
+    position: absolute;
+    top: var(--value);
+    width: 9px;
+    height: 9px;
+    transform: translate(-55%, -50%);
+    border: 1px solid var(--background);
+    border-radius: 50%;
+    background: var(--foreground);
+}
+.lb-history .lb-years {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    text-align: center;
+    margin-top: var(--space-2);
+}
+.lb-history .table-scroll {
+    margin-block: var(--space-4);
+    max-height: 24rem;
+}
+.lb-history .table-scroll table {
+    font-size: var(--type-sm);
+    white-space: nowrap;
+}
+.lb-history .table-scroll td {
+    text-align: end;
+}
+.lb-history details a {
+    display: inline;
+}
+
+.lb-history .lb-legend,
+.lb-history .lb-fit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--space-4);
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+}
+.lb-history .lb-legend span::before {
+    content: "";
+    display: inline-block;
+    width: 1.5rem;
+    margin-inline-end: var(--space-2);
+    vertical-align: middle;
+    border-top: 3px solid var(--accent-ink);
+}
+.lb-history .lb-legend span:last-child::before {
+    border-top: 2px dashed var(--foreground);
+}
+.lb-history .lb-trend {
+    stroke: var(--foreground);
+}

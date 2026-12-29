@@ -1,0 +1,121 @@
+<link rel="stylesheet" href="{{ partial "asset-url.html" "assets/linebender/activity.css" }}">
+{{- $file := resources.Get "assets/linebender/linebender-monthly.csv" -}}
+{{- $rows := after 1 (transform.Unmarshal (dict "format" "csv") $file) -}}
+{{- $last := sub (len $rows) 1 -}}
+{{- $series := slice
+    (dict "name" "Crate downloads" "ticks" (slice "48M" "36M" "24M" "12M" "0"))
+    (dict "name" "Commits merged" "ticks" (slice "240" "180" "120" "60" "0"))
+    (dict "name" "Unique contributors" "ticks" (slice "32" "24" "16" "8" "0"))
+-}}
+<figure class="evidence-figure lb-history" aria-label="Monthly activity across Linebender projects">
+    <div class="lb-month">
+        <strong>Linebender activity</strong>
+        <span data-month>Nov 2026</span>
+    </div>
+    <input hidden type="range" min="0" max="{{ $last }}" value="{{ $last }}" aria-label="Explore activity by month">
+    <div class="lb-legend"><span>Monthly count</span><span>Best fit</span></div>
+    {{ range $s, $item := $series }}
+        {{ $column := add $s 1 }}
+        {{- $mid := div $last 2.0 -}}
+        {{- $slope := 0.0 -}}
+        {{- $level := 0.0 -}}
+        {{- if eq $s 0 -}}
+            {{- /* Fit A * r^(month - last) to counts. For fixed r the optimal A is
+                  sum(y*w)/sum(w*w). Bisect the derivative in r for this series. */ -}}
+            {{- $low := 1.0 -}}
+            {{- $high := 2.0 -}}
+            {{- range seq 32 -}}
+                {{- $slope = div (add $low $high) 2.0 -}}
+                {{- $yw := 0.0 -}}
+                {{- $ww := 0.0 -}}
+                {{- $xyw := 0.0 -}}
+                {{- $xww := 0.0 -}}
+                {{- range $i, $row := $rows -}}
+                    {{- $x := sub $i $last -}}
+                    {{- $w := math.Pow $slope $x -}}
+                    {{- $y := float (index $row $column) -}}
+                    {{- $yw = add $yw (mul $y $w) -}}
+                    {{- $ww = add $ww (mul $w $w) -}}
+                    {{- $xyw = add $xyw (mul $x $y $w) -}}
+                    {{- $xww = add $xww (mul $x $w $w) -}}
+                {{- end -}}
+                {{- $level = div $yw $ww -}}
+                {{- if gt $xyw (mul $level $xww) }}{{ $low = $slope }}{{ else }}{{ $high = $slope }}{{ end -}}
+            {{- end -}}
+        {{- else -}}
+            {{- $sum := 0.0 -}}
+            {{- $xx := 0.0 -}}
+            {{- $xy := 0.0 -}}
+            {{- range $i, $row := $rows -}}
+                {{- $x := sub $i $mid -}}
+                {{- $y := float (index $row $column) -}}
+                {{- $sum = add $sum $y -}}
+                {{- $xx = add $xx (mul $x $x) -}}
+                {{- $xy = add $xy (mul $x $y) -}}
+            {{- end -}}
+            {{- $slope = div $xy $xx -}}
+            {{- $level = div $sum (len $rows) -}}
+        {{- end -}}
+        <div class="lb-label">
+            <span>{{ $item.name }}</span>
+            <strong data-value>{{ lang.FormatNumber 0 (int (index $rows $last $column)) }}</strong>
+        </div>
+        <div class="lb-fit">
+            {{ if eq $s 0 }}
+                <span>Exponential · +{{ printf "%.1f" (mul 100 (sub $slope 1)) }}% per month</span>
+            {{ else }}
+                <span>Linear · {{ printf "%+.2f" $slope }} per month</span>
+            {{ end }}
+        </div>
+        {{ $points := slice }}
+        {{ $trend := slice }}
+        {{ $maximum := index (slice 48000000 240 32) $s }}
+        {{ range $i, $row := $rows }}
+            {{ $n := float (index $row $column) }}
+            {{ $fit := add $level (mul $slope (sub $i $mid)) }}
+            {{ if eq $s 0 }}{{ $fit = mul $level (math.Pow $slope (sub $i $last)) }}{{ end }}
+            {{ $y := sub 100 (mul 100 (div $n $maximum)) }}
+            {{ $fy := sub 100 (mul 100 (div $fit $maximum)) }}
+            {{ if or (lt $y 0) (gt $y 100) (lt $fy 0) (gt $fy 100) }}{{ errorf "Linebender plot out of bounds: %v" $row }}{{ end }}
+            {{ $points = $points | append (printf "%d,%.3f" $i $y) }}
+            {{ $trend = $trend | append (printf "%d,%.3f" $i $fy) }}
+        {{ end }}
+        <div class="lb-plot" aria-hidden="true">
+            {{ range $tick, $label := $item.ticks }}
+                <span style="top: {{ mul 25 $tick }}%" data-tick="{{ $label }}"></span>
+            {{ end }}
+            <svg width="100%" height="100%" viewBox="0 0 {{ $last }} 100" preserveAspectRatio="none">
+                <polygon points="0,100 {{ delimit $points " " }} {{ $last }},100" fill="currentColor" opacity=".09"/>
+                <polyline points="{{ delimit $points " " }}" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+                <polyline class="lb-trend" points="{{ delimit $trend " " }}" fill="none" stroke-width="2"
+                    stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <i hidden></i>
+        </div>
+        <div class="lb-years" aria-hidden="true">
+            {{ range seq 2022 2026 }}<span>{{ . }}</span>{{ end }}
+        </div>
+    {{ end }}
+    <figcaption>{{ .Inner | strings.TrimSpace | markdownify }}</figcaption>
+    <details class="stats-chart-data">
+        <summary>Monthly data and sources</summary>
+        <p>The dashed lines use least squares over all 60 months. The exponential curve minimizes squared errors in monthly download counts. The recent surge has a large influence on the fit.</p>
+        <p>Downloads cover the 19 published crates named on <a href="https://linebender.org/">Linebender’s project list</a> as of December 2026. The counts include dependency downloads and automated builds. These totals exclude unrelated releases under the same names.</p>
+        <p>For the 19 code repositories, the count includes each distinct <a href="https://docs.github.com/en/graphql/reference/objects#pullrequest">GitHub mergeCommit</a> once in the month the pull request merged (UTC). A squash counts once. Direct pushes are excluded. Contributors are distinct PR authors across all repositories, excluding bot accounts and missing authors.</p>
+        <p>Sources include the <a href="https://static.crates.io/archive/version-downloads/">crates.io daily archive</a>, the December 27, 2026 <a href="https://crates.io/data-access">database export</a> and <a href="https://github.com/linebender">Linebender’s GitHub repositories</a>.</p>
+        <a download href="{{ $file.RelPermalink }}">Download the monthly breakdown by project (CSV)</a>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Monthly activity table">
+            <table class="timing-table">
+                <thead><tr><th scope="col">Month</th><th scope="col">Downloads</th><th scope="col">Commits</th><th scope="col">Contributors</th></tr></thead>
+                <tbody>
+                    {{ range $row := $rows }}
+                        <tr><th scope="row">{{ time.Format "Jan 2006" (printf "%s-01" (index $row 0)) }}</th>
+                        {{ range first 3 (after 1 $row) }}<td>{{ lang.FormatNumber 0 (int .) }}</td>{{ end }}</tr>
+                    {{ end }}
+                </tbody>
+            </table>
+        </div>
+    </details>
+</figure>
+<script type="module" src="{{ partial "asset-url.html" "assets/linebender/activity.js" }}"></script>
