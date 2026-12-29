@@ -30,7 +30,6 @@ export const BiographyText = () => {
         linebender: <AffiliationLink href="https://linebender.org/" icon={affiliationIcon("linebender")} />,
         mcp: <AffiliationLink href="https://github.com/modelcontextprotocol" icon={affiliationIcon("mcp")} />,
         blue: <AffiliationLink href="https://www.blueorigin.com/" icon={<span className="blue-origin-icon" />} />,
-        nominal: <AffiliationLink href="https://nominal.io/" icon={<span className="nominal-icon" />} />,
         uf: <a href="https://www.ufl.edu/" target="_blank" rel="noopener noreferrer" />,
     }
     return <Trans t={t} i18nKey={`home.biographies.${profileId}.introduction`} components={links} />

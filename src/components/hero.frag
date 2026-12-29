@@ -19,11 +19,14 @@ void main() {
     vec2 grid = (p + vec2(time * 5., 0.)) / pitch;
     grid.x += .5 * mod(floor(grid.y), 2.);
     vec2 cell = floor(grid);
-    float index = mod(cell.x + 3. * cell.y, 7.);
+    // The atlas packs square logos in a single row.
+    ivec2 atlas = textureSize(logos, 0);
+    float count = float(atlas.x / atlas.y);
+    float index = mod(cell.x + 3. * cell.y, count);
     float pulse = .5 + .5 * cos(dot(cell, vec2(.85, 1.2)) - time);
     float drift = .17 * sin(cell.x * 1.2 + cell.y * .6 + time * .48);
     vec2 local = (fract(grid) - .5 - vec2(0.,drift)) / (.25 + pulse * .065) + .5;
-    float mark = texture(logos, vec2((index + clamp(local.x,0.,1.)) / 7., clamp(local.y,0.,1.))).a;
+    float mark = texture(logos, vec2((index + clamp(local.x,0.,1.)) / count, clamp(local.y,0.,1.))).a;
 
     // Thin contour lines follow a broader wash of the site's marker colour.
     float wave = uv.y + bend * .12 + .05 * sin(time * .65 + p.x * .01);
