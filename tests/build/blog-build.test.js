@@ -80,6 +80,7 @@ beforeAll(() => {
         })
     )
     mkdirSync(join(temp, "post-assets"))
+    cpSync(join(root, "blog/post-assets/linebender"), join(temp, "post-assets/linebender"), { recursive: true })
     writeFileSync(join(temp, "post-assets/draft-note.txt"), "Draft attachment")
     writeFileSync(
         join(temp, "content/posts/draft.md"),
