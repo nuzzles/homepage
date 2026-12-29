@@ -1,6 +1,7 @@
 import type { Holiday } from "@/holidays"
 import { useEffect, useRef } from "react"
 import { faRust } from "@fortawesome/free-brands-svg-icons"
+import { createHeroClock } from "./heroClock"
 import fragment from "./hero.frag?raw"
 
 const vertex = `#version 300 es
@@ -135,13 +136,11 @@ function render(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, sourceCod
     let visible = false
     let disposed = false
     let frame = 0
-    let seconds = 0
-    let last = 0
-    const draw = (now: number) => {
+    const tick = createHeroClock()
+    const draw = (now: number, restart = false) => {
         if (!motion.matches) frame = requestAnimationFrame(draw)
-        if (now && now - last < 1000 / 24) return
-        if (Number.isFinite(last) && !motion.matches) seconds += Math.min(now - last, 100) / 1000
-        last = now
+        const seconds = tick(now, restart)
+        if (seconds === undefined) return
         gl.uniform1f(time, motion.matches ? 0 : seconds)
         gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
@@ -166,8 +165,7 @@ function render(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, sourceCod
                 box.bottom - hero.top
             )
         }
-        last = -Infinity
-        draw(motion.matches ? 0 : performance.now())
+        draw(performance.now(), true)
         canvas.dataset.ready = ""
     }
     const observer = new IntersectionObserver(([entry]) => {
