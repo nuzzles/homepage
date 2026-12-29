@@ -19,7 +19,8 @@ async function logoTexture() {
     atlas.width = tile * names.length
     atlas.height = tile
     const ctx = atlas.getContext("2d")!
-    await Promise.all(
+    // A failed image leaves just its own tile transparent.
+    await Promise.allSettled(
         names.map(async (name, i) => {
             const image = new Image()
             if (name === "rust") {
@@ -54,21 +55,37 @@ export function HeroBackground({ holiday }: { holiday?: Holiday }) {
         })
         if (!gl) return
         let cancelled = false
+        let source = holiday ? undefined : fragment
         let clean: (() => void) | undefined
+        const start = () => {
+            if (source && !gl.isContextLost()) clean = render(canvas, gl, source)
+        }
+        const onLost = (event: Event) => {
+            // Opt into restoration when the browser reclaims a background tab's GPU resources.
+            event.preventDefault()
+            clean?.()
+            clean = undefined
+        }
+        canvas.addEventListener("webglcontextlost", onLost)
+        canvas.addEventListener("webglcontextrestored", start)
         // Clear the previous theme before switching between light and dark copy.
         gl.clear(gl.COLOR_BUFFER_BIT)
         if (holiday) {
             void import("./holidays/shader")
                 .then((module) => module.loadShader(holiday))
-                .then((source) => {
-                    if (!cancelled) clean = render(canvas, gl, source)
+                .then((shader) => {
+                    if (cancelled) return
+                    source = shader
+                    start()
                 })
                 .catch(() => {
                     /* Keep the CSS sky if the shader cannot load. */
                 })
-        } else clean = render(canvas, gl, fragment)
+        } else start()
         return () => {
             cancelled = true
+            canvas.removeEventListener("webglcontextlost", onLost)
+            canvas.removeEventListener("webglcontextrestored", start)
             clean?.()
         }
     }, [holiday])
@@ -116,7 +133,6 @@ function render(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, sourceCod
     const texture = gl.createTexture()
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
     let visible = false
-    let ready = false
     let disposed = false
     let frame = 0
     let seconds = 0
@@ -131,7 +147,7 @@ function render(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, sourceCod
     }
     const update = () => {
         cancelAnimationFrame(frame)
-        if (!ready || !visible || !canvas.clientWidth || !canvas.clientHeight) return
+        if (disposed || !visible || !canvas.clientWidth || !canvas.clientHeight) return
         const scale = Math.min(devicePixelRatio, 1.5, 2048 / canvas.clientWidth)
         canvas.width = Math.round(canvas.clientWidth * scale)
         canvas.height = Math.round(canvas.clientHeight * scale)
@@ -161,22 +177,21 @@ function render(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, sourceCod
     resize.observe(canvas)
     if (copy) resize.observe(copy)
     motion.addEventListener("change", update)
-    if (gl.getUniformLocation(program, "logos") === null) {
-        ready = true
-        update()
-    } else {
+    if (gl.getUniformLocation(program, "logos") !== null) {
+        // Draw the contours immediately, even when a logo is slow or the atlas cannot upload.
+        gl.bindTexture(gl.TEXTURE_2D, texture)
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, null)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
         void logoTexture()
             .then((atlas) => {
                 if (disposed) return
                 gl.bindTexture(gl.TEXTURE_2D, texture)
                 gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlas)
-                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
-                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
-                ready = true
-                update()
+                if (motion.matches) update()
             })
             .catch(() => {
-                /* The hero retains its solid background if an asset is unavailable. */
+                /* Keep the contours if the browser rejects the canvas texture. */
             })
     }
     return () => {

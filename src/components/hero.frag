@@ -1,7 +1,7 @@
 #version 300 es
 precision highp float;
 
-uniform sampler2D logos;
+uniform highp sampler2D logos;
 uniform vec2 size;
 uniform float time;
 uniform vec4 copyBounds;
