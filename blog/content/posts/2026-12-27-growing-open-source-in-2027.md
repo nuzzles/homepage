@@ -36,7 +36,7 @@ The second issue, AI-assisted PR flooding, is much easier to solve. The most nai
 
 From 2025 through 2026, contributors opened 5% more pull requests across 19 Linebender repositories, but the median wait for a first review nearly quadrupled.
 
-<table class="timing-table">
+<table class="timing-table" data-narration="Comparing the twelve months ending in November of each year, the median wait for a first review rose from 2.2 hours to 8.3 hours. The number of pull requests still waiting for review after a week rose from 90 to 220.">
     <caption>Pull requests opened in the 12 months ending in November of each year.</caption>
     <thead>
         <tr><th scope="col">Metric</th><th scope="col" style="text-align: end; white-space: nowrap">2025</th><th scope="col">2026</th></tr>
