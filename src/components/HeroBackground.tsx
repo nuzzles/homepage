@@ -1,6 +1,7 @@
 import type { Holiday } from "@/holidays"
 import { useEffect, useRef } from "react"
 import { faRust } from "@fortawesome/free-brands-svg-icons"
+import { createHeroClock } from "./heroClock"
 import fragment from "./hero.frag?raw"
 
 const vertex = `#version 300 es
@@ -50,7 +51,6 @@ export function HeroBackground({ holiday }: { holiday?: Holiday }) {
             antialias: false,
             depth: false,
             alpha: true,
-            premultipliedAlpha: false,
             powerPreference: "low-power",
         })
         if (!gl) return
@@ -117,6 +117,7 @@ function render(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, sourceCod
     const time = gl.getUniformLocation(program, "time")
     const styles = getComputedStyle(canvas)
     for (const [uniform, token] of [
+        ["paper", "--card"],
         ["gold", "--highlight"],
         ["ink", "--accent-ink"],
         ["skyStart", "--sky-start"],
@@ -135,22 +136,22 @@ function render(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, sourceCod
     let visible = false
     let disposed = false
     let frame = 0
-    let seconds = 0
-    let last = 0
-    const draw = (now: number) => {
+    const tick = createHeroClock()
+    const draw = (now: number, restart = false) => {
         if (!motion.matches) frame = requestAnimationFrame(draw)
-        if (now && now - last < 1000 / 24) return
-        if (Number.isFinite(last) && !motion.matches) seconds += Math.min(now - last, 100) / 1000
-        last = now
+        const seconds = tick(now, restart)
+        if (seconds === undefined) return
         gl.uniform1f(time, motion.matches ? 0 : seconds)
         gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
     const update = () => {
         cancelAnimationFrame(frame)
-        if (disposed || !visible || !canvas.clientWidth || !canvas.clientHeight) return
+        if (disposed || document.hidden || !visible || !canvas.clientWidth || !canvas.clientHeight) return
         const scale = Math.min(devicePixelRatio, 1.5, 2048 / canvas.clientWidth)
-        canvas.width = Math.round(canvas.clientWidth * scale)
-        canvas.height = Math.round(canvas.clientHeight * scale)
+        const width = Math.round(canvas.clientWidth * scale)
+        const height = Math.round(canvas.clientHeight * scale)
+        if (canvas.width !== width) canvas.width = width
+        if (canvas.height !== height) canvas.height = height
         gl.viewport(0, 0, canvas.width, canvas.height)
         gl.uniform2f(size, canvas.clientWidth, canvas.clientHeight)
         if (copy) {
@@ -164,8 +165,7 @@ function render(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, sourceCod
                 box.bottom - hero.top
             )
         }
-        last = -Infinity
-        draw(motion.matches ? 0 : performance.now())
+        draw(performance.now(), true)
         canvas.dataset.ready = ""
     }
     const observer = new IntersectionObserver(([entry]) => {
@@ -176,6 +176,8 @@ function render(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, sourceCod
     const resize = new ResizeObserver(update)
     resize.observe(canvas)
     if (copy) resize.observe(copy)
+    // A resumed tab may have discarded its last frame without losing the context.
+    document.addEventListener("visibilitychange", update)
     motion.addEventListener("change", update)
     if (gl.getUniformLocation(program, "logos") !== null) {
         // Draw the contours immediately, even when a logo is slow or the atlas cannot upload.
@@ -200,6 +202,7 @@ function render(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, sourceCod
         cancelAnimationFrame(frame)
         resize.disconnect()
         observer.disconnect()
+        document.removeEventListener("visibilitychange", update)
         motion.removeEventListener("change", update)
         gl.deleteTexture(texture)
         gl.deleteProgram(program)

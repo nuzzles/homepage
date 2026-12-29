@@ -5,6 +5,7 @@ uniform highp sampler2D logos;
 uniform vec2 size;
 uniform float time;
 uniform vec4 copyBounds;
+uniform vec3 paper;
 uniform vec3 ink;
 uniform vec3 gold;
 in vec2 uv;
@@ -40,7 +41,11 @@ void main() {
     vec2 radius = (copyBounds.zw - copyBounds.xy) * .6 + 80.;
     vec2 offset = (p - center) / radius;
     float wash = exp(-dot(offset, offset));
-    alpha *= 1. - .22 * wash;
+    // The taller phone layout puts the widest contours directly behind the text.
+    float compact = 1. - smoothstep(400., 768., size.x);
+    alpha *= 1. - mix(.22, .50, compact) * wash;
     logo *= 1. - .72 * wash;
-    color = vec4(mix(gold, ink, logo / (alpha + logo + .0001)), alpha + logo);
+    logo *= 1. + .45 * compact;
+    // Cover the CSS fallback with an opaque frame, even where the wash fades out.
+    color = vec4(paper + (gold - paper) * alpha + (ink - paper) * logo, 1.);
 }
