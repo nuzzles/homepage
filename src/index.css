@@ -593,18 +593,18 @@ html[data-navigating]::before {
     pointer-events: none;
     z-index: -1;
 }
-/* Match the gold contour wash before WebGL paints and while it is unavailable. */
-.profile-hero:not([data-theme]) .hero-background:not([data-ready]) {
-    background:
-        repeating-radial-gradient(ellipse at 30% 105%, var(--highlight) 0 1px, transparent 2px 40px),
-        radial-gradient(ellipse at 45% 42%, var(--highlight), transparent 70%);
-    opacity: 0.24;
-}
 .portfolio-page .profile-hero {
     background: var(--card);
     padding-block: var(--page-banner-padding);
     gap: var(--space-8);
     grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.8fr);
+}
+/* A draw call can succeed without leaving a visible canvas after compositing or tab suspension. */
+.profile-hero:has(.hero-background):not([data-theme]) {
+    --contour: color-mix(in srgb, var(--highlight) 38%, transparent);
+    background-image:
+        repeating-radial-gradient(ellipse at 30% 105%, var(--contour) 0 1px, transparent 2px 40px),
+        radial-gradient(ellipse at 45% 42%, var(--contour), transparent 70%);
 }
 .portfolio-page > .about-banner {
     background: var(--card);
