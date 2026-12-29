@@ -1432,6 +1432,9 @@ html[data-navigating]::before {
         padding-block: var(--page-banner-padding);
         gap: var(--space-12);
     }
+    .profile-hero:has(.hero-background):not([data-theme]) {
+        --contour: color-mix(in srgb, var(--highlight) 14%, transparent);
+    }
     .profile-portrait {
         width: min(100%, 280px);
         margin: var(--space-3) 0 var(--space-4);
