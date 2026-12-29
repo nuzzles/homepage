@@ -593,6 +593,13 @@ html[data-navigating]::before {
     pointer-events: none;
     z-index: -1;
 }
+/* Match the gold contour wash before WebGL paints and while it is unavailable. */
+.profile-hero:not([data-theme]) .hero-background:not([data-ready]) {
+    background:
+        repeating-radial-gradient(ellipse at 30% 105%, var(--highlight) 0 1px, transparent 2px 40px),
+        radial-gradient(ellipse at 45% 42%, var(--highlight), transparent 70%);
+    opacity: 0.24;
+}
 .portfolio-page .profile-hero {
     background: var(--card);
     padding-block: var(--page-banner-padding);
