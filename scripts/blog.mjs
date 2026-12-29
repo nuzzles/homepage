@@ -1,3 +1,4 @@
+import { runDev, stopDev } from "./dev-server.mjs"
 import { spawn } from "node:child_process"
 import { createHash } from "node:crypto"
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
@@ -5,7 +6,6 @@ import { tmpdir } from "node:os"
 import { dirname, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { hugoBinary, setupHugo } from "./setup-hugo.mjs"
-import { buildNarration, narrationVersion } from "./narration.ts"
 import { compactReplayData } from "./replay-assets.mjs"
 import { notFoundDocument } from "../src/notFoundDocument.ts"
 
@@ -19,10 +19,15 @@ const fail = (message) => {
     process.exit(1)
 }
 
+if (command === "stop") {
+    await stopDev()
+    process.exit(0)
+}
 if (command !== "build" && command !== "dev") {
-    fail("Usage: node scripts/blog.mjs <build|dev>")
+    fail("Usage: node scripts/blog.mjs <build|dev|stop>")
 }
 
+const { buildNarration, narrationVersion } = await import("./narration.ts")
 const requestedSite = process.env.HOMEPAGE_SITE
 const spencer = profiles.spencer
 const source = join(root, "blog")
@@ -43,12 +48,8 @@ if ((command === "build" && requestedSite !== "spencer") || requestedSite === "s
         console.log("Only Spencer's site builds the blog; skipping Hugo.")
         process.exit(0)
     }
-    const child = run("pnpm", ["exec", "vite"])
-    process.on("SIGINT", () => child.kill("SIGINT"))
-    process.on("SIGTERM", () => child.kill("SIGTERM"))
-    child.on("error", (error) => fail(error.message))
-    child.on("exit", (code) => process.exit(code ?? 1))
-    await new Promise(() => {})
+    await runDev()
+    process.exit()
 }
 
 if (!process.env.HUGO_BINARY) await setupHugo()
@@ -262,70 +263,34 @@ if (command === "build") {
 } else {
     const isJointSite = !requestedSite || requestedSite === "selector"
     const publicBasePath = isJointSite ? "/spencer/blog" : "/blog"
-    const children = []
-    let stopping = false
-
-    const stop = (signal = "SIGTERM") => {
-        if (stopping) return
-        stopping = true
-        for (const child of children) {
-            if (!child.killed) child.kill(signal)
-        }
-    }
-
     const viteEnvironment = {
         ...process.env,
         HOMEPAGE_BLOG_PROXIES: JSON.stringify({ [publicBasePath]: "http://127.0.0.1:4001" }),
     }
-    const vite = run("pnpm", ["exec", "vite"], { env: viteEnvironment })
-    children.push(vite)
-
-    {
-        // Static assets preserve their source timestamps. Keep the live server output
-        // out of the OS temporary directory, where old files can be reclaimed.
-        const destination = join(devDirectory, "public")
-        const publicUrl = "http://localhost:5173"
-        const homepageUrl = `${publicUrl}${isJointSite ? "/spencer" : ""}`
-        const config = getHugoConfig(publicUrl, homepageUrl, publicBasePath)
-        const args = [
-            "server",
-            "--source",
-            source,
-            "--destination",
-            destination,
-            "--config",
-            config,
-            "--bind",
-            "127.0.0.1",
-            "--port",
-            "4001",
-            "--appendPort=false",
-            "--disableLiveReload",
-            "--cacheDir",
-            join(devDirectory, "cache"),
-            "--noHTTPCache",
-        ]
-        if (includeDrafts) args.push("--buildDrafts", "--buildFuture")
-        children.push(run(hugo, args))
-    }
-
-    for (const child of children) {
-        child.on("error", (error) => {
-            console.error(`Development process failed to start: ${error.message}`)
-            process.exitCode = 1
-            stop()
-        })
-        child.on("exit", (code, signal) => {
-            if (!stopping) {
-                process.exitCode = signal ? 1 : (code ?? 1)
-                stop()
-            }
-        })
-    }
-
-    process.on("SIGINT", () => {
-        if (process.stdout.isTTY) process.stdout.write("\n")
-        stop("SIGINT")
-    })
-    process.on("SIGTERM", () => stop("SIGTERM"))
+    // Static assets preserve their source timestamps. Keep the live server output
+    // out of the OS temporary directory, where old files can be reclaimed.
+    const destination = join(devDirectory, "public")
+    const publicUrl = "http://localhost:5173"
+    const homepageUrl = `${publicUrl}${isJointSite ? "/spencer" : ""}`
+    const config = getHugoConfig(publicUrl, homepageUrl, publicBasePath)
+    const args = [
+        "server",
+        "--source",
+        source,
+        "--destination",
+        destination,
+        "--config",
+        config,
+        "--bind",
+        "127.0.0.1",
+        "--port",
+        "4001",
+        "--appendPort=false",
+        "--disableLiveReload",
+        "--cacheDir",
+        join(devDirectory, "cache"),
+        "--noHTTPCache",
+    ]
+    if (includeDrafts) args.push("--buildDrafts", "--buildFuture")
+    await runDev({ viteEnvironment, hugo, args })
 }

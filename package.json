@@ -12,6 +12,7 @@
     "author": "Spencer Imbleau",
     "scripts": {
         "dev": "node scripts/blog.mjs dev",
+        "stop": "node scripts/blog.mjs stop",
         "build": "tsc -b && vite build && node scripts/blog.mjs build",
         "lint": "eslint .",
         "format": "prettier --write .",

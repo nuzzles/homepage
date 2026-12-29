@@ -10,10 +10,16 @@ installer; other platforms can set `HUGO_BINARY` to an installed Hugo executable
 pnpm setup:hugo
 pnpm dev                         # /spencer/blog/
 HOMEPAGE_SITE=spencer pnpm dev     # /blog/
+pnpm stop                        # stop this checkout’s dev servers
 pnpm check
 HOMEPAGE_SITE=spencer pnpm build
 HOMEPAGE_SITE=sara pnpm build
 ```
+
+Use Ctrl+C in the original terminal or run `pnpm stop` from a second terminal in the same
+checkout. It waits for Vite and Hugo to exit (Vite alone for Sara). If another worktree
+owns port 4001, run `pnpm --dir /path/to/that/worktree stop`. Servers started before this
+command was added still need Ctrl+C.
 
 Posts are Markdown in `blog/content/posts/`. Layouts and shortcodes
 live in `blog/layouts/`; assets remain in `blog/assets/` and are
