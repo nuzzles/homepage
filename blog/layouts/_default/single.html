@@ -30,7 +30,7 @@
         </div>
     </div>
     {{ if eq .Section "posts" }}
-        <section class="post-narration" aria-label="Article audio player">
+        <section id="post-audio" class="post-narration" aria-label="Article audio player">
             <div data-narration-player></div>
         </section>
         {{ partial "timeline.html" . }}
