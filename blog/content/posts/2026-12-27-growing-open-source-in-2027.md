@@ -1,10 +1,9 @@
 ---
 title: "Encouraging growth and contribution in open source"
 description: "Issues affecting my community, Linebender, and how we can encourage growth and contribution as a leader in open source."
-date: 2026-12-28
+date: 2026-12-29
 url: growing-open-source-in-2027/
-tags: [ai, rust, opinion]
-draft: true
+tags: [ai, linebender, open-source, opinion]
 ---
 
 ## State of Linebender
