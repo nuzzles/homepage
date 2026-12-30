@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>Linebender contributors taking different paths to the same commit</title>
+  <defs>
+    <radialGradient id="ink" cx=".76" cy=".36" r=".9">
+      <stop stop-color="#224668"/>
+      <stop offset=".62" stop-color="#132338"/>
+      <stop offset="1" stop-color="#101727"/>
+    </radialGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle r="1.45" cx="12" cy="12" fill="#b0d5e9" opacity=".25"/>
+    </pattern>
+    <pattern id="lines" width="96" height="96" patternUnits="userSpaceOnUse">
+      <path d="M12 0V96M0 12H96" stroke="#c8eeff" stroke-opacity=".08" fill="none"/>
+    </pattern>
+    <g id="commit">
+      <circle r="19" fill="#152843" stroke="currentColor" stroke-width="7"/>
+      <circle r="6" fill="currentColor"/>
+    </g>
+    <path id="a" d="M-20 444H420C672 444 666 108 804 108S914 252 1068 252"/>
+    <path id="b" d="M-20 348H252C406 348 416 444 516 444H732C944 444 874 252 1068 252"/>
+    <path id="c" d="M-20 396H540C682 396 684 252 828 252H1230"/>
+  </defs>
+  <rect width="1200" height="630" fill="url(#ink)"/>
+  <rect width="1200" height="630" fill="url(#lines)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <g fill="none" stroke="#d9f7ff" stroke-width="1.5" opacity=".65">
+    <path d="M666 108H1016M540 252H1104M518 444H944" stroke-dasharray="5 6"/>
+    <path d="M666 108H1016M684 252H828M732 444H944"/>
+    <circle cx="666" cy="108" r="5"/><circle cx="1016" cy="108" r="5"/>
+    <circle cx="684" cy="252" r="5"/><circle cx="944" cy="444" r="5"/>
+    <circle cx="1068" cy="252" r="70" stroke-dasharray="2 8"/>
+    <path d="M1068 160V344"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#ff8b6b">
+      <use href="#a" stroke-width="11"/>
+      <use href="#a" y="-15" stroke-width="2.5" opacity=".7"/>
+      <use href="#a" y="-24" stroke-width="1.5" opacity=".4"/>
+    </g>
+    <g stroke="#4fe4dc">
+      <use href="#b" stroke-width="11"/>
+      <use href="#b" y="15" stroke-width="2.5" opacity=".7"/>
+      <use href="#b" y="24" stroke-width="1.5" opacity=".4"/>
+    </g>
+    <use href="#c" stroke="#12263e" stroke-width="24"/>
+    <use href="#c" stroke="#ffd35d" stroke-width="12"/>
+  </g>
+  <g color="#ff8b6b"><use href="#commit" x="804" y="108"/></g>
+  <g color="#4fe4dc"><use href="#commit" x="732" y="444"/></g>
+  <g color="#ffd35d">
+    <use href="#commit" x="156" y="396"/>
+    <use href="#commit" x="540" y="396"/>
+    <use href="#commit" x="828" y="252"/>
+  </g>
+  <circle cx="1068" cy="252" r="45" fill="#162a42" stroke="#fff5db" stroke-width="6"/>
+  <circle cx="1068" cy="252" r="28" fill="#ffd35d"/>
+  <path d="m1055 252 9 9 17-19" fill="none" stroke="#162a42" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
