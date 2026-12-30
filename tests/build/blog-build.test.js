@@ -233,6 +233,27 @@ describe("Hugo migration", () => {
             expect(timeline.dataset.hasNewer).toBe(String(dates.at(-1) !== "2026-09-14"))
         }
     })
+    it.each(["navigate", "reload", "back_forward"])("handles post scroll restoration on %s", (type) => {
+        const post = html(legacyPaths[4])
+        const script = post.querySelector("head script:not([type])").textContent
+        const { window } = new JSDOM(post.documentElement.outerHTML, { runScripts: "outside-only" })
+        window.performance.getEntriesByType = () => [{ type }]
+        window.eval(script)
+        const { document } = window
+        const marker = document.querySelector('link[rel="expect"][blocking="render"]')
+        if (type === "navigate") {
+            expect(marker).toBeNull()
+        } else {
+            const target = document.querySelector(marker.getAttribute("href"))
+            expect(document.querySelector("[data-reading-content]").compareDocumentPosition(target)).toBe(
+                window.Node.DOCUMENT_POSITION_FOLLOWING
+            )
+            expect(document.documentElement.style.scrollBehavior).toBe("auto")
+        }
+        window.dispatchEvent(new window.Event("pageshow"))
+        expect(document.documentElement.style.scrollBehavior).toBe("")
+        window.close()
+    })
     it("labels Opinion posts with a notice and slash-separated reading metadata", () => {
         const opinion = html(legacyPaths[4])
         expect(opinion.querySelector(".opinion-notice").textContent).toBe("OPINION")
