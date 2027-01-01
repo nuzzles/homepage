@@ -1,5 +1,5 @@
 ---
-title: "Netspeak devlog #1: A new language learning architecture"
+title: "Netspeak #1: A new language learning architecture"
 description: "I rebuilt six years of Netspeak in three weeks. Here’s how I’m designing the chatbar, training language models, and planning a free launch."
 date: 2027-01-01
 url: netspeak-devlog-1/
@@ -7,21 +7,33 @@ draft: true
 tags: [netspeak, ai, rust]
 ---
 
-In a recent blog reflecting on six-years of attempting to launch a language learning game, I made a crazy prediction: *"Now I (or someone else) could probably build this game better in a month, even with little to no understanding of robust web networking or compute-centric vector graphics."*[[1]](https://spencer.imbleau.com/blog/ai-language-learning/#why-i-couldnt-launch-it). Shortly after, I nerd-sniped myself. Can AI use my (closed-source) work and recreate all of that in a month? The answer is imprecisely yes, because I did *more* in three weeks with AI, and had time left over to write this blog.
+In a recent blog reflecting on six-years of attempting to launch a language learning game, I made a crazy assertion: *"Now I (or someone else) could probably build this game better in a month, even with little to no understanding of robust web networking or compute-centric vector graphics."*[[1]](https://spencer.imbleau.com/blog/ai-language-learning/#why-i-couldnt-launch-it). Shortly after, I felt a nagging itch to rebuild everything in that blog within that timeframe - nerd-sniped myself. Could I use my (closed-source) work as reference and recreate all of that in a month with the help of AI? The answer is yes, I did *more* in three weeks with AI, and had time left over to write this blog.
 
 <todo: old screenshot in table with new screenshot>
 
-## The new Netspeak
+I never launched Netspeak, which was always a bummer to me. After six years, it remained as closed-source experiments. Things are changing, though, and this post will be about my plans for this new version of Netspeak, I'm personally refering to as Netspeak 2.
 
-This post will be about my plans for new Netspeak (I'm personally refer to as Netspeak2).
+## Netspeak 2
 
 Netspeak (2) is a re-invention of language learning, through friends, private chats, and *parties*.
 
-Fundamentally, the loop will be that you (and hopefully your friend) register an account on Netspeak and customize your avatar. Put on a suit or a crazy outfit and hit up some parties. A party is an explorable world similar to Club Penguin, connected rooms with different themes. In any context, you can chat to others in any language, and absorb through the conversations you want to have.
+Fundamentally, players can register an account on Netspeak and create a customized avatar. The game loop is earning coins to customize your character through practicing a language.
 
-## The chatbar experience
+> Example: As you speak more words, you hit milestones and could receive coins and hit milestones with come with rewards, such as a new karate belt.
 
-Each player will have a tutor - the chatbar, with input to type and speak, and with pronunciation playback.
+### Parties and games
+
+Netspeak should fundamentally be about friends, parties, and games. Put on an outfit and join a party with stragers. A party is an explorable world similar to Club Penguin, i.e. connected rooms with different themes.
+
+<todo: party mockup>
+
+In any context, you may play games or chat with others in any language, absorbing through the conversations you want to have.
+
+<todo: speech bubble mockup>
+
+### The chatbar experience
+
+In Netspeak, each player will have a tool - the chatbar, which allows keyboard input or speech input, and can assist pronunciation.
 
 <todo: mockup of chatbar>
 
@@ -31,26 +43,28 @@ If you are learning French, and type Hello, the chatbar should help you type "Bo
 
 In all corners of Netspeak, context will be behind you. A room's chat history, the players involved, what the players are wearing, the genders of each player, and the attire, to name a few. Netspeak should be a rich world of context for models to curate practice. In several cases, I think the standard models that exist today will not be enough for what I'm envisioning.
 
-## The models I’m training
+<todo: image of inputs going into translation as context>
+
+### The architecture I'm pursuing
 
 I've begun training some models myself, when it makes sense to do so.
 
-For reasons I have mentioned on my blog before, Google Translate can't do a good job without context. Netspeak will be optimized for its problem set: internet slang, short messages no longer than a tweet, and with the world context.
+For reasons I have mentioned on my blog before, Google Translate can't do a good job without context. Netspeak will be a serious engineering project optimized to teach conversational language learning. It should help teach internet slang and the necessary bits of the party around you.
 
-It would work to translate everything through a frontier LLM, but that would be slow and costly. In some places, browser inference is prefered and makes sense, such as a language classifier in your chatbar. Here's a small language classifier toy I wrote to illustrate the point.
+I'm convinced you cannot do this easily with just an LLM. Translating everything through a frontier LLM is slow, costly, and comes with high-latency.
 
-under 2 MB, nano-second response time, and all local. This can help make a decision on whether Netspeak should translate your English to French, or whether it can skip it because it's already in French.
+This means Netspeak will need custom models fit to run this project sustainably.
+In some places, browser inference is prefered and makes sense, such as a language classifier in your chatbar. Here's a small language classifier toy I wrote to illustrate the point.
 
-Other models make sense for Netspeak, too:
+<todo: demo of language classifier>
 
-- Fine-tuning AI to be great NPCs for your party
-- Moderating a multi-lingual chat room
-- Estimating your vocabulary mastery or CEFR level
-- Judging formality errors
-- Fixing accents and punctuation
-- Coloring chat bubbles based on sentiment and emotion
+This classifier will fit into the larger architecture described below. The model is under 1 MB, offers nano-second response time, and is inferenced locally in your browser. Such a tool can help make a quick decision on whether Netspeak should translate your English to French, or whether it can skip it because it's already in French.
 
-In the case of translation, text-to-speech, and speech-to-text, and other needs, OpenAI will likely be the provider due to the variety of models and cost efficiency.
+The lifecycle of a chat message is roughly as follows:
+
+<todo: chat message lifecycle - local is (browser inference + safety inference + accent fixing), if approved for send, goes to Netspeak: full OpenAI models for translation, text-to-speech output, moderation, determining sentiment and emotion, then gets added to your account for book keeping: vocabulary mastery, CEFR level>
+
+Other models make sense for Netspeak, too, such as fine-tuning AI to be great NPCs for a party. That will likely be a followup blog.
 
 ## Netspeak can be free
 
@@ -60,4 +74,4 @@ For users, this means Netspeak can be offer easy sign up if you have an existing
 
 ## What's ahead
 
-Given my optimism after re-building six years of work in three weeks with AI, I don't even have a single doubt in my mind whether this will launch - it will. I think by May there will be some live, hosted beta test for Netspeak. Honestly my sense of schedule is unreliable, so it may be earlier or later. I will write periodic blogs on Netspeak going forward, but if you want to keep up with updates, consider joining [the Netspeak discord](#todo).
+Given my optimism after re-building six years of work in three weeks with AI, I don't even have a single doubt in my mind whether this will launch - it will. I think by May there will be some live, hosted beta test for Netspeak. Honestly my sense of schedule is unreliable, so it may be earlier or later. I will write periodic blogs on Netspeak going forward, but if you want to keep up with updates, consider joining [the Netspeak discord](https://discord.gg/6ZXWHHQPq2).
