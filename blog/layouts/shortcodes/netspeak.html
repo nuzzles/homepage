@@ -1,0 +1,195 @@
+{{- $view := .Get 0 -}}
+{{- $root := "assets/netspeak-devlog-1/" -}}
+{{- if eq $view "compare" -}}
+<link rel="stylesheet" href="{{ partial "asset-url.html" (print $root "figures.css") }}">
+<script type="module" src="{{ partial "asset-url.html" (print $root "figures.js") }}"></script>
+<figure class="evidence-figure ns-art" data-narration="The original Netspeak café and a playtest of the new Reef Lounge, side by side.">
+    <table class="ns-pair" aria-label="Netspeak then and now">
+        <thead><tr><th scope="col">Original Netspeak</th><th scope="col">Netspeak 2</th></tr></thead>
+        <tbody><tr>
+            <td><img src="{{ partial "asset-url.html" "assets/ai-language-learning/finished-website.png" }}" alt="A blue avatar greets someone in French outside the original café." width="4096" height="2066"></td>
+            <td><img src="{{ partial "asset-url.html" (print $root "reef-lounge.webp") }}" alt="A blue Yeti on the Reef Lounge couch says “Bonjour ! Comment ça va ?” in an illustrated bubble." width="960" height="484"></td>
+        </tr></tbody>
+    </table>
+    <figcaption>The original café and a Reef Lounge playtest. I added the greeting to the Netspeak 2 screenshot for comparison.</figcaption>
+</figure>
+{{- else if eq $view "party" -}}
+<figure class="evidence-figure ns-art">
+    <img loading="lazy" width="1800" height="990" src="{{ partial "asset-url.html" (print $root "lookout.webp") }}" alt="Two Yetis stand beside a telescope, watching a comet streak over the mountains.">
+    <figcaption>Party concept · Marina and Orion at the Lookout.</figcaption>
+</figure>
+{{- else if eq $view "speech" -}}
+<figure class="evidence-figure ns-art" data-narration="At the Lookout, Marina asks in French, Did you see that? Orion replies, The comet?">
+    <div class="ns-sky" role="img" aria-label="Marina asks “Tu as vu ça ?” and Orion replies “La comète ?” in speech bubbles above their avatars." style="background-image: url('{{ partial "asset-url.html" (print $root "conversation.webp") }}')">
+        <span lang="fr">Tu as vu ça ?</span><span lang="fr">La comète ?</span>
+    </div>
+    <figcaption>Speech bubble concept · “Did you see that?” “The comet?”</figcaption>
+</figure>
+{{- else if or (eq $view "chatbar") (eq $view "questions") -}}
+{{- $questions := eq $view "questions" -}}
+{{- $draft := cond $questions "I beat my cousin" "Hello" -}}
+{{- $narration := "The chatbar suggests Bonjour for Hello, with a speaker for pronunciation and a microphone for dictation." -}}
+{{- if $questions -}}
+    {{- $narration = "For I beat my cousin, the chatbar asks who the cousin is and what beat means. For a girl and a win, the French suggestion is J’ai gagné contre ma cousine." -}}
+{{- end -}}
+<figure class="evidence-figure ns-art" data-narration="{{ $narration }}">
+    <div class="ns-dusk" role="group" aria-label="Chatbar mockup for “{{ $draft }}”">
+        {{ if $questions }}
+        <div class="ns-popup ns-quiz">
+            <div class="ns-choices">
+                <fieldset disabled><legend>Is your cousin a boy or a girl?</legend>
+                    <label><input type="radio" name="cousin" value="mon cousin" data-clip="m"> Boy</label>
+                    <label><input type="radio" name="cousin" value="ma cousine" data-clip="f" checked> Girl</label>
+                </fieldset>
+                <fieldset disabled><legend>What did you mean by “beat”?</legend>
+                    <label><input type="radio" name="beat" value="gagné contre" data-clip="won" checked> I won</label>
+                    <label><input type="radio" name="beat" value="frappé" data-clip="hit"> I hit them</label>
+                </fieldset>
+            </div>
+            <div class="ns-result">French suggestion
+                <output lang="fr" aria-live="polite">J’ai gagné contre ma cousine.</output>
+            </div>
+        </div>
+        {{ else }}
+        <div class="ns-popup ns-suggestion">
+            <span>In French</span>
+            <strong lang="fr">Bonjour</strong>
+        </div>
+        {{ end }}
+        <div class="ns-compose">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M9 22h6"/></svg>
+            <button class="ns-pronounce" type="button" title="Pronounce in French" aria-label="Pronounce in French" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 5q6 7 0 14"/></svg>
+            </button>
+            <span>{{ $draft }}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>
+        </div>
+        {{ $clips := cond $questions (slice "won-f" "won-m" "hit-f" "hit-m") (slice "bonjour") }}
+        {{ range $clips }}
+        <audio preload="none" data-clip="{{ . }}" src="{{ partial "asset-url.html" (print $root "fr/" . ".mp3") }}"></audio>
+        {{ end }}
+        <div class="ns-audio-status" role="status"></div>
+    </div>
+    {{ if $questions }}
+    <figcaption>Try all four combinations. Tap the speaker to hear how <span lang="fr">cousin</span> and <span lang="fr">cousine</span> sound. I generated the French audio with Qwen3-TTS.</figcaption>
+    {{ else }}
+    <figcaption>Chatbar mockup · The microphone represents dictation. Tap the speaker to hear “Bonjour.”</figcaption>
+    {{ end }}
+</figure>
+{{- else if eq $view "context" -}}
+<figure class="evidence-figure ns-art" data-narration="The phrase Nice suit could refer to a tuxedo or a wetsuit. Here the diving party, conversation, players and clothing all point to a wetsuit. The French translation is Belle combinaison.">
+    <div class="ns-context ns-panel">
+        <div class="ns-inputs">
+            <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"/></svg>Chat history<b>“Ready to dive?”</b></div>
+            <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9q3-3 6 0t6 0t6 0M3 14q3-3 6 0t6 0t6 0M3 19q3-3 6 0t6 0t6 0"/></svg>Party<b>Coral reef</b></div>
+            <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 20a7 7 0 0 1 14 0M16 5a3 3 0 0 1 0 6m1 3q5 1 5 6"/></svg>Players<b>Orion to Marina</b></div>
+            <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3a4 4 0 0 0 8 0l6 4-3 5-2-1v10H7V11l-2 1-3-5z"/></svg>Marina’s outfit<b>Wetsuit</b></div>
+        </div>
+        <svg class="ns-wires" viewBox="0 0 800 64" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M100 0V12Q100 30 118 30H282Q300 30 300 48V64 M300 0V5Q300 18 313 18H350Q365 18 365 33V64 M500 0V5Q500 18 487 18H450Q435 18 435 33V64 M700 0V12Q700 30 682 30H518Q500 30 500 48V64" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div class="ns-translate">
+            <div>English message<strong>Nice suit!</strong></div>
+            <div class="ns-service">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12M8 3v2M4 8q2 5 8 8M12 5q-1 7-9 12M12 21l5-12 5 12M14 17h6"/></svg>
+                Netspeak service
+            </div>
+            <div>French translation<strong lang="fr">Belle combinaison !</strong></div>
+        </div>
+    </div>
+    <figcaption>Proposed translation inputs · At a wedding, the same “Nice suit!” might become <span lang="fr">“Joli costume !”</span></figcaption>
+</figure>
+{{- else if eq $view "classifier" -}}
+{{- $model := print $root "model/" -}}
+{{- $loader := resources.Get (print $model "dist/loader.js") | js.Build (dict "targetPath" (print $model "loader.js") "format" "esm" "minify" true) -}}
+<figure class="evidence-figure ns-art ns-demo" data-narration="Try the Burn linear classifier in your browser. With French selected, it allows a French greeting, flags I beat my cousin as English, and sends the mixed phrase Je suis very tired for review.">
+    <div class="ns-panel ns-toy" data-loader="{{ $loader.RelPermalink }}"
+         data-wasm="{{ partial "asset-url.html" (print $model "dist/classifier_bg.wasm") }}"
+         data-weights="{{ partial "asset-url.html" (print $model "linear.bin") }}">
+        <div class="ns-toy-head">
+            <strong>Burn linear</strong>
+            <label>Practicing
+                <select disabled>
+                    <option value="english">English</option>
+                    <option value="french" selected>French</option>
+                    <option value="persian">Persian</option>
+                </select>
+            </label>
+        </div>
+        <label class="ns-message">Your message
+            <textarea dir="auto" rows="2" maxlength="500" autocomplete="off" spellcheck="false" disabled>Bonjour, comment ça va ?</textarea>
+        </label>
+        <div class="ns-examples">
+            <button type="button" lang="fr" disabled>Bonjour, comment ça va ?</button>
+            <button type="button" disabled>I beat my cousin</button>
+            <button type="button" disabled>Je suis very tired</button>
+            <button type="button" lang="fa" dir="rtl" disabled>سلام، چطوری؟</button>
+        </div>
+        <div class="ns-verdict" role="status">
+            <strong data-decision="allow">Allow</strong>
+            <span>French matches the practice language.</span>
+        </div>
+        <div class="ns-votes">Word votes
+            {{ range slice "English" "French" "Persian" }}
+            <div><span>{{ . }}</span><meter aria-label="{{ . }} votes" min="0" max="4" value="{{ if eq . "French" }}4{{ else }}0{{ end }}"></meter><b>{{ if eq . "French" }}4{{ else }}0{{ end }}</b></div>
+            {{ end }}
+        </div>
+        <div class="ns-model-state"><span>Example prediction</span><button type="button" hidden>Retry</button></div>
+        <noscript>Enable JavaScript to try your own message.</noscript>
+    </div>
+    <figcaption>Try a message or pick an example. The WebAssembly model runs in your browser and keeps your text on this page. <a href="https://nuzzles.github.io/ns_language_classifier/">Compare models</a> · <a href="{{ partial "asset-url.html" (print $model "CREDITS.txt") }}">Data credits</a> · <a href="{{ partial "asset-url.html" (print $root "classifier-license.txt") }}">License</a></figcaption>
+</figure>
+{{- else if eq $view "lifecycle" -}}
+<figure class="evidence-figure ns-art" data-narration="A user writes a message. The browser checks language, safety and accents. After approval, Netspeak uses OpenAI models for moderation, translation, speech, sentiment and emotion. Account updates track vocabulary mastery and CEFR level.">
+    <div class="ns-flow ns-panel">
+        <div class="ns-user">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <strong>User</strong> <span lang="fr">J’ai gagne !</span>
+        </div>
+        <div class="ns-columns">
+            <div class="ns-phase">
+                <div class="ns-heading">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 10h20M6 7h.1M9 7h.1"/></svg>
+                    <strong>Browser</strong>
+                </div>
+                <div class="ns-actions">
+                    <b>Before sending</b>
+                    <span>Detect language</span>
+                    <span>Check safety</span>
+                    <span>Fix accents</span>
+                </div>
+                <div class="ns-example">Approved message<strong lang="fr">J’ai gagn<ins>é</ins> !</strong></div>
+            </div>
+            <div class="ns-phase">
+                <div class="ns-heading">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a5 5 0 1 1-1-10 7 7 0 0 1 13 2 4 4 0 0 1-1 8Z"/></svg>
+                    <strong>Netspeak</strong>
+                </div>
+                <div class="ns-actions">
+                    <b>OpenAI models</b>
+                    <span>Moderate text</span>
+                    <span>Translate</span>
+                    <span>Generate speech</span>
+                    <span>Detect sentiment and emotion</span>
+                </div>
+                <div class="ns-example">Translation<strong>I won!</strong></div>
+            </div>
+            <div class="ns-phase">
+                <div class="ns-heading">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 16v-3m4 3V9m4 7V6"/></svg>
+                    <strong>Account</strong>
+                </div>
+                <div class="ns-actions">
+                    <b>Practice history</b>
+                    <span>Track vocabulary mastery</span>
+                    <span>Estimate CEFR level</span>
+                </div>
+                <div class="ns-example">Word practiced<strong><span lang="fr">gagner</span> · to win</strong></div>
+            </div>
+        </div>
+    </div>
+    <figcaption>Proposed message lifecycle · Only approved drafts go to Netspeak. Each message contributes to the learner’s practice history.</figcaption>
+</figure>
+{{- else -}}
+    {{- errorf "Unknown Netspeak illustration %q" $view -}}
+{{- end -}}

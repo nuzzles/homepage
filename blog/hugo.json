@@ -1,4 +1,5 @@
 {
+    "build": { "noJSConfigInAssets": true },
     "disableKinds": ["section"],
     "taxonomies": { "tag": "tags" },
     "capitalizeListTitles": false,
@@ -47,6 +48,14 @@
             {
                 "source": "post-assets",
                 "target": "assets/assets"
+            },
+            {
+                "source": "../node_modules/ns-language-classifier/dist",
+                "target": "assets/assets/netspeak-devlog-1/model/dist"
+            },
+            {
+                "source": "../node_modules/ns-language-classifier-weights/dist",
+                "target": "assets/assets/netspeak-devlog-1/model"
             },
             {
                 "source": "assets",

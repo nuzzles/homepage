@@ -128,6 +128,12 @@ importers:
       mpg123-decoder:
         specifier: ^1.0.3
         version: 1.0.3
+      ns-language-classifier:
+        specifier: file:blog/packages/ns-language-classifier-0.1.0.tgz
+        version: file:blog/packages/ns-language-classifier-0.1.0.tgz(react@19.2.8)
+      ns-language-classifier-weights:
+        specifier: file:blog/packages/ns-language-classifier-weights-0.1.0.tgz
+        version: file:blog/packages/ns-language-classifier-weights-0.1.0.tgz
       pagefind:
         specifier: ^1.6.0
         version: 1.6.0
@@ -2761,6 +2767,25 @@ packages:
     resolution:
       { integrity: sha512-YHs7BmmcsdAI5Ozuf8JZo6PT0mv2GIWC9vMfvUC3dp65M8hn7Ux8CPL+2oBI7juNuj9d0ndhTcznq2ODBps9cQ== }
     engines: { node: ">=18" }
+
+  ns-language-classifier-weights@file:blog/packages/ns-language-classifier-weights-0.1.0.tgz:
+    resolution:
+      {
+        integrity: sha512-S4cFG2229KsO2gcN4dJGk5nMeXcB+qAr+e3p3FNHaSkBXYOwda8XRVvIop+7QjtU7TTRVDoEcp2lD3HVpwWGsg==,
+        tarball: file:blog/packages/ns-language-classifier-weights-0.1.0.tgz,
+      }
+    version: 0.1.0
+    hasBin: true
+
+  ns-language-classifier@file:blog/packages/ns-language-classifier-0.1.0.tgz:
+    resolution:
+      {
+        integrity: sha512-fu3HvVeYTRZ4KmtNb0R7KHX63T+buIWz28+1ghGNl5E+vfGi4glKPCmxfmj/HDMRyTU0QHBroEJWdOMvqXlM/g==,
+        tarball: file:blog/packages/ns-language-classifier-0.1.0.tgz,
+      }
+    version: 0.1.0
+    peerDependencies:
+      react: ^19.0.0
 
   obug@2.1.4:
     resolution:
@@ -5703,6 +5728,12 @@ snapshots:
   natural-compare@1.4.0: {}
 
   node-releases@2.0.54: {}
+
+  ns-language-classifier-weights@file:blog/packages/ns-language-classifier-weights-0.1.0.tgz: {}
+
+  ns-language-classifier@file:blog/packages/ns-language-classifier-0.1.0.tgz(react@19.2.8):
+    dependencies:
+      react: 19.2.8
 
   obug@2.1.4: {}
 

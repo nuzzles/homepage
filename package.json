@@ -70,6 +70,8 @@
         "jsdom": "^30.0.1",
         "mdast-util-from-markdown": "2.1.0",
         "mpg123-decoder": "^1.0.3",
+        "ns-language-classifier": "file:blog/packages/ns-language-classifier-0.1.0.tgz",
+        "ns-language-classifier-weights": "file:blog/packages/ns-language-classifier-weights-0.1.0.tgz",
         "pagefind": "^1.6.0",
         "prettier": "^3.9.6",
         "tailwindcss": "^4.3.5",
